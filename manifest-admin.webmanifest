@@ -1,0 +1,16 @@
+{
+  "id": "./admin.html",
+  "name": "Azɔ̌ Admin",
+  "short_name": "Azɔ̌ Admin",
+  "lang": "fr",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#b3361b",
+  "theme_color": "#b3361b",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
