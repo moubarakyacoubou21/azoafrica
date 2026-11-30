@@ -17,7 +17,7 @@ adb exec-out screencap -p > out/shot-1-home.png
 adb shell input tap 207 1845               # first category tile -> results
 sleep 5
 adb exec-out screencap -p > out/shot-2-results.png
-adb shell input tap 540 1500               # a profile card -> sheet
+adb shell input tap 827 1462               # "View profile" button -> sheet
 sleep 4
 adb exec-out screencap -p > out/shot-3-sheet.png
 adb shell input keyevent KEYCODE_BACK      # should close the sheet only
