@@ -422,6 +422,7 @@ button[disabled]{opacity:.6;cursor:progress}
 .pwa img{width:52px;height:52px;border-radius:12px;grid-row:span 2}
 .pwa b{font-size:16px;line-height:1.25}
 .pwa p{margin:0;font-size:14px;color:var(--soft)}
+.pwa .apk{grid-column:1/-1;justify-self:end;margin-top:6px;font-size:14px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
 .pwa .acts{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 .pwa .btn{min-height:42px;padding:0 16px;font-size:15px}
 @media(min-width:900px){.pwa{left:24px;right:auto;bottom:24px;margin:0;width:420px}}
@@ -585,7 +586,7 @@ button[disabled]{opacity:.6;cursor:progress}
     </div>
     <div>
       <h3 data-t="foot.clients">Clients</h3>
-      <ul><li><a href="#talents" data-t="nav.find"></a></li><li><a href="#comment" data-t="nav.how"></a></li><li><a href="#" id="pwa-link" data-t="pwa.link"></a></li></ul>
+      <ul><li><a href="#talents" data-t="nav.find"></a></li><li><a href="#comment" data-t="nav.how"></a></li><li><a href="#" id="pwa-link" data-t="pwa.link"></a></li><li><a href="app/azo.apk" download id="apk-link" data-t="pwa.apkf"></a></li></ul>
     </div>
     <div>
       <h3 data-t="foot.free">Freelances</h3>
@@ -625,7 +626,7 @@ try{lang=localStorage.getItem('azo-lang')||((navigator.language||'').toLowerCase
 const NB=' ';
 const T={
 fr:{
-'pwa.t':"Installez l'appli Azɔ̌",'pwa.p':"Gratuite, sans Play Store. Elle s'ouvre comme une vraie appli, même avec une connexion faible.",'pwa.ios':"Sur iPhone : touchez le bouton Partager, puis « Sur l'écran d'accueil ».",'pwa.other':"Dans le menu de votre navigateur, choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ».",'pwa.install':'Installer','pwa.later':'Plus tard','pwa.ok':'Compris','pwa.link':"Installer l'appli",
+'pwa.t':"Installez l'appli Azɔ̌",'pwa.p':"Gratuite, sans Play Store. Elle s'ouvre comme une vraie appli, même avec une connexion faible.",'pwa.ios':"Sur iPhone : touchez le bouton Partager, puis « Sur l'écran d'accueil ».",'pwa.other':"Dans le menu de votre navigateur, choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ».",'pwa.install':'Installer','pwa.later':'Plus tard','pwa.ok':'Compris','pwa.link':"Installer l'appli",'pwa.apk':"Ou télécharger l'appli Android (APK)",'pwa.apkf':'Appli Android (APK)',
 'f.email':'E-mail','f.emailph':'vous@exemple.com','f.pass':'Mot de passe (8 caractères minimum)','f.unit':'Par','f.bio':'Présentez-vous en quelques phrases','f.bioph':'Ex. : Couturière depuis 8 ans, je réalise des tenues sur mesure pour les mariages et les fêtes.',
 'e.email':'Indiquez un e-mail valide.','e.pass':'Choisissez un mot de passe de 8 caractères minimum.','e.bio':'Présentez-vous en quelques phrases (20 caractères minimum).','e.taken':'Un compte existe déjà avec cet e-mail.','e.send':"L'envoi a échoué. Vérifiez votre connexion et réessayez.",'e.file':"Un fichier n'a pas pu être lu. Utilisez une photo JPG ou PNG, ou un PDF de moins de 4 Mo.",'sending':'Envoi en cours…',
 'ok.p2':"Nous vérifions votre dossier sous 48 h. Ensuite, votre profil apparaîtra sur Azɔ̌ et nous vous préviendrons sur WhatsApp.",'newp':'Nouveau','q.ask':'Demander un devis','q.sent':f=>`Votre demande est envoyée. ${f} vous répondra sur WhatsApp.`,'q.err':"L'envoi a échoué, réessayez.",'r.email':'E-mail',
@@ -671,7 +672,7 @@ fr:{
 'o.ok':'Paiement réussi','o.bank':'Virement enregistré','o.paid':x=>`${x} payés`,'o.booked':'Commande réservée','o.okp':f=>`L'argent est bloqué en sécurité. ${f} reçoit votre commande et peut commencer.`,'o.bankp':(x,f)=>`Faites le virement de ${x} avec la référence ci-dessous. ${f} commence dès réception.`,'o.ref':'Référence','o.meth':'Moyen de paiement','o.date':'Date','o.track':'Suivi de la mission','o.recv':'Paiement reçu','o.wait':'Paiement attendu','o.held':x=>`${x} bloqués chez Azɔ̌`,'o.towire':x=>`${x} à virer`,'o.work':'Travail en cours','o.works':f=>`${f} vous écrit sur WhatsApp`,'o.deliv':'Livraison','o.delivs':'Vous recevez le travail','o.val':'Validation','o.vals':f=>`Vous validez, et ${f} reçoit son paiement`,'o.demo':"Démo : aucun argent n'a été débité.",'done':'Terminé'
 },
 en:{
-'pwa.t':'Install the Azɔ̌ app','pwa.p':'Free, no app store needed. It opens like a real app, even on a weak connection.','pwa.ios':'On iPhone: tap the Share button, then “Add to Home Screen”.','pwa.other':'In your browser menu, choose “Install app” or “Add to Home screen”.','pwa.install':'Install','pwa.later':'Not now','pwa.ok':'Got it','pwa.link':'Install the app',
+'pwa.t':'Install the Azɔ̌ app','pwa.p':'Free, no app store needed. It opens like a real app, even on a weak connection.','pwa.ios':'On iPhone: tap the Share button, then “Add to Home Screen”.','pwa.other':'In your browser menu, choose “Install app” or “Add to Home screen”.','pwa.install':'Install','pwa.later':'Not now','pwa.ok':'Got it','pwa.link':'Install the app','pwa.apk':'Or download the Android app (APK)','pwa.apkf':'Android app (APK)',
 'f.email':'Email','f.emailph':'you@example.com','f.pass':'Password (at least 8 characters)','f.unit':'Per','f.bio':'Introduce yourself in a few sentences','f.bioph':'E.g. Tailor for 8 years, I make made-to-measure outfits for weddings and parties.',
 'e.email':'Enter a valid email.','e.pass':'Choose a password of at least 8 characters.','e.bio':'Introduce yourself in a few sentences (at least 20 characters).','e.taken':'An account already exists with this email.','e.send':'Sending failed. Check your connection and try again.','e.file':'A file could not be read. Use a JPG or PNG photo, or a PDF under 4 MB.','sending':'Sending…',
 'ok.p2':"We check your application within 48 hours. Then your profile goes live on Azɔ̌ and we'll let you know on WhatsApp.",'newp':'New','q.ask':'Ask for a quote','q.sent':f=>`Your request has been sent. ${f} will reply on WhatsApp.`,'q.err':'Sending failed, please try again.','r.email':'Email',
@@ -1157,6 +1158,7 @@ const apply=()=>{
   keepVal('j-unit',UNITS.map(u=>opt(u,unitL(u,lang))).join(''));
   if(pwaOpen)$('#pwa').innerHTML=pwaHTML();
   $('#pwa-link').parentElement.hidden=isStandalone();
+  $('#apk-link').parentElement.hidden=isStandalone();
   showHello(false);stepTexts();
   if(dlg.open)done();
   shown='';render();
@@ -1174,10 +1176,11 @@ const loadLive=async()=>{
 };
 /* ---------- appli installable (PWA) ---------- */
 let deferredPrompt=null,pwaOpen=false,pwaManual=false;
-const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||/AzoApp/.test(navigator.userAgent);
+const isAndroid=/android/i.test(navigator.userAgent);
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const later=()=>{try{return Number(localStorage.getItem('azo-pwa-later')||0)>Date.now();}catch(_){return false;}};
-const pwaHTML=()=>{const can=!!deferredPrompt;return `<img src="icons/icon-192.png" alt=""><b id="pwa-t">${t('pwa.t')}</b><p>${can?t('pwa.p'):isIOS?t('pwa.ios'):t('pwa.other')}</p><div class="acts"><button class="btn ghost" type="button" data-pwa="later">${can?t('pwa.later'):t('pwa.ok')}</button>${can?`<button class="btn y" type="button" data-pwa="install">${t('pwa.install')}</button>`:''}</div>`;};
+const pwaHTML=()=>{const can=!!deferredPrompt;return `<img src="icons/icon-192.png" alt=""><b id="pwa-t">${t('pwa.t')}</b><p>${can?t('pwa.p'):isIOS?t('pwa.ios'):t('pwa.other')}</p><div class="acts"><button class="btn ghost" type="button" data-pwa="later">${can?t('pwa.later'):t('pwa.ok')}</button>${can?`<button class="btn y" type="button" data-pwa="install">${t('pwa.install')}</button>`:''}</div>${isAndroid?`<a class="apk" href="app/azo.apk" download>${t('pwa.apk')}</a>`:''}`;};
 const showPwa=manual=>{if(isStandalone())return;pwaManual=!!manual;const el=$('#pwa');el.innerHTML=pwaHTML();el.hidden=false;pwaOpen=true;};
 const hidePwa=()=>{$('#pwa').hidden=true;pwaOpen=false;};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(!isStandalone()&&!later())setTimeout(()=>{if(!pwaOpen)showPwa(false);},2500);});
