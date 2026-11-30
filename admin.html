@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Azɔ̌ Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+/* VOICE work: a calm back office for checking freelancers, same brand as the site
+   IDEA the site's red header and frieze over a plain, dense review queue
+   PICTURE the queue itself: one card per application with documents and work photos
+   COLOUR white, ink, terre-de-barre red header, green for approve, red for reject
+   TYPE Archivo
+   LAYOUT header, tabs, list of cards; one column on phone */
+:root{color-scheme:light dark;--bg:light-dark(#f7f4f1,#15110f);--ink:light-dark(#1a1412,#f4ede7);--soft:light-dark(#62544d,#bcafa7);--card:light-dark(#fff,#1f1915);--line:light-dark(#e9e0d9,#3a302b);--chip:light-dark(rgb(120 80 60/.09),rgb(255 255 255/.08));--earth:light-dark(#b3361b,#4a160b);--ok:#0a7a45;--ko:#c8361d;--y:#f4c20d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+.top{background:var(--earth);color:#fff;padding:0 max(4vw,16px)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:115%;font-size:22px;color:#fff;text-decoration:none}
+.logo svg{width:30px;height:30px}
+.top .sp{margin-left:auto}
+.wrap{max-width:1080px;margin:0 auto}
+main{padding:24px max(4vw,16px) 60px}
+h1{font-size:clamp(26px,4vw,34px);font-stretch:115%;letter-spacing:-.02em;margin:0 0 6px;line-height:1.1}
+.muted{color:var(--soft);margin:0}
+.btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;background:var(--ink);color:var(--bg);white-space:nowrap}
+.btn.ok{background:var(--ok);color:#fff}.btn.ko{background:transparent;color:var(--ko);border:1.5px solid var(--ko)}.btn.ghost{background:var(--chip);color:var(--ink)}.btn.light{background:rgb(255 255 255/.18);color:#fff}
+.btn[disabled]{opacity:.6;cursor:progress}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:440px;margin:30px auto;display:grid;gap:14px}
+.box a{color:var(--ink)}
+.err{color:var(--ko);font-weight:600;font-size:14px;margin:0}.err:empty{display:none}
+.okmsg{color:var(--ok);font-weight:600;font-size:14px;margin:0}.okmsg:empty{display:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}
+.tabs button{font:inherit;font-weight:600;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px}
+.card h3{margin:0;font-size:19px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--soft);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;font-size:14px}
+.grid div span{display:block;color:var(--soft);font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{background:var(--chip);border-radius:999px;padding:3px 10px;font-size:13px}
+.docs{display:flex;flex-wrap:wrap;gap:8px}
+.docs a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:12px;background:var(--chip);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.pics a{display:block}.pics img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--chip)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.acts label{flex:1 1 240px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--chip)}
+.empty{padding:30px;text-align:center;color:var(--soft);background:var(--card);border:1px dashed var(--line);border-radius:18px}
+.wa{color:var(--ok);font-weight:700}
+[hidden]{display:none!important}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 32 32"><defs><linearGradient id="mkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f29a0c"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#mkg)"/><path d="M10.94 15.76A6.6 6.6 0 1 1 10.94 24.24" fill="none" stroke="#1a1412" stroke-width="4.2" stroke-linecap="round"/><path d="M11.6 7l3.2 3.1 5.8-5.9" fill="none" stroke="#0a7a45" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<header class="top"><div class="wrap"><a class="logo" href="./"><svg aria-hidden="true"><use href="#mark"/></svg>Admin</a><button class="btn light sp" id="logout" type="button" hidden>Déconnexion</button></div></header>
+<main>
+  <div class="wrap">
+    <section id="v-login" hidden>
+      <form class="box" id="f-login">
+        <h1>Connexion admin</h1>
+        <label>E-mail<input id="l-email" type="email" autocomplete="email" required></label>
+        <label>Mot de passe<input id="l-pass" type="password" autocomplete="current-password" required></label>
+        <p class="err" id="l-err" role="alert"></p>
+        <button class="btn" type="submit">Se connecter</button>
+        <p class="muted">Première fois ? <a href="#" id="to-setup">Créer l'accès admin</a></p>
+      </form>
+      <form class="box" id="f-setup" hidden>
+        <h1>Créer l'accès admin</h1>
+        <p class="muted">À faire une seule fois, avec l'e-mail du propriétaire et le code reçu.</p>
+        <label>E-mail du propriétaire<input id="s-email" type="email" autocomplete="email" required></label>
+        <label>Choisissez un mot de passe (8 caractères minimum)<input id="s-pass" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label>Code de création<input id="s-code" autocomplete="off" required></label>
+        <p class="err" id="s-err" role="alert"></p>
+        <button class="btn" type="submit">Créer et se connecter</button>
+        <p class="muted"><a href="#" id="to-login">J'ai déjà un accès</a></p>
+      </form>
+    </section>
+    <section id="v-app" hidden>
+      <h1>Tableau de bord</h1>
+      <p class="muted" id="who"></p>
+      <div class="tabs" role="group" aria-label="Sections">
+        <button type="button" data-tab="pending" aria-pressed="true">À vérifier</button>
+        <button type="button" data-tab="verified" aria-pressed="false">Validés</button>
+        <button type="button" data-tab="other" aria-pressed="false">Refusés et suspendus</button>
+        <button type="button" data-tab="quotes" aria-pressed="false">Demandes de devis</button>
+      </div>
+      <p class="okmsg" id="flash" role="status"></p>
+      <div class="list" id="list"></div>
+    </section>
+  </div>
+</main>
+<script src="supabase.js"></script>
+<script>
+{
+const SB_URL='https://krbcimwhyyvozfwvaqeh.supabase.co',SB_KEY='sb_publishable_gmfy8hx6CHzLTPKHUG_Nfg_xvvteeBe';
+const sbc=window.supabase.createClient(SB_URL,SB_KEY);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const digits=s=>String(s??'').replace(/\D/g,'');
+const CAT={web:'Tech & web',design:'Design',couture:'Couture & mode',photo:'Photo & vidéo',textes:'Textes & langues',marketing:'Marketing',compta:'Compta',cours:'Cours',musique:'Musique & DJ'};
+const EXP=["Moins d'un an",'1 à 3 ans','3 à 5 ans','5 à 10 ans','Plus de 10 ans'];
+const UNIT={day:'jour',hour:'heure',project:'projet',month:'mois',piece:'pièce'};
+const IDT={cni:"Carte nationale d'identité",pass:'Passeport',drive:'Permis de conduire',other:'Autre pièce officielle'};
+const PROOF={dip:'Diplôme vérifié',app:"Certificat d'apprentissage vérifié",ref:"Attestation de client ou d'employeur vérifiée",reg:'Registre professionnel vérifié'};
+const CUR={XOF:'FCFA',XAF:'FCFA',GHS:'GH₵',NGN:'₦',KES:'KSh',GNF:'GNF',CDF:'FC',RWF:'FRw'};
+const money=(n,c)=>`${Number(n||0).toLocaleString('fr-FR')} ${CUR[c]||c||''}`;
+const date=d=>new Date(d).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const wa=(tel,text)=>`https://wa.me/${digits(tel)}${text?'?text='+encodeURIComponent(text):''}`;
+let me=null,tab='pending',rows=[],quotes=[];
+
+const show=v=>{$('#v-login').hidden=v!=='login';$('#v-app').hidden=v!=='app';$('#logout').hidden=v!=='app';};
+const flash=m=>{$('#flash').textContent=m;setTimeout(()=>{if($('#flash').textContent===m)$('#flash').textContent='';},4000);};
+
+async function boot(){
+  const {data:{session}}=await sbc.auth.getSession();
+  if(!session){show('login');return;}
+  const {data:prof}=await sbc.from('profiles').select('is_admin').eq('id',session.user.id).maybeSingle();
+  if(!prof||!prof.is_admin){await sbc.auth.signOut();show('login');$('#l-err').textContent="Ce compte n'a pas les droits admin.";return;}
+  me=session.user;$('#who').textContent='Connecté : '+me.email;show('app');await load();
+}
+async function load(){
+  $('#list').innerHTML='<div class="empty">Chargement…</div>';
+  const [f,q]=await Promise.all([
+    sbc.from('freelancers').select('*,profiles(whatsapp),freelancer_private(payout_method,payout_number),verification_documents(id,kind,doc_type,storage_path,status),portfolio_items(storage_path,position)').order('created_at',{ascending:false}),
+    sbc.from('quote_requests').select('*,freelancers(display_name,profiles(whatsapp))').order('created_at',{ascending:false}).limit(200)
+  ]);
+  if(f.error||q.error){$('#list').innerHTML='<div class="empty">Impossible de charger les données. Réessayez.</div>';return;}
+  rows=f.data;quotes=q.data;
+  const paths=rows.flatMap(r=>(r.verification_documents||[]).map(d=>d.storage_path));
+  const signed={};
+  if(paths.length){const {data}=await sbc.storage.from('verification').createSignedUrls(paths,3600);(data||[]).forEach(x=>{if(x.signedUrl)signed[x.path]=x.signedUrl;});}
+  rows.forEach(r=>{(r.verification_documents||[]).forEach(d=>{d.url=signed[d.storage_path]||'';});});
+  counts();render();
+}
+function counts(){
+  const n={pending:rows.filter(r=>r.status==='pending').length,verified:rows.filter(r=>r.status==='verified').length,other:rows.filter(r=>r.status==='rejected'||r.status==='suspended').length,quotes:quotes.filter(x=>x.status==='new').length};
+  const lab={pending:'À vérifier',verified:'Validés',other:'Refusés et suspendus',quotes:'Demandes de devis'};
+  document.querySelectorAll('[data-tab]').forEach(b=>{b.textContent=`${lab[b.dataset.tab]} (${n[b.dataset.tab]})`;b.setAttribute('aria-pressed',String(b.dataset.tab===tab));});
+}
+function fcard(r){
+  const docs=r.verification_documents||[];const idd=docs.find(d=>d.kind==='id');const pr=docs.find(d=>d.kind==='proof');
+  const pics=(r.portfolio_items||[]).slice().sort((a,b)=>a.position-b.position).map(p=>sbc.storage.from('portfolio').getPublicUrl(p.storage_path).data.publicUrl);
+  const priv=Array.isArray(r.freelancer_private)?r.freelancer_private[0]:r.freelancer_private;
+  const tel=r.profiles?.whatsapp||'';
+  const exp=EXP[Number(String(r.experience||'').slice(1))]||'';
+  const defLabel=pr?PROOF[pr.doc_type]||'Justificatif vérifié':'Justificatif vérifié';
+  let acts='';
+  if(r.status==='pending')acts=`<div class="acts"><label>Texte affiché sur le profil<input data-label="${r.id}" value="${esc(r.proof_label||defLabel)}"></label><button class="btn ok" type="button" data-act="approve" data-id="${r.id}">Valider</button><button class="btn ko" type="button" data-act="reject" data-id="${r.id}">Refuser</button></div>`;
+  else if(r.status==='verified')acts=`<div class="acts"><button class="btn ko" type="button" data-act="suspend" data-id="${r.id}">Suspendre le profil</button></div>`;
+  else acts=`<div class="acts"><button class="btn ghost" type="button" data-act="restore" data-id="${r.id}">Remettre en vérification</button></div>`;
+  return `<article class="card">
+<div><h3>${esc(r.display_name)} <span class="pill">${esc({pending:'En attente',verified:'Validé',rejected:'Refusé',suspended:'Suspendu'}[r.status])}</span></h3>
+<div class="meta"><span>${esc(r.title)}</span><span>${esc(CAT[r.category_id]||r.category_id)}</span><span>${esc(r.city)}, ${esc(r.country)}</span><span>Inscrit le ${esc(date(r.created_at))}</span></div></div>
+<div class="grid"><div><span>Tarif</span>${esc(money(r.price_amount,r.currency))} / ${esc(UNIT[r.price_unit]||'')}</div><div><span>Expérience</span>${esc(exp)}</div><div><span>WhatsApp</span>${tel?`<a class="wa" href="${esc(wa(tel))}" target="_blank" rel="noopener">${esc(tel)}</a>`:'—'}</div><div><span>Paiements reçus sur</span>${esc(priv?.payout_method||'—')} ${esc(priv?.payout_number||'')}</div>${r.portfolio_url?`<div><span>Lien vers ses travaux</span><a href="${esc(r.portfolio_url)}" target="_blank" rel="noopener nofollow">${esc(r.portfolio_url)}</a></div>`:''}</div>
+${r.bio?`<p style="margin:0">${esc(r.bio)}</p>`:''}
+${(r.skills||[]).length?`<div class="tags">${r.skills.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>`:''}
+<div class="docs">${idd?`<a href="${esc(idd.url)}" target="_blank" rel="noopener">Pièce d'identité : ${esc(IDT[idd.doc_type]||'')}</a>`:''}${pr?`<a href="${esc(pr.url)}" target="_blank" rel="noopener">Justificatif : ${esc((PROOF[pr.doc_type]||'').replace(' vérifié','').replace(' vérifiée',''))}</a>`:''}</div>
+${pics.length?`<div class="pics">${pics.map((u,k)=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Réalisation ${k+1}" loading="lazy"></a>`).join('')}</div>`:''}
+${acts}</article>`;
+}
+function qcard(x){
+  const fname=x.freelancers?.display_name||'';const ftel=x.freelancers?.profiles?.whatsapp||'';
+  const msg=`Bonjour ${fname.split(' ')[0]}, nouvelle demande de devis sur Azɔ̌ :\n${x.need}\nClient : ${x.client_name} (${x.client_whatsapp})${x.budget_amount?`\nBudget : ${money(x.budget_amount,x.currency)}`:''}${x.timing?`\nPour : ${x.timing}`:''}`;
+  return `<article class="card">
+<div><h3>${esc(x.client_name)} → ${esc(fname)} <span class="pill">${x.status==='new'?'Nouvelle':'Traitée'}</span></h3><div class="meta"><span>${esc(date(x.created_at))}</span>${x.timing?`<span>${esc(x.timing)}</span>`:''}${x.budget_amount?`<span>Budget : ${esc(money(x.budget_amount,x.currency))}</span>`:''}</div></div>
+<p style="margin:0">${esc(x.need)}</p>
+<div class="acts">${ftel?`<a class="btn ok" href="${esc(wa(ftel,msg))}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Transmettre au freelance</a>`:''}<a class="btn ghost" href="${esc(wa(x.client_whatsapp))}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Écrire au client</a>${x.status==='new'?`<button class="btn ghost" type="button" data-act="quote-done" data-id="${x.id}">Marquer comme traitée</button>`:''}</div></article>`;
+}
+function render(){
+  counts();
+  let html='';
+  if(tab==='quotes')html=quotes.map(qcard).join('');
+  else{const st=tab==='other'?['rejected','suspended']:[tab];html=rows.filter(r=>st.includes(r.status)).map(fcard).join('');}
+  $('#list').innerHTML=html||'<div class="empty">Rien pour le moment.</div>';
+}
+async function act(kind,id,btn){
+  btn.disabled=true;let res;const now=new Date().toISOString();
+  if(kind==='approve'){
+    const label=(document.querySelector(`[data-label="${id}"]`)?.value||'').trim().slice(0,120)||'Justificatif vérifié';
+    res=await sbc.from('freelancers').update({status:'verified',id_verified:true,skill_verified:true,proof_label:label}).eq('id',id);
+    if(!res.error)res=await sbc.from('verification_documents').update({status:'approved',reviewed_by:me.id,reviewed_at:now}).eq('freelancer_id',id);
+  }else if(kind==='reject'){
+    res=await sbc.from('freelancers').update({status:'rejected',id_verified:false,skill_verified:false}).eq('id',id);
+    if(!res.error)res=await sbc.from('verification_documents').update({status:'rejected',reviewed_by:me.id,reviewed_at:now}).eq('freelancer_id',id);
+  }else if(kind==='suspend'){res=await sbc.from('freelancers').update({status:'suspended'}).eq('id',id);}
+  else if(kind==='restore'){res=await sbc.from('freelancers').update({status:'pending'}).eq('id',id);}
+  else if(kind==='quote-done'){res=await sbc.from('quote_requests').update({status:'answered'}).eq('id',id);}
+  if(res&&res.error){btn.disabled=false;flash("L'action a échoué : "+res.error.message);return;}
+  flash({approve:'Profil validé : il est maintenant visible sur le site.',reject:'Dossier refusé.',suspend:'Profil suspendu.',restore:'Profil remis en vérification.','quote-done':'Demande marquée comme traitée.'}[kind]);
+  await load();
+}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if((b.dataset.act==='reject'||b.dataset.act==='suspend')&&!window.confirm(b.dataset.act==='reject'?'Refuser ce dossier ?':'Suspendre ce profil ?'))return;act(b.dataset.act,b.dataset.id,b);});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;render();});
+$('#to-setup').addEventListener('click',e=>{e.preventDefault();$('#f-login').hidden=true;$('#f-setup').hidden=false;});
+$('#to-login').addEventListener('click',e=>{e.preventDefault();$('#f-setup').hidden=true;$('#f-login').hidden=false;});
+$('#f-login').addEventListener('submit',async e=>{
+  e.preventDefault();$('#l-err').textContent='';const b=e.target.querySelector('button');b.disabled=true;
+  const {error}=await sbc.auth.signInWithPassword({email:$('#l-email').value.trim(),password:$('#l-pass').value});
+  b.disabled=false;if(error){$('#l-err').textContent='E-mail ou mot de passe incorrect.';return;}
+  boot();
+});
+$('#f-setup').addEventListener('submit',async e=>{
+  e.preventDefault();$('#s-err').textContent='';const b=e.target.querySelector('button');b.disabled=true;
+  const email=$('#s-email').value.trim(),password=$('#s-pass').value;
+  try{
+    const r=await fetch(SB_URL+'/functions/v1/azo-api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'setup-admin',email,password,code:$('#s-code').value.trim()})});
+    const out=await r.json().catch(()=>({}));
+    if(!r.ok||!out.ok){b.disabled=false;$('#s-err').textContent={forbidden:'E-mail ou code incorrect.',exists:'Un accès admin existe déjà : connectez-vous.',password:'Mot de passe trop court (8 caractères minimum).',email_taken:'Cet e-mail a déjà un compte.'}[out.error]||'La création a échoué, réessayez.';return;}
+    const {error}=await sbc.auth.signInWithPassword({email,password});
+    b.disabled=false;if(error){$('#s-err').textContent='Accès créé, mais la connexion a échoué : connectez-vous.';return;}
+    boot();
+  }catch(_){b.disabled=false;$('#s-err').textContent='La création a échoué, vérifiez votre connexion.';}
+});
+$('#logout').addEventListener('click',async()=>{await sbc.auth.signOut();me=null;show('login');});
+boot();
+}
+</script>
+</body>
+</html>
