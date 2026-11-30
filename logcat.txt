@@ -1,0 +1,6 @@
+--------- beginning of main
+E/chromium( 4535): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.azoafrica.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+E/chromium( 4535): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+E/chromium( 4535): [ERROR:aw_browser_terminator.cc(154)] Renderer process (4565) crash detected (code -1).
+E/chromium( 4787): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+E/chromium( 4787): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.

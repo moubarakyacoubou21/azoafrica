@@ -1,0 +1,14 @@
+Starting: Intent { cmp=com.azoafrica.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.azoafrica.app/.MainActivity
+TotalTime: 1278
+WaitTime: 1298
+Complete
+Starting: Intent { cmp=com.azoafrica.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.azoafrica.app/.MainActivity
+TotalTime: 770
+WaitTime: 775
+Complete
