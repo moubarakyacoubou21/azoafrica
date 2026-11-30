@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light / dark parent so the website's light-dark() colours follow the phone's setting. -->
+    <style name="Theme.Azo" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/azo_red</item>
+        <item name="android:colorPrimary">@color/azo_red</item>
+        <item name="android:colorAccent">@color/azo_yellow</item>
+        <item name="android:statusBarColor">@color/azo_red</item>
+        <item name="android:navigationBarColor">@color/azo_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
