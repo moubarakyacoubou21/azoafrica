@@ -147,7 +147,9 @@ label{display:grid;gap:6px;font-weight:600;font-size:15px}
 .ok b{display:block;font-size:20px;margin-bottom:6px}
 .ok b::before{content:"✓";display:inline-grid;place-items:center;width:30px;height:30px;margin-right:10px;border-radius:50%;background:#18a35c;color:#fff;font-size:17px;animation:pop .5s .15s var(--spring) backwards}
 footer{background:var(--foot);color:#e9dfd8}
-footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:28px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:28px}
+.legal{margin:12px 0 0;font-size:13.5px;color:var(--soft);text-align:center}
+.legal a{color:inherit;text-underline-offset:2px}
 footer .logo{margin-bottom:12px}
 footer p{margin:0;max-width:44ch;color:#cbbdb4}
 footer h3{font-size:16px;font-stretch:100%;letter-spacing:0;margin-bottom:10px;color:#fff}
@@ -619,6 +621,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
           <label class="chk"><input type="checkbox" id="j-ok"><span data-t="certify"></span></label>
         </fieldset>
         <p class="err" id="j-err" role="alert"></p>
+        <p class="legal" data-th="j.terms"></p>
         <div class="nav2"><button class="btn ghost" type="button" id="j-prev" style="visibility:hidden" data-t="prev">Retour</button><button class="btn y" type="submit" id="j-next">Continuer</button></div>
       </form>
     </div>
@@ -640,6 +643,10 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     <div>
       <h3 data-t="foot.free">Freelances</h3>
       <ul><li><a href="#devenir" data-t="foot.create"></a></li><li><a href="#" data-acc data-t="foot.acc"></a></li></ul>
+    </div>
+    <div>
+      <h3 data-t="foot.help">Aide &amp; contact</h3>
+      <ul><li><a href="https://wa.me/2290156273414" target="_blank" rel="noopener">WhatsApp : +229 01 56 27 34 14</a></li><li><a href="mailto:moubarakyacoubou21@gmail.com">E-mail</a></li><li><a href="conditions.html#conditions" data-t="foot.terms"></a></li><li><a href="conditions.html#confidentialite" data-t="foot.privacy"></a></li></ul>
     </div>
     <p class="small" data-t="foot.small"></p>
   </div>
@@ -772,7 +779,8 @@ Object.assign(T.fr,{
 'q.login2':'Connectez-vous pour envoyer votre demande de devis. C’est gratuit.',
 'q.self':'C’est votre fiche. Les demandes des clients arrivent dans votre espace.','q.needph':'Le travail, le délai, le lieu…',
 'q.sent':f=>`${f} reçoit votre demande et vous répond sur WhatsApp. Vous la suivez dans votre espace.`,'q.many':"Vous avez envoyé beaucoup de demandes aujourd'hui. Réessayez demain.",
-'e.need':'Décrivez votre besoin en quelques mots.','e.cat':'Choisissez une catégorie.','e.pass0':'Saisissez votre mot de passe.','e.login':'E-mail ou mot de passe incorrect.',
+'e.need':'Décrivez votre besoin en quelques mots.','e.cat':'Choisissez une catégorie.','foot.help':'Aide & contact','foot.terms':"Conditions d'utilisation",'foot.privacy':'Confidentialité',
+'a.terms':'En créant un compte, vous acceptez nos <a href="conditions.html" target="_blank" rel="noopener">conditions d’utilisation</a>.','j.terms':'En envoyant votre dossier, vous acceptez nos <a href="conditions.html" target="_blank" rel="noopener">conditions d’utilisation</a>.','e.pass0':'Saisissez votre mot de passe.','e.login':'E-mail ou mot de passe incorrect.',
 'e.taken2':'Un compte existe déjà avec cet e-mail. Connectez-vous.','e.load':'Impossible de charger. Vérifiez votre connexion.',
 'e.loadlist':'Impossible de charger les talents. Vérifiez votre connexion internet.','e.already':'Vous avez déjà un profil freelance.','retry':'Réessayer','loading':'Chargement…',
 'need.bar':"Vous ne trouvez pas la bonne personne ? Décrivez votre besoin : l'équipe Azɔ̌ vous trouve un talent vérifié.",'need.btn':'Décrire mon besoin',
@@ -810,7 +818,8 @@ Object.assign(T.en,{
 'q.login2':"Log in to send your quote request. It's free.",
 'q.self':"This is your profile. Client requests arrive in your account.",'q.needph':'The work, the timeframe, the place…',
 'q.sent':f=>`${f} gets your request and replies on WhatsApp. You can track it in your account.`,'q.many':"You've sent a lot of requests today. Please try again tomorrow.",
-'e.need':'Describe what you need in a few words.','e.cat':'Choose a category.','e.pass0':'Enter your password.','e.login':'Wrong email or password.',
+'e.need':'Describe what you need in a few words.','e.cat':'Choose a category.','foot.help':'Help & contact','foot.terms':'Terms of use','foot.privacy':'Privacy',
+'a.terms':'By creating an account, you accept our <a href="conditions.html" target="_blank" rel="noopener">terms of use</a> (in French).','j.terms':'By sending your application, you accept our <a href="conditions.html" target="_blank" rel="noopener">terms of use</a> (in French).','e.pass0':'Enter your password.','e.login':'Wrong email or password.',
 'e.taken2':'An account already exists with this email. Please log in.','e.load':"Couldn't load. Check your connection.",
 'e.loadlist':"Couldn't load the freelancers. Check your internet connection.",'e.already':'You already have a freelancer profile.','retry':'Try again','loading':'Loading…',
 'need.bar':"Can't find the right person? Describe what you need: the Azɔ̌ team will find you a verified freelancer.",'need.btn':'Describe what I need',
@@ -1028,7 +1037,7 @@ const authView=(mode,why)=>{
   const trap='<input id="a-web" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">';
   let body='';
   if(mode==='login')body=`${w}<form id="aform" novalidate><div class="fields">${email}<label class="full">${t('a.pass')}<input id="a-pass" type="password" autocomplete="current-password"></label></div><p class="err" role="alert"></p><button class="btn y wide" type="submit">${t('a.login')}</button></form><div class="alt"><button type="button" class="lnk" data-auth="forgot">${t('a.forgot')}</button><button type="button" class="lnk" data-auth="signup">${t('a.nosignup')}</button></div>`;
-  else if(mode==='signup')body=`${w}<form id="aform" novalidate>${trap}<div class="fields"><label class="full">${t('f.name')}<input id="a-name" autocomplete="name" placeholder="${t('f.nameph')}"></label>${email}${tel(false)}<label>${t('f.country')}<select id="a-country">${[...ALL].sort(byName).map(c=>opt(c,cn(c))).join('')+opt('other',t('other'))}</select></label><label class="full">${t('f.pass')}<input id="a-pass" type="password" autocomplete="new-password" minlength="8"></label></div><p class="err" role="alert"></p><button class="btn y wide" type="submit">${t('a.create')}</button></form><div class="alt"><button type="button" class="lnk" data-auth="login">${t('a.haveacc')}</button><a class="lnk" href="#devenir" data-close>${t('a.isfree')}</a></div>`;
+  else if(mode==='signup')body=`${w}<form id="aform" novalidate>${trap}<div class="fields"><label class="full">${t('f.name')}<input id="a-name" autocomplete="name" placeholder="${t('f.nameph')}"></label>${email}${tel(false)}<label>${t('f.country')}<select id="a-country">${[...ALL].sort(byName).map(c=>opt(c,cn(c))).join('')+opt('other',t('other'))}</select></label><label class="full">${t('f.pass')}<input id="a-pass" type="password" autocomplete="new-password" minlength="8"></label></div><p class="err" role="alert"></p><button class="btn y wide" type="submit">${t('a.create')}</button><p class="legal">${t('a.terms')}</p></form><div class="alt"><button type="button" class="lnk" data-auth="login">${t('a.haveacc')}</button><a class="lnk" href="#devenir" data-close>${t('a.isfree')}</a></div>`;
   else body=`<p class="muted">${t('a.forgotp')}</p><form id="aform" novalidate>${trap}<div class="fields">${email}${tel(true)}</div><p class="err" role="alert"></p><button class="btn y wide" type="submit">${t('a.send')}</button></form><div class="alt"><button type="button" class="lnk" data-auth="login">${t('a.backlogin')}</button></div>`;
   setView(`${head(t('a.h.'+mode))}<div class="db">${body}</div>`);
   $('#aform').addEventListener('submit',e=>{e.preventDefault();authGo(mode,e.target);});
@@ -1323,6 +1332,7 @@ const apply=()=>{
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t);});
   document.querySelectorAll('[data-tp]').forEach(el=>{el.placeholder=t(el.dataset.tp);});
+  document.querySelectorAll('[data-th]').forEach(el=>{el.innerHTML=t(el.dataset.th);});
   document.querySelectorAll('[data-ta]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.ta));});
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
   document.querySelectorAll('.tile').forEach(x=>{x.querySelector('span').textContent=catL(x.dataset.c);});
