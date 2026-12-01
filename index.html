@@ -426,6 +426,47 @@ button[disabled]{opacity:.6;cursor:progress}
 .pwa .acts{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 .pwa .btn{min-height:42px;padding:0 16px;font-size:15px}
 @media(min-width:900px){.pwa{left:24px;right:auto;bottom:24px;margin:0;width:420px}}
+[hidden]{display:none!important}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.wide{width:100%}
+.acc{flex:none;width:40px;height:40px;margin:0 2px;padding:0;border-radius:50%;border:1px solid rgb(255 255 255/.3);background:rgb(255 255 255/.16);color:#fff;display:grid;place-items:center;cursor:pointer;font:inherit;font-weight:800;font-size:14px;transition:transform .15s,background-color .2s}
+.acc:active{transform:scale(.92)}
+.acc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.acc.in{background:var(--yellow);color:var(--black);border-color:transparent}
+.needbar{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;padding:16px 18px;border-radius:18px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--rim)}
+.needbar p{margin:0;font-weight:600;flex:1 1 280px}
+.empty.first{padding:40px 22px}
+.empty.first h3{font-size:clamp(22px,3vw,28px);margin:0 0 10px}
+.empty.first p{max-width:560px;margin:0 auto 18px}
+.row2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.quote .row2{justify-content:flex-start;margin-top:14px}
+.alt{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:4px}
+.lnk{font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:none;border:0;padding:10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.stat{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--chip)}
+.stat b{display:block;font-size:16px;margin-bottom:2px}
+.stat p{margin:0;color:var(--soft);font-size:14px}
+.stat .dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:5px;background:#e0a800}
+.stat.verified .dot{background:#18a35c}
+.stat.rejected .dot,.stat.suspended .dot{background:var(--err)}
+.stat .btn{margin-top:10px;min-height:40px;padding:0 16px;font-size:15px}
+.acctabs{display:grid;width:100%;grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+.acctabs button{padding:0 10px}
+.reqs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.req{padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:grid;gap:6px;animation:rise .4s var(--ease) backwards}
+.req .rh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.req small{color:var(--soft);font-size:13px}
+.req p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.req .btn{justify-self:start;min-height:42px;padding:0 16px;font-size:15px;margin-top:4px}
+.chip{flex:none;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--ink)}
+.chip.s-new{background:#f4c20d;color:#1a1412}
+.chip.s-answered{background:#18a35c;color:#fff}
+.emptyx{text-align:center;padding:20px 8px;color:var(--soft)}
+.emptyx p{margin:0 0 12px}
+.okmsg{color:#18a35c;font-weight:700;font-size:14px;margin:12px 0 0}
+.okmsg:empty{display:none}
+.db form .btn[type=submit]{margin-top:4px}
+.card.sk{min-height:230px;background:linear-gradient(100deg,var(--glass) 30%,color-mix(in srgb,var(--glass) 55%,#fff) 50%,var(--glass) 70%);background-size:300% 100%;animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:-200% 0}}
 </style>
 </head>
 <body>
@@ -439,6 +480,7 @@ button[disabled]{opacity:.6;cursor:progress}
       <a href="#talents" data-t="nav.find">Trouver un talent</a>
       <a href="#comment" data-t="nav.how">Comment ça marche</a>
       <div class="langsw" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <button class="acc" id="acc" type="button" aria-label="Se connecter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span id="acc-in" hidden></span></button>
       <a class="cta" href="#devenir"><span class="l" data-t="nav.join">Devenir freelance</span><span class="s" data-t="nav.joinS">S'inscrire</span></a>
     </nav>
   </div>
@@ -477,7 +519,7 @@ button[disabled]{opacity:.6;cursor:progress}
     </div>
     <div class="active" id="active"></div>
     <div class="grid" id="grid"></div>
-    <p class="note" data-t="note.demo"></p>
+    <div class="needbar" id="needbar" hidden><p data-t="need.bar"></p><button class="btn ghost" type="button" data-need data-t="need.btn"></button></div>
   </div>
 </section>
 
@@ -499,8 +541,7 @@ button[disabled]{opacity:.6;cursor:progress}
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#0a7a45"/><rect x="20" y="8" width="24" height="48" rx="5" fill="#1a1412"/><rect x="23" y="14" width="18" height="34" fill="#f4c20d"/><path d="M26 31l4 4 8-9" fill="none" stroke="#1a1412" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <h3 data-t="st3h"></h3>
         <p data-t="st3p"></p>
-        <div class="methods"><span>MTN MoMo</span><span>Orange Money</span><span>Wave</span><span>Moov Money</span><span>M-Pesa</span><span>Visa</span><span>Mastercard</span></div>
-      </div>
+              </div>
     </div>
   </div>
 </section>
@@ -520,16 +561,18 @@ button[disabled]{opacity:.6;cursor:progress}
     </div>
     <div class="panel" id="joinbox">
       <h3 data-t="panel.h">Créer mon profil</h3>
+      <div id="j-already" hidden><p data-t="j.already"></p><button class="btn y" type="button" data-acc data-t="acc.my"></button></div>
       <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
       <p class="stepname" id="stepname" aria-live="polite"></p>
       <form id="join" novalidate>
         <input id="j-web" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
         <fieldset class="stp cur">
           <legend class="sr" data-t="j.s0"></legend>
+          <p class="hint" id="j-asme" hidden></p>
           <div class="fields">
             <label class="full"><span data-t="f.name"></span><input id="j-name" autocomplete="name" data-tp="f.nameph"></label>
-            <label class="full"><span data-t="f.email"></span><input id="j-email" type="email" autocomplete="email" data-tp="f.emailph"></label>
-            <label class="full"><span data-t="f.pass"></span><input id="j-pass" type="password" autocomplete="new-password" minlength="8"></label>
+            <label class="full" id="j-email-l"><span data-t="f.email"></span><input id="j-email" type="email" autocomplete="email" data-tp="f.emailph"></label>
+            <label class="full" id="j-pass-l"><span data-t="f.pass"></span><input id="j-pass" type="password" autocomplete="new-password" minlength="8"></label>
             <label><span data-t="f.tel"></span><input id="j-tel" type="tel" autocomplete="tel" data-tp="f.telph"></label>
             <label><span data-t="f.country"></span><select id="j-country"></select></label>
             <label><span data-t="f.city"></span><input id="j-cityname" autocomplete="address-level2" data-tp="f.cityph"></label>
@@ -590,7 +633,7 @@ button[disabled]{opacity:.6;cursor:progress}
     </div>
     <div>
       <h3 data-t="foot.free">Freelances</h3>
-      <ul><li><a href="#devenir" data-t="foot.create"></a></li><li><a href="#comment" data-t="foot.paid"></a></li></ul>
+      <ul><li><a href="#devenir" data-t="foot.create"></a></li><li><a href="#" data-acc data-t="foot.acc"></a></li></ul>
     </div>
     <p class="small" data-t="foot.small"></p>
   </div>
@@ -639,7 +682,6 @@ fr:{
 'res.h':'Talents disponibles','sort.aria':'Trier','sort.note':'Mieux notés','sort.avis':"Plus d'avis",'sort.prix':'Prix',
 'count':n=>n?`${n} talent${n>1?'s':''} trouvé${n>1?'s':''}`:'Aucun talent trouvé',
 'empty':"Personne ne correspond à cette recherche pour l'instant.",'empty.btn':'Voir tous les talents',
-'note.demo':"Profils, avis, tarifs et illustrations d'exemple, pour la démonstration.",
 'ver':'✓ Vérifié','avail':'Disponible','freefrom':d=>`Libre le ${d}`,'reviews':'avis','from':'À partir de','view':'Voir le profil',
 'how.h':'Comment ça marche','st1h':'Trouvez la bonne personne','st1p':'Cherchez par métier, par compétence ou par pays. Chaque profil montre ses tarifs en monnaie locale, ses réalisations et les avis de ses clients.',
 'st2h':'Demandez un devis gratuit','st2p':'Décrivez votre besoin en quelques lignes. Le freelance vous répond avec un prix et un délai, et vous échangez directement sur WhatsApp.',
@@ -665,11 +707,6 @@ fr:{
 'dlg.aria':'Profil du freelance','close':'Fermer','idver':'✓ Identité vérifiée','rate':'Tarif','delay':'Délai','langs':'Langues','checks':'Vérifications','c.idok':'Identité vérifiée','c.idwait':'Identité en cours de vérification','c.proofwait':'Justificatif de métier en cours de vérification','skills':'Compétences',
 'works':'Réalisations','galnote':"Illustrations d'exemple : chaque freelance ajoute ses propres photos.",'gprev':'Réalisation précédente','gnext':'Réalisation suivante',
 'q.h':f=>`Demander un devis gratuit à ${f}`,'q.name':'Votre nom','q.need':'Votre besoin','q.ex':x=>`Ex. : ${x}`,'q.budget':c=>`Budget (${c})`,'q.when':'Pour quand'+NB+'?','when':['Dès que possible','Cette semaine','Ce mois-ci','Sans urgence'],'q.send':'Envoyer ma demande','q.thx':n=>`Merci ${n} !`,'q.demo':(f,tel)=>`Démo : sur le site en ligne, ${f} recevrait votre demande et vous répondrait sur WhatsApp au ${tel}.`,
-'quote':'Devis','book':'Réserver','pay.h':'Paiement sécurisé','back':'‹ Profil','p.free':'Freelance','p.service':'Prestation','p.qty':'Quantité','p.amt':'Montant','p.fee':'Frais de service (5 %)','p.tot':'Total','p.from':'Vous payez depuis','p.with':'Payer avec','p.meth':'Moyen de paiement','p.num':m=>`Numéro ${m}`,'p.numph':"Votre numéro avec l'indicatif",
-'p.cardnote':'Vous serez redirigé vers la page sécurisée de notre partenaire de paiement pour saisir votre carte Visa ou Mastercard. Azɔ̌ ne voit jamais vos numéros de carte.','p.banknote':"Vous recevrez une référence et les coordonnées bancaires pour faire le virement. La mission démarre dès que l'argent est reçu.",
-'p.safe':'Paiement protégé','p.safetxt':f=>`L'argent reste bloqué par Azɔ̌ jusqu'à ce que vous validiez le travail de ${f}. En cas de litige, notre équipe vous aide à trouver une solution ou vous rembourse.`,'p.go':x=>`Payer ${x}`,'p.demo':"Démo : montants et frais d'exemple, aucun paiement réel.",'p.err':m=>`Indiquez votre numéro ${m}.`,
-'w.card':'Paiement par carte','w.bank':'Virement','w.conf':'Confirmation','w.cardh':'Connexion au paiement sécurisé…','w.bankh':'Préparation du virement…','w.phoneh':'Validez sur votre téléphone','w.cardp':"Démo : sur le site en ligne, la page sécurisée de notre partenaire de paiement s'ouvrirait ici pour saisir votre carte.",'w.bankp':'Nous générons votre référence de virement.','w.phonep':(x,n,m)=>`Une demande de ${x} a été envoyée au ${n}. Confirmez le paiement avec votre code secret ${m}.`,'cancel':'Annuler',
-'o.ok':'Paiement réussi','o.bank':'Virement enregistré','o.paid':x=>`${x} payés`,'o.booked':'Commande réservée','o.okp':f=>`L'argent est bloqué en sécurité. ${f} reçoit votre commande et peut commencer.`,'o.bankp':(x,f)=>`Faites le virement de ${x} avec la référence ci-dessous. ${f} commence dès réception.`,'o.ref':'Référence','o.meth':'Moyen de paiement','o.date':'Date','o.track':'Suivi de la mission','o.recv':'Paiement reçu','o.wait':'Paiement attendu','o.held':x=>`${x} bloqués chez Azɔ̌`,'o.towire':x=>`${x} à virer`,'o.work':'Travail en cours','o.works':f=>`${f} vous écrit sur WhatsApp`,'o.deliv':'Livraison','o.delivs':'Vous recevez le travail','o.val':'Validation','o.vals':f=>`Vous validez, et ${f} reçoit son paiement`,'o.demo':"Démo : aucun argent n'a été débité.",'done':'Terminé'
 },
 en:{
 'pwa.t':'Install the Azɔ̌ app','pwa.p':'Free, no app store needed. It opens like a real app, even on a weak connection.','pwa.ios':'On iPhone: tap the Share button, then “Add to Home Screen”.','pwa.other':'In your browser menu, choose “Install app” or “Add to Home screen”.','pwa.install':'Install','pwa.later':'Not now','pwa.ok':'Got it','pwa.link':'Install the app','pwa.apk':'Or download the Android app (APK)','pwa.apkf':'Android app (APK)',
@@ -685,7 +722,6 @@ en:{
 'res.h':'Available talent','sort.aria':'Sort','sort.note':'Top rated','sort.avis':'Most reviews','sort.prix':'Price',
 'count':n=>n?`${n} freelancer${n>1?'s':''} found`:'No freelancer found',
 'empty':'No one matches this search yet.','empty.btn':'See all talent',
-'note.demo':'Sample profiles, reviews, rates and illustrations, for demonstration only.',
 'ver':'✓ Verified','avail':'Available','freefrom':d=>`Free from ${d}`,'reviews':'reviews','from':'From','view':'View profile',
 'how.h':'How it works','st1h':'Find the right person','st1p':'Search by skill, job or country. Every profile shows rates in local currency, past work and client reviews.',
 'st2h':'Ask for a free quote','st2p':'Describe what you need in a few lines. The freelancer replies with a price and a deadline, and you chat directly on WhatsApp.',
@@ -711,12 +747,83 @@ en:{
 'dlg.aria':'Freelancer profile','close':'Close','idver':'✓ ID verified','rate':'Rate','delay':'Turnaround','langs':'Languages','checks':'Checks','c.idok':'ID verified','c.idwait':'ID being checked','c.proofwait':'Proof of skill being checked','skills':'Skills',
 'works':'Work samples','galnote':'Sample illustrations: each freelancer uploads their own photos.','gprev':'Previous sample','gnext':'Next sample',
 'q.h':f=>`Ask ${f} for a free quote`,'q.name':'Your name','q.need':'What you need','q.ex':x=>`E.g. ${x}`,'q.budget':c=>`Budget (${c})`,'q.when':'When?','when':['As soon as possible','This week','This month','No rush'],'q.send':'Send my request','q.thx':n=>`Thanks ${n}!`,'q.demo':(f,tel)=>`Demo: on the live site, ${f} would get your request and reply on WhatsApp at ${tel}.`,
-'quote':'Quote','book':'Book','pay.h':'Secure payment','back':'‹ Profile','p.free':'Freelancer','p.service':'Service','p.qty':'Quantity','p.amt':'Amount','p.fee':'Service fee (5%)','p.tot':'Total','p.from':"You're paying from",'p.with':'Pay with','p.meth':'Payment method','p.num':m=>`${m} number`,'p.numph':'Your number with country code',
-'p.cardnote':"You'll be redirected to our payment partner's secure page to enter your Visa or Mastercard. Azɔ̌ never sees your card number.",'p.banknote':"You'll receive a reference and bank details for the transfer. The job starts as soon as the money arrives.",
-'p.safe':'Protected payment','p.safetxt':f=>`Azɔ̌ holds the money until you approve ${f}'s work. If there's a dispute, our team helps you find a solution or refunds you.`,'p.go':x=>`Pay ${x}`,'p.demo':'Demo: sample amounts and fees, no real payment.','p.err':m=>`Enter your ${m} number.`,
-'w.card':'Card payment','w.bank':'Bank transfer','w.conf':'Confirmation','w.cardh':'Connecting to secure payment…','w.bankh':'Preparing your transfer…','w.phoneh':'Approve on your phone','w.cardp':"Demo: on the live site, our payment partner's secure page would open here for your card.",'w.bankp':"We're generating your transfer reference.",'w.phonep':(x,n,m)=>`A request for ${x} has been sent to ${n}. Confirm the payment with your ${m} PIN.`,'cancel':'Cancel',
-'o.ok':'Payment successful','o.bank':'Transfer registered','o.paid':x=>`${x} paid`,'o.booked':'Booking confirmed','o.okp':f=>`The money is safely held. ${f} gets your order and can start.`,'o.bankp':(x,f)=>`Send the ${x} transfer with the reference below. ${f} starts as soon as it arrives.`,'o.ref':'Reference','o.meth':'Payment method','o.date':'Date','o.track':'Job tracking','o.recv':'Payment received','o.wait':'Payment pending','o.held':x=>`${x} held by Azɔ̌`,'o.towire':x=>`${x} to transfer`,'o.work':'Work in progress','o.works':f=>`${f} messages you on WhatsApp`,'o.deliv':'Delivery','o.delivs':'You receive the work','o.val':'Approval','o.vals':f=>`You approve, and ${f} gets paid`,'o.demo':'Demo: no money was charged.','done':'Done'
 }};
+Object.assign(T.fr,{
+'hero.lead':'Développeurs à Cotonou, graphistes à Abidjan, photographes à Accra, comptables à Douala… Trouvez un freelance vérifié partout en Afrique et recevez un devis gratuit.',
+'st1p':'Cherchez par métier, par compétence ou par pays. Chaque profil montre ses tarifs en monnaie locale, ses réalisations et ses vérifications.',
+'st2p':'Décrivez votre besoin en quelques lignes depuis votre compte gratuit. Le freelance vous répond sur WhatsApp avec un prix et un délai.',
+'st3h':'Suivez tout depuis votre espace','st3p':'Vos demandes et leurs réponses sont rangées dans votre espace. Le paiement en ligne sécurisé arrivera bientôt.',
+'perk3':'Les demandes des clients arrivent dans votre espace, et vous leur répondez directement sur WhatsApp',
+'foot.small':()=>`© ${new Date().getFullYear()} Azɔ̌ · Chaque freelance est vérifié avant d'apparaître sur le site.`,'foot.acc':'Mon espace',
+'acc.open':'Se connecter','acc.my':'Mon espace','acc.free':'Compte freelance','acc.client':'Compte client','admin.open':"Ouvrir l'administration",
+'a.h.login':'Connexion','a.h.signup':'Créer un compte client','a.h.forgot':'Mot de passe oublié','a.pass':'Mot de passe',
+'a.login':'Se connecter','a.signup':'Créer un compte','a.create':'Créer mon compte','a.forgot':'Mot de passe oublié ?','a.nosignup':'Pas encore de compte ? Créer un compte',
+'a.haveacc':'Déjà un compte ? Se connecter','a.isfree':'Vous êtes freelance ? Créez votre profil','a.send':'Envoyer','a.backlogin':'‹ Retour à la connexion',
+'a.forgotp':"Indiquez l'e-mail de votre compte et votre numéro WhatsApp. Notre équipe vous envoie un nouveau mot de passe sur WhatsApp.",
+'a.helpok':'Demande reçue','a.helpokp':tel=>`Si un compte existe avec cet e-mail, vous recevrez un nouveau mot de passe sur WhatsApp au ${tel}, en général sous 24 h.`,
+'a.why.need':"Connectez-vous ou créez un compte gratuit pour décrire votre besoin.",'a.myreqs':'Voir mes demandes',
+'q.login':'Créez un compte gratuit ou connectez-vous pour envoyer votre demande. Vous la suivez ensuite depuis votre espace.',
+'q.login2':'Connectez-vous pour envoyer votre demande de devis. C’est gratuit.',
+'q.self':'C’est votre fiche. Les demandes des clients arrivent dans votre espace.','q.needph':'Le travail, le délai, le lieu…',
+'q.sent':f=>`${f} reçoit votre demande et vous répond sur WhatsApp. Vous la suivez dans votre espace.`,'q.many':"Vous avez envoyé beaucoup de demandes aujourd'hui. Réessayez demain.",
+'e.need':'Décrivez votre besoin en quelques mots.','e.cat':'Choisissez une catégorie.','e.pass0':'Saisissez votre mot de passe.','e.login':'E-mail ou mot de passe incorrect.',
+'e.taken2':'Un compte existe déjà avec cet e-mail. Connectez-vous.','e.load':'Impossible de charger. Vérifiez votre connexion.',
+'e.loadlist':'Impossible de charger les talents. Vérifiez votre connexion internet.','e.already':'Vous avez déjà un profil freelance.','retry':'Réessayer','loading':'Chargement…',
+'need.bar':"Vous ne trouvez pas la bonne personne ? Décrivez votre besoin : l'équipe Azɔ̌ vous trouve un talent vérifié.",'need.btn':'Décrire mon besoin',
+'need.h':'Décrire mon besoin','need.sub':"L'équipe Azɔ̌ vous met en relation avec un talent vérifié",
+'need.sent':"L'équipe Azɔ̌ cherche le bon talent et vous écrit sur WhatsApp. Vous suivez votre demande dans votre espace.",
+'first.h':'Les premiers talents arrivent','first.p':"Chaque freelance est vérifié (identité et savoir-faire) avant d'apparaître ici. Décrivez déjà votre besoin : notre équipe vous trouve la bonne personne.",
+'tab.in':'Demandes reçues','tab.fiche':'Ma fiche','tab.sent':'Mes demandes','tab.me':'Mon compte',
+'st.pending.h':'Dossier en cours de vérification','st.pending.p':'Nous vérifions votre identité et votre justificatif, en général sous 48 h. Vous serez prévenu sur WhatsApp.',
+'st.verified.h':'Profil en ligne','st.verified.p':'Les clients peuvent vous trouver et vous envoyer des demandes.','see.mine':'Voir ma fiche',
+'st.rejected.h':'Dossier non accepté','st.rejected.p':"Votre dossier n'a pas pu être validé pour le moment.",
+'st.suspended.h':'Profil suspendu','st.suspended.p':"Votre profil n'est plus visible pour le moment.",
+'s.new':'Envoyée','s.seen':'Vue','s.answered':'Répondue','s.closed':'Close','sg.new':"Envoyée à l'équipe",'sg.seen':'En cours','sg.answered':'Traitée','sg.closed':'Close',
+'si.new':'Nouvelle','si.seen':'Vue','si.answered':'Répondue','si.closed':'Close','team':'Équipe Azɔ̌','budget':'Budget',
+'in.none':"Pas encore de demande. Elles arrivent ici dès qu'un client vous écrit.",'sent.none':"Vous n'avez pas encore envoyé de demande.",
+'wa.btn':'Répondre sur WhatsApp','wa.reply':(c,f)=>`Bonjour ${c}, c'est ${f}, freelance sur Azɔ̌. J'ai bien reçu votre demande de devis.`,
+'fiche.lock':"Votre nom, votre métier et votre catégorie ont été vérifiés par l'équipe : ils ne se modifient pas ici.",'fiche.busy':"Occupé jusqu'au (vide si disponible)",
+'save':'Enregistrer','saved':'Enregistré ✓','me.h':'Mes informations','me.pass':'Mot de passe','me.newpass':'Nouveau mot de passe (8 caractères minimum)','me.passbtn':'Changer le mot de passe','me.passok':'Mot de passe changé ✓','logout':'Se déconnecter',
+'j.asme':e=>`Connecté avec ${e} : votre profil freelance sera lié à ce compte.`,'j.already':'Vous avez déjà un profil freelance. Suivez votre dossier et vos demandes dans votre espace.','ok.follow':'Suivre mon dossier'
+});
+Object.assign(T.en,{
+'hero.lead':'Developers in Cotonou, designers in Abidjan, photographers in Accra, accountants in Douala… Find a verified freelancer anywhere in Africa and get a free quote.',
+'st1p':'Search by skill, job or country. Every profile shows its rates in local currency, its work and its checks.',
+'st2p':'Describe what you need in a few lines from your free account. The freelancer replies on WhatsApp with a price and a timeframe.',
+'st3h':'Track everything in your account','st3p':'Your requests and replies are kept in your account. Secure online payment is coming soon.',
+'perk3':'Client requests arrive in your account, and you reply to them directly on WhatsApp',
+'foot.small':()=>`© ${new Date().getFullYear()} Azɔ̌ · Every freelancer is verified before appearing on the site.`,'foot.acc':'My account',
+'acc.open':'Log in','acc.my':'My account','acc.free':'Freelancer account','acc.client':'Client account','admin.open':'Open admin',
+'a.h.login':'Log in','a.h.signup':'Create a client account','a.h.forgot':'Forgot password','a.pass':'Password',
+'a.login':'Log in','a.signup':'Create an account','a.create':'Create my account','a.forgot':'Forgot your password?','a.nosignup':'No account yet? Create one',
+'a.haveacc':'Already have an account? Log in','a.isfree':'Freelancer? Create your profile','a.send':'Send','a.backlogin':'‹ Back to log in',
+'a.forgotp':'Enter your account email and your WhatsApp number. Our team will send you a new password on WhatsApp.',
+'a.helpok':'Request received','a.helpokp':tel=>`If an account exists with this email, you'll get a new password on WhatsApp at ${tel}, usually within 24 hours.`,
+'a.why.need':'Log in or create a free account to describe what you need.','a.myreqs':'See my requests',
+'q.login':"Create a free account or log in to send your request. You can then track it from your account.",
+'q.login2':"Log in to send your quote request. It's free.",
+'q.self':"This is your profile. Client requests arrive in your account.",'q.needph':'The work, the timeframe, the place…',
+'q.sent':f=>`${f} gets your request and replies on WhatsApp. You can track it in your account.`,'q.many':"You've sent a lot of requests today. Please try again tomorrow.",
+'e.need':'Describe what you need in a few words.','e.cat':'Choose a category.','e.pass0':'Enter your password.','e.login':'Wrong email or password.',
+'e.taken2':'An account already exists with this email. Please log in.','e.load':"Couldn't load. Check your connection.",
+'e.loadlist':"Couldn't load the freelancers. Check your internet connection.",'e.already':'You already have a freelancer profile.','retry':'Try again','loading':'Loading…',
+'need.bar':"Can't find the right person? Describe what you need: the Azɔ̌ team will find you a verified freelancer.",'need.btn':'Describe what I need',
+'need.h':'Describe what I need','need.sub':'The Azɔ̌ team connects you with a verified freelancer',
+'need.sent':'The Azɔ̌ team looks for the right freelancer and messages you on WhatsApp. You can track your request in your account.',
+'first.h':'The first freelancers are on their way','first.p':'Every freelancer is verified (ID and skills) before appearing here. Describe what you need now: our team will find the right person.',
+'tab.in':'Requests received','tab.fiche':'My profile','tab.sent':'My requests','tab.me':'Account',
+'st.pending.h':'Application under review','st.pending.p':"We're checking your ID and proof of skill, usually within 48 hours. We'll let you know on WhatsApp.",
+'st.verified.h':'Profile live','st.verified.p':'Clients can find you and send you requests.','see.mine':'See my profile',
+'st.rejected.h':'Application not accepted','st.rejected.p':"Your application couldn't be approved for now.",
+'st.suspended.h':'Profile suspended','st.suspended.p':'Your profile is hidden for now.',
+'s.new':'Sent','s.seen':'Seen','s.answered':'Answered','s.closed':'Closed','sg.new':'Sent to the team','sg.seen':'In progress','sg.answered':'Handled','sg.closed':'Closed',
+'si.new':'New','si.seen':'Seen','si.answered':'Answered','si.closed':'Closed','team':'Azɔ̌ team','budget':'Budget',
+'in.none':'No requests yet. They arrive here as soon as a client writes to you.','sent.none':"You haven't sent any requests yet.",
+'wa.btn':'Reply on WhatsApp','wa.reply':(c,f)=>`Hello ${c}, this is ${f}, a freelancer on Azɔ̌. I've received your quote request.`,
+'fiche.lock':'Your name, job title and category were verified by the team, so they can’t be changed here.','fiche.busy':'Busy until (empty if available)',
+'save':'Save','saved':'Saved ✓','me.h':'My details','me.pass':'Password','me.newpass':'New password (at least 8 characters)','me.passbtn':'Change password','me.passok':'Password changed ✓','logout':'Log out',
+'j.asme':e=>`Logged in as ${e}: your freelancer profile will be linked to this account.`,'j.already':'You already have a freelancer profile. Track your application and requests in your account.','ok.follow':'Track my application'
+});
 const t=(k,...a)=>{const v=T[lang][k]??T.fr[k];return typeof v==='function'?v(...a):v;};
 const fmt=n=>n.toLocaleString(lang==='en'?'en-GB':'fr-FR');
 const dec=n=>lang==='en'?n.toFixed(1):n.toFixed(1).replace('.',',');
@@ -752,120 +859,20 @@ const opsFor=c=>CO[c]?CO[c].pay.filter(m=>m!=='bank'):['mm','bankacc'];
 const mname=m=>({card:t('m.card'),bank:t('m.bank'),mm:t('m.mm'),bankacc:t('m.bankacc')})[m]||m;
 const AV=[[R,'#fff'],[G,'#fff'],[I,'#fff'],[Y,K],[K,Y]];
 
-/* ---------- illustrations de réalisations ---------- */
-const ACC=[[Y,'#f2a20c'],[G,'#05592f'],[R,'#9c2711'],[I,'#1a2452'],['#ff8357','#c22f17']];
-const lg=(id,a,b,x2=1,y2=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
-const Ln=(x,y,w,c='#d3c9bf')=>`<rect x="${x}" y="${y}" width="${w}" height="3" rx="1.5" fill="${c}"/>`;
-const rng=(n,f)=>Array.from({length:n},(_,k)=>f(k)).join('');
-const SC={
-browser:(v,a,id)=>{let s='';
- if(v==='shop'){const cs=[a[0],R,G,I,Y,'#ff8357'];s=rng(3,c=>rng(2,r=>{const x=24+c*38,y=31+r*37,f=cs[(c+r*3)%6];return `<rect x="${x}" y="${y}" width="32" height="24" rx="4" fill="${f}"/><path d="M${x+16} ${y+5}l7 7-7 7-7-7z" fill="#fff" opacity=".55"/>${Ln(x,y+27,20)}<rect x="${x+22}" y="${y+27}" width="10" height="3" rx="1.5" fill="${a[1]}"/>`;}));}
- else if(v==='site'){s=`<rect x="24" y="31" width="112" height="36" rx="5" fill="url(#${id}h)"/><circle cx="116" cy="44" r="10" fill="#fff" opacity=".35"/><rect x="32" y="40" width="46" height="5" rx="2.5" fill="#fff"/><rect x="32" y="49" width="32" height="4" rx="2" fill="#fff" opacity=".7"/><rect x="32" y="57" width="20" height="6" rx="3" fill="${K}"/>${rng(3,c=>`<rect x="${24+c*38}" y="73" width="34" height="28" rx="4" fill="#f4efe9"/><rect x="${28+c*38}" y="78" width="12" height="9" rx="2" fill="${[R,G,I][c]}"/>${Ln(28+c*38,91,24)}`)}`;}
- else if(v==='article'){s=`<rect x="24" y="31" width="74" height="40" rx="4" fill="url(#${id}h)"/><path d="M24 71l20-18 14 12 12-9 28 15z" fill="#fff" opacity=".45"/><circle cx="84" cy="42" r="6" fill="#fff" opacity=".7"/>${[78,85,92,99].map((y,k)=>Ln(24,y,[74,66,70,40][k])).join('')}<rect x="106" y="31" width="30" height="5" rx="2.5" fill="${a[1]}"/>${[41,48,55,62,69].map(y=>Ln(106,y,28,'#ddd3ca')).join('')}`;}
- else if(v==='pdp'){s=`<rect x="24" y="31" width="50" height="50" rx="6" fill="#f4efe9"/><path d="M41 46h16v4l3 3v20a3 3 0 0 1-3 3H41a3 3 0 0 1-3-3V53l3-3z" fill="${a[0]}"/><rect x="40" y="58" width="18" height="8" rx="2" fill="#fff" opacity=".8"/><rect x="82" y="33" width="52" height="5" rx="2.5" fill="#3a2f2b"/>${Ln(82,43,40)}${Ln(82,50,46)}<rect x="82" y="60" width="24" height="6" rx="3" fill="${a[1]}"/><rect x="82" y="71" width="44" height="10" rx="5" fill="${K}"/>${rng(4,c=>`<rect x="${24+c*28}" y="88" width="24" height="14" rx="3" fill="#f4efe9"/>`)}`;}
- else if(v==='dash'){s=`${rng(3,c=>`<rect x="${24+c*38}" y="31" width="34" height="18" rx="4" fill="#f4efe9"/>${Ln(28+c*38,35,14,'#bfb3a8')}<rect x="${28+c*38}" y="41" width="22" height="5" rx="2.5" fill="${[a[0],G,R][c]}"/>`)}<rect x="24" y="54" width="112" height="48" rx="4" fill="#faf7f3"/>${rng(7,k=>{const h=[14,22,18,28,24,34,38][k];return `<rect x="${32+k*14}" y="${96-h}" width="9" height="${h}" rx="2" fill="${a[0]}" opacity="${(.55+k*.06).toFixed(2)}"/>`;})}<path d="M34 86l14-6 14 3 14-10 14 2 14-12 14-6" fill="none" stroke="${R}" stroke-width="2" stroke-linecap="round"/>`;}
- else {s=`<rect x="24" y="31" width="112" height="71" rx="4" fill="#faf7f3"/><path d="M30 92L48 84 64 86 80 70 96 72 112 52 130 40V96H30z" fill="${a[0]}" opacity=".25"/><path d="M30 92L48 84 64 86 80 70 96 72 112 52 130 40" fill="none" stroke="${a[1]}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="130" cy="40" r="3.5" fill="${a[1]}"/>${[[40,48],[70,40],[100,34]].map(([x,y])=>`<path d="M${x} ${y+5}l-4-4a2.4 2.4 0 0 1 4-3 2.4 2.4 0 0 1 4 3z" fill="${R}"/>`).join('')}`;}
- return `<defs>${lg(id+'b',a[0],a[1])}${lg(id+'h',a[0],a[1],1,0)}</defs><rect width="160" height="120" fill="url(#${id}b)"/><rect x="16" y="14" width="128" height="94" rx="7" fill="#fff"/><path d="M16 21a7 7 0 0 1 7-7h114a7 7 0 0 1 7 7v5H16z" fill="#efe9e2"/><circle cx="24" cy="20" r="2" fill="#ff5f57"/><circle cx="31" cy="20" r="2" fill="#febc2e"/><circle cx="38" cy="20" r="2" fill="#28c840"/>${s}`;},
-phone:(v,a,id)=>{let s='';
- if(v==='app'){s=`<rect x="59" y="14" width="42" height="14" fill="${a[0]}"/><rect x="63" y="19" width="20" height="4" rx="2" fill="#fff"/>${rng(4,r=>`<circle cx="66" cy="${38+r*16}" r="5" fill="${[R,G,Y,I][r]}"/><rect x="74" y="${34+r*16}" width="22" height="3.4" rx="1.7" fill="#3a2f2b"/>${Ln(74,40+r*16,14)}`)}<circle cx="93" cy="98" r="6" fill="${a[1]}"/><path d="M90.5 98h5M93 95.5v5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`;}
- else if(v==='chat'){s=`<rect x="59" y="14" width="42" height="92" fill="#ece5dd"/><rect x="59" y="14" width="42" height="11" fill="${G}"/>${[[62,30,26,'#fff'],[70,44,28,'#d9fdd3'],[62,58,30,'#fff'],[66,72,32,'#d9fdd3'],[62,86,22,'#fff']].map(([x,y,w,f])=>`<rect x="${x}" y="${y}" width="${w}" height="10" rx="3" fill="${f}"/>${Ln(x+3,y+3.5,w-8,'#9b9089')}`).join('')}`;}
- else {s=`<rect x="59" y="14" width="42" height="92" fill="url(#${id}h)"/><circle cx="80" cy="50" r="9" fill="#3a2a22"/><path d="M66 106c0-18 6-30 14-30s14 12 14 30z" fill="${Y}"/><path d="M70 88h20" stroke="${R}" stroke-width="3"/>${[44,58,72].map(y=>`<circle cx="96" cy="${y}" r="3" fill="#fff" opacity=".9"/>`).join('')}<rect x="62" y="96" width="24" height="3" rx="1.5" fill="#fff"/><rect x="62" y="101" width="36" height="2" rx="1" fill="#fff" opacity=".5"/><rect x="62" y="101" width="14" height="2" rx="1" fill="#fff"/>`;}
- return `<defs>${lg(id+'b',a[0],a[1])}${lg(id+'h',a[1],a[0],0,1)}</defs><rect width="160" height="120" fill="url(#${id}b)"/><circle cx="26" cy="22" r="18" fill="#fff" opacity=".12"/><circle cx="138" cy="100" r="26" fill="#fff" opacity=".1"/><rect x="55" y="6" width="50" height="108" rx="10" fill="#141416"/><rect x="59" y="14" width="42" height="92" rx="4" fill="#fff"/>${s}<rect x="73" y="9" width="14" height="2.6" rx="1.3" fill="#333"/>`;},
-doc:(v,a,id)=>{let s='';
- if(v==='contract'){s=`${Ln(44,22,50,'#3a2f2b')}${[32,38,44,50,56,62,68,74].map(y=>Ln(44,y,30)+Ln(84,y,30)).join('')}<path d="M79 30v52" stroke="#e5ddd4"/><circle cx="104" cy="94" r="10" fill="none" stroke="${a[1]}" stroke-width="2"/><circle cx="104" cy="94" r="6" fill="${a[0]}" opacity=".5"/><path d="M46 96q6-6 10 0t12-2" fill="none" stroke="${I}" stroke-width="1.6"/>`;}
- else if(v==='ledger'||v==='sheet'){s=`<rect x="40" y="20" width="80" height="9" fill="${v==='sheet'?G:a[1]}"/>${rng(8,r=>`<rect x="40" y="${31+r*8}" width="80" height="7" fill="${r%2?'#fff':'#f6f1ec'}"/>${Ln(43,33+r*8,22)}<rect x="${100-(r*7%13)}" y="${33+r*8}" width="${16+(r*7%13)}" height="3" rx="1.5" fill="#9b9089"/>`)}<path d="M68 20v76M96 20v76" stroke="#e5ddd4"/><rect x="40" y="97" width="80" height="9" fill="${a[0]}" opacity=".35"/><rect x="98" y="100" width="20" height="3" rx="1.5" fill="${K}"/>${v==='sheet'?`<rect x="90" y="58" width="32" height="26" rx="3" fill="#fff" stroke="#e5ddd4"/>${rng(4,k=>`<rect x="${95+k*6}" y="${80-[6,10,8,14][k]}" width="4" height="${[6,10,8,14][k]}" fill="${a[0]}"/>`)}`:''}`;}
- else if(v==='payslip'){s=`<rect x="42" y="20" width="12" height="12" rx="3" fill="${a[0]}"/>${Ln(58,22,40,'#3a2f2b')}${Ln(58,28,26)}${[40,48,56,64,72].map(y=>Ln(44,y,34)+Ln(96,y,20,'#9b9089')).join('')}<rect x="42" y="84" width="76" height="12" rx="3" fill="${a[0]}" opacity=".3"/><rect x="46" y="88.5" width="20" height="3" rx="1.5" fill="${K}"/><rect x="92" y="88" width="22" height="4" rx="2" fill="${K}"/>`;}
- else if(v==='report'){s=`${Ln(44,22,46,'#3a2f2b')}${Ln(44,28,30)}<rect x="44" y="36" width="72" height="32" rx="3" fill="#f6f1ec"/>${rng(5,k=>`<rect x="${50+k*13}" y="${64-[10,16,12,20,24][k]}" width="8" height="${[10,16,12,20,24][k]}" rx="1.5" fill="${a[0]}"/>`)}${[74,80,86,92].map((y,k)=>`<circle cx="46" cy="${y+1.5}" r="1.5" fill="${a[1]}"/>`+Ln(51,y,[50,42,56,36][k])).join('')}`;}
- else {s=`${Ln(44,22,44,'#3a2f2b')}${[32,38,44,50,56,62,68,74,80,86].map((y,k)=>Ln(44,y,[70,64,72,60,70,66,72,58,70,50][k])).join('')}<path d="M60 39.5h22M78 57.5h26" stroke="${R}" stroke-width="1.6"/><path d="M50 71q8 3 16 0" fill="none" stroke="${R}" stroke-width="1.4"/><circle cx="116" cy="40" r="4" fill="none" stroke="${R}" stroke-width="1.4"/><path d="M104 102l12-12 4 4-12 12h-4z" fill="${a[0]}"/>`;}
- return `<defs>${lg(id+'b',a[0],a[1])}</defs><rect width="160" height="120" fill="url(#${id}b)"/><rect x="38" y="16" width="88" height="100" rx="3" fill="#000" opacity=".15" transform="rotate(4 82 66)"/><rect x="34" y="12" width="92" height="100" rx="3" fill="#fff"/>${s}`;},
-video:(v,a,id)=>{let s='';
- if(v==='subs')s=`<rect x="34" y="68" width="92" height="16" rx="3" fill="#000" opacity=".55"/><rect x="44" y="72" width="72" height="3" rx="1.5" fill="#fff"/><rect x="56" y="78" width="48" height="3" rx="1.5" fill="${Y}"/>`;
- else if(v==='clip')s=`<path d="M40 10l14 80H26zM120 10l14 80h-28z" fill="${Y}" opacity=".25"/><circle cx="80" cy="46" r="7" fill="${K}"/><path d="M68 90c0-16 5-30 12-30s12 14 12 30z" fill="${K}"/><path d="M88 52l6-6" stroke="#ccc" stroke-width="2.4" stroke-linecap="round"/>`;
- else if(v==='ad')s=`<g transform="rotate(-8 112 34)"><rect x="96" y="22" width="34" height="20" rx="4" fill="${R}"/><text x="113" y="37" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-weight="800" font-size="12" fill="#fff">-20%</text></g><rect x="30" y="52" width="22" height="32" rx="3" fill="#fff"/><rect x="34" y="58" width="14" height="10" rx="2" fill="${a[0]}"/><rect x="56" y="60" width="20" height="24" rx="3" fill="#fff"/><rect x="59" y="64" width="14" height="8" rx="2" fill="${G}"/>`;
- else s=`${rng(3,k=>`<circle cx="${60+k*16}" cy="66" r="4" fill="${K}"/><path d="M${54+k*16} 84c0-8 2.6-13 6-13s6 5 6 13z" fill="${K}"/>`)}<circle cx="80" cy="44" r="11" fill="#fff" opacity=".9"/><path d="M76.5 38.5l9.5 5.5-9.5 5.5z" fill="${K}"/>`;
- const p=v==='subs'?88:56;
- return `<defs>${lg(id+'b','#2a2220','#0e0a09',0,1)}${lg(id+'s',a[0],a[1],0,1)}</defs><rect width="160" height="120" fill="url(#${id}b)"/><rect x="12" y="10" width="136" height="80" rx="6" fill="url(#${id}s)"/><circle cx="118" cy="30" r="10" fill="#fff" opacity=".5"/><path d="M12 72l34-20 26 14 22-12 54 22v8a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6z" fill="#000" opacity=".22"/>${s}<rect x="12" y="100" width="136" height="4" rx="2" fill="#fff" opacity=".2"/><rect x="12" y="100" width="${p}" height="4" rx="2" fill="${a[0]}"/><circle cx="${12+p}" cy="102" r="4" fill="#fff"/>`;},
-design:(v,a,id)=>{
- if(v==='logo')return `<defs>${lg(id+'b','#fff8ec','#efe0cc')}</defs><rect width="160" height="120" fill="url(#${id}b)"/><rect x="34" y="34" width="92" height="56" rx="5" fill="${a[1]}" transform="rotate(-8 80 62)"/><g transform="rotate(4 78 59)"><rect x="30" y="30" width="96" height="58" rx="5" fill="#fff"/><circle cx="56" cy="59" r="15" fill="${a[0]}"/><path d="M56 49c6 4 6 15 0 19-6-4-6-15 0-19z" fill="#fff"/><rect x="78" y="52" width="36" height="6" rx="3" fill="${K}"/><rect x="78" y="62" width="24" height="4" rx="2" fill="${a[1]}"/></g>`;
- if(v==='poster')return `<defs>${lg(id+'b',a[1],K,0,1)}${lg(id+'p',Y,'#ff8357',0,1)}</defs><rect width="160" height="120" fill="url(#${id}b)"/><rect x="46" y="8" width="68" height="104" rx="3" fill="url(#${id}p)"/><circle cx="80" cy="44" r="16" fill="${R}"/>${rng(12,k=>{const q=k*Math.PI/6;return `<path d="M${(80+Math.cos(q)*21).toFixed(1)} ${(44+Math.sin(q)*21).toFixed(1)}L${(80+Math.cos(q)*27).toFixed(1)} ${(44+Math.sin(q)*27).toFixed(1)}" stroke="${R}" stroke-width="2.4" stroke-linecap="round"/>`;})}<rect x="54" y="78" width="52" height="8" rx="2" fill="${K}"/><rect x="60" y="90" width="40" height="4" rx="2" fill="${K}" opacity=".6"/><rect x="66" y="99" width="28" height="4" rx="2" fill="#fff"/>`;
- return `<defs>${lg(id+'b','#fff4ea','#f3dccb')}${lg(id+'j','#c2185b','#7a0f3a',0,1)}</defs><rect width="160" height="120" fill="url(#${id}b)"/><ellipse cx="82" cy="108" rx="46" ry="5" fill="#000" opacity=".12"/><rect x="62" y="12" width="16" height="10" rx="2" fill="${a[1]}"/><path d="M60 24h20v8l6 8v62a4 4 0 0 1-4 4H58a4 4 0 0 1-4-4V40l6-8z" fill="url(#${id}j)"/><rect x="54" y="56" width="32" height="30" fill="${a[0]}"/><path d="M70 61c5 3 5 12 0 15-5-3-5-12 0-15z" fill="#fff"/><rect x="60" y="80" width="20" height="3" rx="1.5" fill="#fff"/><path d="M96 66h22l-3 38a3 3 0 0 1-3 3h-10a3 3 0 0 1-3-3z" fill="#fff" opacity=".7"/><path d="M98 74h18l-2.4 30h-13z" fill="url(#${id}j)"/><circle cx="112" cy="64" r="5" fill="${G}"/>`;},
-couture:(v,a,id)=>{
- const pats=`<pattern id="${id}d" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M3 .8l2.2 2.2L3 5.2.8 3z" fill="#fff"/></pattern><pattern id="${id}s" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="2.2" height="5" fill="#fff"/></pattern><pattern id="${id}o" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#fff"/></pattern>`;
- const dress=(x,y,c,pat,sc)=>`<g transform="translate(${x} ${y}) scale(${sc})"><path d="M-2 -14a3 3 0 1 1 3 3" fill="none" stroke="#6b5a52" stroke-width="1.4"/><path d="M-14 -6L1 -11 16 -6" fill="none" stroke="#6b5a52" stroke-width="1.6"/><path d="M-6 -8h14l7 6-4 6-3-2 4 36H-12l4-36-3 2-4-6z" fill="${c}"/><path d="M-6 -8h14l7 6-4 6-3-2 4 36H-12l4-36-3 2-4-6z" fill="url(#${id}${pat})" opacity=".55"/><rect x="-6" y="6" width="14" height="3" fill="${K}" opacity=".6"/></g>`;
- if(v==='dresses')return `<defs>${lg(id+'b','#f8efe4','#e9d6c2',0,1)}${pats}</defs><rect width="160" height="120" fill="url(#${id}b)"/><rect x="10" y="16" width="140" height="3" rx="1.5" fill="#6b5a52"/>${dress(40,34,a[0],'d',1.3)}${dress(80,34,R,'s',1.3)}${dress(120,34,G,'o',1.3)}<rect y="104" width="160" height="16" fill="#d8c2ac"/>`;
- if(v==='runway')return `<defs>${lg(id+'b','#2a2220','#0e0a09',0,1)}${pats}<radialGradient id="${id}l" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="160" height="120" fill="url(#${id}b)"/><path d="M60 0h40l30 120H30z" fill="url(#${id}l)"/><path d="M50 120l20-40h20l20 40z" fill="#3a2f2b"/><circle cx="81" cy="31" r="6" fill="#5a3a2a"/>${dress(80,50,a[0],'d',1.15)}<path d="M74 94l-2 12M86 94l2 12" stroke="#5a3a2a" stroke-width="3" stroke-linecap="round"/>`;
- return `<defs>${lg(id+'b',a[0],a[1])}</defs><rect width="160" height="120" fill="url(#${id}b)"/><circle cx="130" cy="20" r="26" fill="#fff" opacity=".12"/>${[[30,78,'#fff'],[30,62,'#f2ece6'],[34,46,Y]].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="100" height="18" rx="3" fill="${c}" stroke="#000" stroke-opacity=".1"/><path d="M${x+42} ${y}l8 8 8-8" fill="none" stroke="#b5aaa0" stroke-width="1.6"/><circle cx="${x+50}" cy="${y+12}" r="1.4" fill="#999"/>`).join('')}<rect x="108" y="88" width="16" height="10" rx="2" fill="${R}"/>`;},
-photo:(v,a,id)=>{
- if(v==='wedding')return `<defs>${lg(id+'b','#ffd9a8',a[0],0,1)}</defs><rect width="160" height="120" fill="url(#${id}b)"/>${[[20,20,10],[140,30,14],[120,96,8],[30,96,12]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".3"/>`).join('')}${rng(15,k=>{const q=Math.PI+k*Math.PI/14;return `<circle cx="${(80+Math.cos(q)*44).toFixed(1)}" cy="${(82+Math.sin(q)*50).toFixed(1)}" r="4.5" fill="${[R,'#fff',G][k%3]}"/>`;})}<path d="M36 82v38M124 82v38" stroke="#6b5a52" stroke-width="3"/><circle cx="70" cy="58" r="7" fill="#3a2418"/><path d="M60 120c0-28 4-50 10-50s10 22 10 50z" fill="#fff"/><circle cx="92" cy="56" r="7" fill="#3a2418"/><path d="M84 120V74a8 8 0 0 1 16 0v46z" fill="${a[1]}"/><path d="M84 78h16" stroke="${Y}" stroke-width="3"/>`;
- if(v==='product')return `<defs>${lg(id+'b','#fbe9de',a[0],0,1)}</defs><rect width="160" height="120" fill="url(#${id}b)"/><circle cx="80" cy="44" r="40" fill="#fff" opacity=".35"/>${[[48,84,22],[86,76,26],[122,88,18]].map(([x,y,r])=>`<rect x="${x-r}" y="${y}" width="${r*2}" height="${120-y}" fill="#fff"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="5" fill="#f1e8e0"/>`).join('')}<rect x="40" y="60" width="16" height="24" rx="3" fill="${R}"/><rect x="44" y="54" width="8" height="7" rx="1.5" fill="${K}"/><path d="M78 46h16v4l3 3v23H75V53l3-3z" fill="${a[1]}"/><rect x="77" y="58" width="18" height="10" rx="2" fill="#fff" opacity=".8"/><ellipse cx="122" cy="80" rx="12" ry="4" fill="${K}"/><rect x="110" y="72" width="24" height="9" fill="${G}"/><ellipse cx="122" cy="72" rx="12" ry="4" fill="#2fd38a"/>`;
- return `<defs>${lg(id+'b','#2a2a35','#14141b',0,1)}${lg(id+'s',a[0],a[1])}</defs><rect width="160" height="120" fill="url(#${id}b)"/><rect x="34" y="10" width="92" height="46" rx="3" fill="url(#${id}s)"/><rect x="44" y="20" width="50" height="5" rx="2.5" fill="#fff"/><rect x="44" y="30" width="36" height="3.4" rx="1.7" fill="#fff" opacity=".7"/><rect x="44" y="37" width="42" height="3.4" rx="1.7" fill="#fff" opacity=".7"/><circle cx="112" cy="68" r="5" fill="#c58a5a"/><rect x="104" y="74" width="16" height="18" rx="2" fill="#6b4b3a"/>${rng(14,k=>`<circle cx="${(12+k*10.5).toFixed(1)}" cy="${k%2?104:110}" r="6" fill="#0b0b10"/>`)}`;},
-school:(v,a,id)=>{
- if(v==='board')return `<rect width="160" height="120" fill="#caa57a"/><rect x="10" y="10" width="140" height="90" rx="4" fill="#1f4d3a" stroke="#8a6a48" stroke-width="4"/><text x="22" y="42" font-family="'Chalkboard SE','Comic Sans MS',system-ui,sans-serif" font-size="16" fill="#f4f1e8">x² + 2x = 8</text><text x="22" y="66" font-family="'Chalkboard SE','Comic Sans MS',system-ui,sans-serif" font-size="13" fill="${Y}">x = 2,  x = −4</text><path d="M108 86h28l-28-32z" fill="none" stroke="#f4f1e8" stroke-width="1.6"/><path d="M108 80h6v6" fill="none" stroke="#f4f1e8" stroke-width="1.2"/><rect x="20" y="104" width="30" height="4" rx="2" fill="#f4f1e8"/><rect x="56" y="104" width="12" height="4" rx="2" fill="${Y}"/>`;
- if(v==='notes')return `<defs>${lg(id+'b',a[0],a[1])}<pattern id="${id}g" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#cfe0f0" stroke-width=".8"/></pattern></defs><rect width="160" height="120" fill="url(#${id}b)"/><rect x="24" y="12" width="112" height="96" rx="4" fill="#fff"/><rect x="24" y="12" width="112" height="96" rx="4" fill="url(#${id}g)"/><path d="M36 92h88M56 100V22" stroke="${I}" stroke-width="1.4"/><path d="M40 28q14 66 28 62t26-40 26-22" fill="none" stroke="${R}" stroke-width="2.4" stroke-linecap="round"/><path d="M114 88l18-30 5 3-18 30-6 3z" fill="${Y}"/>`;
- return `<defs>${lg(id+'b',a[0],a[1])}</defs><rect width="160" height="120" fill="url(#${id}b)"/>${[[-10,R],[-2,G],[6,I]].map(([r,b],k)=>`<g transform="rotate(${r} 80 62)"><rect x="${36+k*4}" y="${26+k*6}" width="88" height="58" rx="5" fill="#fff" stroke="#000" stroke-opacity=".08"/><path d="M${36+k*4} ${36+k*6}v-5a5 5 0 0 1 5-5h78a5 5 0 0 1 5 5v5z" fill="${b}"/>${rng(3,j=>Ln(44+k*4,44+k*6+j*9,[60,50,40][j]))}</g>`).join('')}<circle cx="120" cy="92" r="9" fill="#18a35c"/><path d="M115.5 92l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;},
-night:(v,a,id)=>{
- const sky=`<defs>${lg(id+'b','#141a3a','#05060f',0,1)}${lg(id+'w','#3a1f14','#120a06',0,1)}</defs>`;
- if(v==='dj')return sky+`<rect width="160" height="120" fill="url(#${id}b)"/>${[[30,R],[80,a[0]],[130,G]].map(([x,c])=>`<path d="M${x} 0l-24 80h48z" fill="${c}" opacity=".25"/>`).join('')}<circle cx="80" cy="48" r="7" fill="#3a2418"/><path d="M70 66c0-8 4-12 10-12s10 4 10 12z" fill="${a[0]}"/><path d="M72 46a8 8 0 0 1 16 0" fill="none" stroke="#111" stroke-width="2.4"/><rect x="30" y="64" width="100" height="24" rx="3" fill="#2a2a35"/><circle cx="52" cy="72" r="8" fill="#111" stroke="#555"/><circle cx="108" cy="72" r="8" fill="#111" stroke="#555"/><rect x="70" y="66" width="20" height="10" rx="1.5" fill="#ddd"/>${rng(12,k=>`<circle cx="${(8+k*13.5).toFixed(1)}" cy="${k%2?106:112}" r="7" fill="#000"/>`)}`;
- if(v==='lights')return sky+`<rect width="160" height="120" fill="url(#${id}w)"/><path d="M0 16q40 26 80 8t80 6" fill="none" stroke="#666" stroke-width="1"/>${rng(12,k=>{const x=6+k*13.5,y=(18+Math.sin(k*.55)*10).toFixed(1),c=[Y,R,G,'#fff'][k%4];return `<circle cx="${x}" cy="${y}" r="7" fill="${c}" opacity=".2"/><circle cx="${x}" cy="${y}" r="3" fill="${c}"/>`;})}<rect y="98" width="160" height="22" fill="#2a1a12"/>${[[44,a[0]],[70,R],[100,G],[124,'#fff']].map(([x,c],k)=>`<circle cx="${x}" cy="${62+k%2*4}" r="6" fill="#1a1010"/><path d="M${x-8} 100c0-18 4-28 8-28s8 10 8 28z" fill="${c}"/>`).join('')}`;
- return sky+`<rect width="160" height="120" fill="url(#${id}b)"/><circle cx="128" cy="24" r="10" fill="#fff4d4"/>${[[0,60,22],[20,44,18],[36,70,20],[54,36,16],[68,56,24],[90,40,18],[106,62,20],[124,48,18],[140,66,20]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${120-y}" fill="#0d1230"/>${rng(6,k=>`<rect x="${x+3+(k%2)*(w/2-1)}" y="${y+6+Math.floor(k/2)*10}" width="4" height="4" fill="${(x+k)%3?Y:'#2a3366'}" opacity=".85"/>`)}`).join('')}<path d="M0 84q40 10 80 0t80 0" fill="none" stroke="#777" stroke-width=".8"/>${rng(10,k=>`<circle cx="${8+k*16}" cy="${(86+Math.sin(k)*2).toFixed(1)}" r="2.4" fill="${[Y,R,G][k%3]}"/>`)}<rect y="100" width="160" height="20" fill="${K}"/><rect x="66" y="88" width="28" height="12" rx="2" fill="${a[0]}"/>`;}
-};
-const art=(p,k,suf,label)=>{const [sc,v]=p.sc[k];const a=ACC[(p.i+k)%ACC.length];return `<svg viewBox="0 0 160 120" role="img" aria-label="${esc(label)}" preserveAspectRatio="xMidYMid slice">${SC[sc](v,a,`a${p.i}k${k}${suf}`)}</svg>`;};
-
-/* ---------- profils ---------- */
-const P=[
-{n:'Mahougnon Agbo',c:'web',city:'Cotonou',country:'Bénin',price:35000,rate:4.9,rev:41,ok:true,lang:['Français','Fon','Anglais'],sc:[['browser','shop'],['phone','app'],['browser','site']],
- fr:{job:'Développeur web et mobile',unit:'jour',days:'Site vitrine en 10 jours',skills:['React','Flutter','Laravel','Paiement Mobile Money'],bio:"Je conçois des sites et des applications rapides, pensés pour les connexions mobiles. J'intègre les paiements Mobile Money pour les boutiques en ligne de toute l'Afrique de l'Ouest.",work:['Boutique en ligne pour une marque de wax','Application de livraison de repas à Cotonou',"Site d'une école privée à Godomey"],ex:'un site pour ma boutique avec paiement Mobile Money',proof:'Licence en informatique vérifiée'},
- en:{job:'Web and mobile developer',unit:'day',days:'Showcase site in 10 days',skills:['React','Flutter','Laravel','Mobile money payments'],bio:'I build fast websites and apps designed for mobile connections. I add mobile money payments to online shops across West Africa.',work:['Online shop for a wax fabric brand','Food delivery app in Cotonou','Website for a private school in Godomey'],ex:'a website for my shop with mobile money payments',proof:'Computer science degree verified'}},
-{n:'Aya Kouassi',c:'design',city:'Abidjan',country:"Côte d'Ivoire",price:25000,rate:4.8,rev:37,ok:true,lang:['Français','Baoulé','Anglais'],sc:[['design','logo'],['design','poster'],['design','pack']],
- fr:{job:'Graphiste, identité visuelle',unit:'logo',days:'Logo en 5 jours',skills:['Logo','Identité visuelle','Affiches','Figma'],bio:"Graphiste depuis sept ans, je crée des identités visuelles qui parlent aux clients d'ici : logos, cartes de visite, affiches et visuels pour les réseaux sociaux.",work:["Identité d'une marque de cosmétiques au karité","Affiches d'un festival de musique à Abidjan","Emballage d'un jus de bissap"],ex:'un logo et des cartes de visite pour mon salon',proof:'Portfolio de 40 réalisations vérifié'},
- en:{job:'Graphic designer, brand identity',unit:'logo',days:'Logo in 5 days',skills:['Logo','Brand identity','Posters','Figma'],bio:'A graphic designer for seven years, I create brand identities that speak to local customers: logos, business cards, posters and social media visuals.',work:['Identity for a shea butter cosmetics brand','Posters for a music festival in Abidjan','Packaging for a hibiscus (bissap) juice'],ex:'a logo and business cards for my salon',proof:'Portfolio of 40 projects verified'}},
-{n:'Sènan Hounkpè',c:'couture',city:'Porto-Novo',country:'Bénin',price:15000,rate:5.0,rev:63,ok:true,lang:['Français','Goun','Fon'],sc:[['couture','dresses'],['couture','runway'],['couture','uniforms']],
- fr:{job:'Couturière et styliste',unit:'tenue',days:'Tenue prête en 7 jours',skills:['Wax','Kanvô','Tenues de cérémonie','Retouches'],bio:"Je réalise des tenues sur mesure en wax, bazin et kanvô pour les mariages, baptêmes et fêtes. J'envoie aussi mes créations dans la diaspora.",work:['Tenues assorties pour un mariage de 40 invités','Collection en kanvô pour un défilé',"Uniformes d'un hôtel à Ouidah"],ex:'trois tenues assorties pour un mariage en mars',proof:'CQP couture-habillement vérifié'},
- en:{job:'Tailor and fashion designer',unit:'outfit',days:'Outfit ready in 7 days',skills:['Wax','Kanvô','Ceremony outfits','Alterations'],bio:'I make made-to-measure outfits in wax, bazin and kanvô for weddings, naming ceremonies and parties. I also ship my creations to the diaspora.',work:['Matching outfits for a 40-guest wedding','Kanvô collection for a fashion show','Uniforms for a hotel in Ouidah'],ex:'three matching outfits for a wedding in March',proof:'Tailoring apprenticeship certificate (CQP) verified'}},
-{n:'Kwame Mensah',c:'photo',city:'Accra',country:'Ghana',price:1000,rate:4.7,rev:29,ok:true,freeFrom:'2026-12-08',lang:['Anglais','Twi','Français'],sc:[['photo','wedding'],['photo','product'],['video','clip']],
- fr:{job:'Photographe et vidéaste',unit:'jour',days:'Photos livrées en 72 h',skills:['Mariages','Photo produit','Drone','Montage'],bio:"Je couvre mariages, concerts et événements d'entreprise, et je réalise des photos produits soignées pour les boutiques en ligne.",work:["Reportage d'un mariage traditionnel ashanti",'Catalogue de 120 produits cosmétiques',"Clip d'un artiste afrobeats"],ex:'des photos de mes 30 produits pour Instagram',proof:'Attestations de 3 clients vérifiées'},
- en:{job:'Photographer and videographer',unit:'day',days:'Photos delivered in 72 hours',skills:['Weddings','Product photography','Drone','Editing'],bio:'I cover weddings, concerts and corporate events, and shoot clean product photos for online shops.',work:['Traditional Ashanti wedding coverage','Catalogue of 120 cosmetics products','Music video for an Afrobeats artist'],ex:'photos of my 30 products for Instagram',proof:'References from 3 clients verified'}},
-{n:'Gloria Ahouansou',c:'textes',city:'Cotonou',country:'Bénin',price:18000,rate:4.9,rev:35,ok:true,lang:['Français','Anglais','Fon','Yoruba'],sc:[['video','subs'],['doc','contract'],['photo','stage']],
- fr:{job:'Traductrice et interprète',unit:'jour',days:'Réponse sous 24 h',skills:['Traduction','Français ↔ anglais','Fon','Sous-titrage'],bio:"Traductrice diplômée, je traduis vos documents, contrats et vidéos entre le français, l'anglais, le fon et le yoruba. Je fais aussi l'interprétariat en réunion.",work:["Sous-titrage d'un documentaire en fon","Traduction des statuts d'une ONG","Interprétariat lors d'un salon à Lagos"],ex:'traduire un contrat de 10 pages en anglais',proof:'Master en traduction vérifié'},
- en:{job:'Translator and interpreter',unit:'day',days:'Reply within 24 hours',skills:['Translation','French ↔ English','Fon','Subtitling'],bio:'A qualified translator, I translate your documents, contracts and videos between French, English, Fon and Yoruba. I also interpret at meetings.',work:['Subtitles for a documentary in Fon',"Translation of an NGO's statutes",'Interpreting at a trade fair in Lagos'],ex:'translate a 10-page contract into English',proof:"Master's in translation verified"}},
-{n:'Abdoulaye Diop',c:'marketing',city:'Dakar',country:'Sénégal',price:75000,rate:4.6,rev:22,ok:false,lang:['Français','Wolof','Anglais'],sc:[['phone','reels'],['phone','chat'],['browser','stats']],
- fr:{job:'Community manager',unit:'mois',days:'Démarrage sous 48 h',skills:['Facebook','TikTok','Publicité Meta','WhatsApp Business'],bio:"J'anime les pages des commerçants et des PME : publications, vidéos courtes, réponses aux clients et publicités ciblées en Afrique de l'Ouest.",work:["Lancement d'une boutique de pagnes sur TikTok","Campagne WhatsApp pour une pharmacie","Gestion des pages d'un hôtel à Saly"],ex:'gérer la page Facebook de mon restaurant',proof:''},
- en:{job:'Community manager',unit:'month',days:'Starts within 48 hours',skills:['Facebook','TikTok','Meta ads','WhatsApp Business'],bio:'I run social pages for shops and small businesses: posts, short videos, replies to customers and targeted ads across West Africa.',work:['Launching a fabric shop on TikTok','WhatsApp campaign for a pharmacy','Managing the pages of a hotel in Saly'],ex:"manage my restaurant's Facebook page",proof:''}},
-{n:'Brice Nkoulou',c:'compta',city:'Douala',country:'Cameroun',price:30000,rate:4.8,rev:16,ok:true,lang:['Français','Anglais','Ewondo'],sc:[['doc','ledger'],['doc','payslip'],['doc','sheet']],
- fr:{job:'Comptable indépendant',unit:'jour',days:'Bilan en 15 jours',skills:['SYSCOHADA','Déclarations fiscales','Paie','Excel'],bio:"J'accompagne les petites entreprises : tenue des comptes selon le SYSCOHADA, déclarations fiscales et gestion de la paie.",work:['Comptabilité de 8 PME à Douala et Yaoundé',"Mise en place de la paie d'une clinique",'Formation Excel pour une coopérative'],ex:'tenir la comptabilité de ma boutique chaque mois',proof:'Licence en comptabilité vérifiée'},
- en:{job:'Freelance accountant',unit:'day',days:'Year-end accounts in 15 days',skills:['SYSCOHADA','Tax returns','Payroll','Excel'],bio:'I support small businesses: bookkeeping under SYSCOHADA, tax returns and payroll.',work:['Bookkeeping for 8 SMEs in Douala and Yaoundé','Setting up payroll for a clinic','Excel training for a cooperative'],ex:"do my shop's books every month",proof:'Accounting degree verified'}},
-{n:'Edwige Kpadonou',c:'cours',city:'Abomey-Calavi',country:'Bénin',price:4000,rate:4.9,rev:52,ok:true,lang:['Français','Fon'],sc:[['school','board'],['school','notes'],['school','cards']],
- fr:{job:'Professeure de maths et physique',unit:'heure',days:'À domicile ou en ligne',skills:['Maths','Physique','BEPC','BAC'],bio:"Je prépare les élèves au BEPC et au BAC, à domicile ou en ligne partout en Afrique francophone. Méthode simple, exercices corrigés et suivi avec les parents.",work:['Groupe de révision BAC série D','Soutien hebdomadaire pour des élèves de 3e','Fiches de révision BEPC'],ex:'deux cours par semaine pour mon fils en 3e',proof:'Licence de mathématiques vérifiée'},
- en:{job:'Maths and physics tutor',unit:'hour',days:'At home or online',skills:['Maths','Physics','BEPC','BAC'],bio:'I prepare students for the BEPC and BAC exams, at home or online across French-speaking Africa. Simple method, corrected exercises and regular updates for parents.',work:['BAC science revision group','Weekly tutoring for 9th-grade students','BEPC revision sheets'],ex:'two lessons a week for my son in 9th grade',proof:'Maths degree verified'}},
-{n:'Wanjiku Kamau',c:'musique',city:'Nairobi',country:'Kenya',price:25000,rate:4.9,rev:48,ok:true,freeFrom:'2026-12-14',lang:['Anglais','Swahili','Kikuyu'],sc:[['night','dj'],['night','lights'],['night','rooftop']],
- fr:{job:'DJ et animatrice',unit:'soirée',days:'Matériel son inclus',skills:['DJ','Afrobeats','Sonorisation','Mariages'],bio:"J'anime mariages, lancements et soirées d'entreprise avec mon propre matériel, de l'amapiano au benga en passant par l'afrobeats.",work:["Soirée de fin d'année d'une banque",'Mariage de 300 invités à Naivasha','Résidence mensuelle dans un rooftop de Nairobi'],ex:'animer un mariage le samedi 9 janvier',proof:"Attestations de 2 organisateurs d'événements vérifiées"},
- en:{job:'DJ and MC',unit:'night',days:'Sound system included',skills:['DJ','Afrobeats','Sound system','Weddings'],bio:'I play weddings, launches and corporate parties with my own sound system, from amapiano to benga to Afrobeats.',work:["A bank's end-of-year party",'A 300-guest wedding in Naivasha','Monthly residency at a Nairobi rooftop'],ex:'DJ a wedding on Saturday 9 January',proof:'References from 2 event organisers verified'}},
-{n:'Chiamaka Okafor',c:'web',city:'Lagos',country:'Nigeria',price:90000,rate:4.8,rev:14,ok:true,lang:['Anglais','Igbo','Yoruba'],sc:[['browser','dash'],['doc','report'],['doc','sheet']],
- fr:{job:'Analyste de données',unit:'jour',days:'Travail à distance',skills:['Python','Power BI','Excel','Tableaux de bord'],bio:"Je transforme vos fichiers Excel en tableaux de bord clairs pour suivre ventes, stocks ou projets. Je travaille à distance pour des clients de tout le continent.",work:["Tableau de bord des ventes d'un distributeur","Automatisation des rapports d'une ONG",'Formation Power BI pour une start-up fintech'],ex:'un tableau de bord de mes ventes mensuelles',proof:'Master en statistique vérifié'},
- en:{job:'Data analyst',unit:'day',days:'Remote work',skills:['Python','Power BI','Excel','Dashboards'],bio:'I turn your Excel files into clear dashboards to track sales, stock or projects. I work remotely for clients across the continent.',work:['Sales dashboard for a distributor','Automated reporting for an NGO','Power BI training for a fintech start-up'],ex:'a dashboard of my monthly sales',proof:"Master's in statistics verified"}},
-{n:'Kossi Adjovi',c:'textes',city:'Lomé',country:'Togo',price:10000,rate:4.7,rev:21,ok:false,lang:['Français','Éwé','Mina'],sc:[['browser','article'],['browser','pdp'],['doc','thesis']],
- fr:{job:'Rédacteur web',unit:'article',days:'Article livré en 48 h',skills:['Rédaction web','SEO','Fiches produits','Relecture'],bio:"J'écris des articles, des pages de site et des fiches produits bien placés sur Google, et je relis mémoires et rapports.",work:["40 articles pour un blog de voyage en Afrique de l'Ouest","Fiches produits d'une épicerie en ligne",'Relecture de mémoires de master'],ex:'cinq articles pour le blog de mon agence',proof:''},
- en:{job:'Web copywriter',unit:'article',days:'Article delivered in 48 hours',skills:['Web copywriting','SEO','Product descriptions','Proofreading'],bio:'I write articles, web pages and product descriptions that rank well on Google, and I proofread theses and reports.',work:['40 articles for a West Africa travel blog','Product descriptions for an online grocery',"Proofreading master's theses"],ex:"five articles for my agency's blog",proof:''}},
-{n:'Aïcha Ouédraogo',c:'photo',city:'Ouagadougou',country:'Burkina Faso',price:25000,rate:4.8,rev:18,ok:true,lang:['Français','Mooré','Dioula'],sc:[['phone','reels'],['video','film'],['video','ad']],
- fr:{job:'Monteuse vidéo',unit:'jour',days:'Vidéo livrée en 3 jours',skills:['Montage vidéo','Reels','After Effects','Sous-titres'],bio:"Je monte des Reels, des publicités et des vidéos d'entreprise dynamiques, sous-titrées pour être vues même sans le son.",work:["Série de Reels pour une marque de beurre de karité","Film de présentation d'une ONG","Publicités vidéo d'un supermarché"],ex:'monter 4 vidéos courtes pour TikTok',proof:'Portfolio de 30 vidéos vérifié'},
- en:{job:'Video editor',unit:'day',days:'Video delivered in 3 days',skills:['Video editing','Reels','After Effects','Subtitles'],bio:'I edit lively Reels, ads and corporate videos, subtitled so they work even with the sound off.',work:['Reels series for a shea butter brand','Presentation film for an NGO','Video ads for a supermarket'],ex:'edit 4 short videos for TikTok',proof:'Portfolio of 30 videos verified'}}
-].map((p,i)=>({...p,i,cur:CO[p.country].cur}));
-
 /* ---------- base de données (Supabase) ---------- */
 const SB_URL='https://krbcimwhyyvozfwvaqeh.supabase.co',SB_KEY='sb_publishable_gmfy8hx6CHzLTPKHUG_Nfg_xvvteeBe';
-const sbc=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}}):null;
-let LIVE=false,LISTP=P;
+const sbc=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'azo-auth'}}):null;
+let LISTP=[],loaded=false,loadErr=false;
 const UNITS=['day','hour','project','month','piece'];
 const unitL=(u,lg)=>(T[lg]['u.'+u]||T[lg]['u.day']);
 const expLabel=k=>{const i=Number(String(k||'').slice(1));return (t('exp')[i])||'';};
 const fromDb=(r,i)=>{
   const pics=(r.portfolio_items||[]).slice().sort((a,b)=>a.position-b.position).map(x=>sbc.storage.from('portfolio').getPublicUrl(x.storage_path).data.publicUrl);
   const base={job:r.title,bio:r.bio||'',skills:r.skills||[],work:[],ex:'',proof:r.proof_label||''};
-  return {i,real:true,id:r.id,n:r.display_name,c:r.category_id,city:r.city,country:r.country,price:Number(r.price_amount)||0,rate:r.rating==null?0:Number(r.rating),rev:r.reviews_count||0,ok:!!r.id_verified,lang:r.languages||[],pics,exp:r.experience,sc:[],cur:CUR[r.currency]?r.currency:'XOF',fr:{...base,unit:unitL(r.price_unit,'fr'),days:''},en:{...base,unit:unitL(r.price_unit,'en'),days:''}};
+  return {i,real:true,id:r.id,n:r.display_name,c:r.category_id,city:r.city,country:r.country,price:Number(r.price_amount)||0,rate:r.rating==null?0:Number(r.rating),rev:r.reviews_count||0,ok:!!r.id_verified,lang:r.languages||[],pics,exp:r.experience,sc:[],cur:CUR[r.currency]?r.currency:'XOF',freeFrom:r.available_from&&r.available_from>new Date().toISOString().slice(0,10)?r.available_from:'',fr:{...base,unit:unitL(r.price_unit,'fr'),days:''},en:{...base,unit:unitL(r.price_unit,'en'),days:''}};
 };
 const L=p=>p[lang];
 const freeTxt=p=>p.freeFrom?t('freefrom',new Date(p.freeFrom+'T12:00:00').toLocaleDateString(lang==='en'?'en-GB':'fr-FR',{day:'numeric',month:'short'})):t('avail');
-const plural=(n,u)=>lang==='en'?`${n} ${u}${n>1?'s':''}`:`${n} ${u}${n>1&&!/[sx]$/.test(u)?'s':''}`;
 
 /* ---------- bienvenue ---------- */
 const HELLO=[['Akwaaba','bienvenue en twi, Ghana','welcome in Twi, Ghana'],['Karibu','bienvenue en swahili, Afrique de l’Est','welcome in Swahili, East Africa'],['Ẹ káàbọ̀','bienvenue en yoruba, Nigeria et Bénin','welcome in Yoruba, Nigeria and Benin'],['Dalal ak jàmm','bienvenue en wolof, Sénégal','welcome in Wolof, Senegal'],['Woezɔ','bienvenue en éwé, Togo et Ghana','welcome in Ewe, Togo and Ghana'],['Barka da zuwa','bienvenue en haoussa, Nigeria et Niger','welcome in Hausa, Nigeria and Niger'],['Boyei malamu','bienvenue en lingala, Congo','welcome in Lingala, Congo'],['Siyakwamukela','bienvenue en zoulou, Afrique du Sud','welcome in Zulu, South Africa']];
@@ -892,9 +899,15 @@ const list=()=>{
   return r.sort(by[st.sort]);
 };
 const render=()=>{
-  const r=list();const key=lang+':'+(r.map(p=>p.i).join(',')||'none');
-  $('#count').textContent=t('count',r.length);
-  if(key!==shown){shown=key;$('#grid').innerHTML=r.length?r.map(card).join(''):`<div class="empty"><p>${t('empty')}</p><button class="btn" type="button" data-reset>${t('empty.btn')}</button></div>`;}
+  const r=list();const state=!loaded?'load':loadErr?'err':!LISTP.length?'first':'ok';
+  const key=lang+':'+state+':'+(r.map(p=>p.i).join(',')||'none');
+  $('#count').textContent=state==='ok'?t('count',r.length):'';
+  hideEl('#needbar',state!=='ok');hideEl('#sort',state!=='ok');
+  if(key!==shown){shown=key;$('#grid').innerHTML=
+    state==='load'?'<div class="card sk" aria-hidden="true"></div>'.repeat(3)
+    :state==='err'?`<div class="empty"><p>${t('e.loadlist')}</p><button class="btn" type="button" data-retry>${t('retry')}</button></div>`
+    :state==='first'?`<div class="empty first"><h3>${t('first.h')}</h3><p>${t('first.p')}</p><div class="row2"><button class="btn y" type="button" data-need>${t('need.btn')}</button><a class="btn ghost" href="#devenir">${t('nav.join')}</a></div></div>`
+    :r.length?r.map(card).join(''):`<div class="empty"><p>${t('empty')}</p><div class="row2"><button class="btn" type="button" data-reset>${t('empty.btn')}</button><button class="btn y" type="button" data-need>${t('need.btn')}</button></div></div>`;}
   const chips=[];
   if(st.cat)chips.push(`<button type="button" data-clear="cat">${esc(catL(st.cat))} ×</button>`);
   if(st.country)chips.push(`<button type="button" data-clear="country">${esc(cn(st.country))} ×</button>`);
@@ -914,114 +927,243 @@ $('#pop').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!
 $('#patch').addEventListener('click',e=>{const x=e.target.closest('.tile');if(!x)return;st.cat=st.cat===x.dataset.c?'':x.dataset.c;render();if(st.cat)setTimeout(toResults,still()?0:350);});
 $('#active').addEventListener('click',e=>{const b=e.target.closest('[data-clear]');if(!b)return;const k=b.dataset.clear;st[k]='';if(k==='q')$('#q').value='';if(k==='country')$('#country').value='';render();});
 
-/* ---------- fiche profil et paiement ---------- */
+/* ---------- fiche profil, compte, demandes ---------- */
 const dlg=$('#dlg');
 const digits=x=>String(x).replace(/\D/g,'');
 const shakeIt=el=>{if(!el)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');};
-const thanks=(box,title,text)=>{const d=document.createElement('div');d.className='ok';const b=document.createElement('b');b.textContent=title;d.append(b,text);box.replaceChildren(d);};
-const PHONE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>';
-const CARD='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg>';
-const BANK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>';
-const SHIELD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v6c0 4.5-3.2 7.8-7.5 9-4.3-1.2-7.5-4.5-7.5-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>';
+const thanks=(box,title,text)=>{const d=document.createElement('div');d.className='ok';const b=document.createElement('b');b.textContent=title;d.append(b,text);box.replaceChildren(d);return d;};
 const OKC='<svg class="okc" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#18a35c"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>';
-const MCOL=[[Y,K],[I,'#fff'],[G,'#fff'],[R,'#fff']];
-const FEE=.05;
-const isPhone=m=>m!=='card'&&m!=='bank';
-const methList=c=>[...(CO[c]?CO[c].pay:[]),'card'];
-let pay=null,tmr=0;
 const setView=(html,back)=>{$('#dlgbody').innerHTML=`<div class="view${back?' back':''}">${html}</div>`;dlg.scrollTop=0;};
 const mini='<div class="frise mini" aria-hidden="true"><i></i></div>';
-const head=(title,back)=>`<div class="dh ph">${back?`<button class="back" type="button" data-back>${t('back')}</button>`:''}<h3>${title}</h3></div>${mini}`;
-const amt=()=>{const a=LISTP[pay.i].price*pay.qty,f=Math.round(a*FEE);return{a,f,t:a+f};};
-
-const galHTML=(p,d)=>{
-  const bar=`<div class="galbar"><h4>${t('works')}</h4><div class="arrows"><button type="button" data-gal="-1" aria-label="${t('gprev')}">‹</button><button type="button" data-gal="1" aria-label="${t('gnext')}">›</button></div></div>`;
-  if(p.real)return p.pics.length?`<div>${bar}<div class="gal" id="gal" tabindex="0">${p.pics.map((u,k)=>`<figure><img src="${esc(u)}" alt="${esc(t('works')+' '+(k+1))}" loading="lazy"></figure>`).join('')}</div></div>`:'';
-  return `<div>${bar}<div class="gal" id="gal" tabindex="0">${[0,1,2].map(k=>`<figure>${art(p,k,'s',d.work[k])}<figcaption>${esc(d.work[k])}</figcaption></figure>`).join('')}</div><p class="note" style="margin:8px 0 0">${t('galnote')}</p></div>`;
+const head=(title,sub)=>`<div class="dh ph"><div><h3>${title}</h3>${sub?`<div class="sub"><span>${sub}</span></div>`:''}</div></div>${mini}`;
+const showDlg=()=>{if(!dlg.open){dlg.classList.remove('out');dlg.style.removeProperty('--dy');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}};
+const today=()=>new Date().toISOString().slice(0,10);
+const dateL=d=>new Date(d).toLocaleDateString(lang==='en'?'en-GB':'fr-FR',{day:'numeric',month:'short',year:'numeric'});
+const waLink=(tel,msg)=>`https://wa.me/${digits(tel)}?text=${encodeURIComponent(msg)}`;
+const isEmail=x=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);
+const busy=(btn,on)=>{if(!btn)return;btn.disabled=on;if(on){btn.dataset.l=btn.textContent;btn.textContent=t('sending');}else if(btn.dataset.l)btn.textContent=btn.dataset.l;};
+const api=async(action,data,token)=>{
+  try{
+    const h={'Content-Type':'application/json'};if(token)h.Authorization='Bearer '+token;
+    const r=await fetch(SB_URL+'/functions/v1/azo-api',{method:'POST',headers:h,body:JSON.stringify({action,data})});
+    const o=await r.json().catch(()=>({}));return r.ok&&o.ok?o:{error:o.error||'send'};
+  }catch(_){return {error:'net'};}
 };
+let CUR_OPEN=null,after=null,accTab='';
+
+/* fiche d'un freelance */
+const galHTML=p=>p.pics.length?`<div><div class="galbar"><h4>${t('works')}</h4><div class="arrows"><button type="button" data-gal="-1" aria-label="${t('gprev')}">‹</button><button type="button" data-gal="1" aria-label="${t('gnext')}">›</button></div></div><div class="gal" id="gal" tabindex="0">${p.pics.map((u,k)=>`<figure><img src="${esc(u)}" alt="${esc(t('works')+' '+(k+1))}" loading="lazy"></figure>`).join('')}</div></div>`:'';
 const factsHTML=(p,d)=>{
-  const items=[[t('rate'),`${money(p.price,p.cur)} / ${esc(d.unit)}`],p.real?[t('f.exp'),esc(expLabel(p.exp))]:[t('delay'),esc(d.days)]];
+  const items=[[t('rate'),`${money(p.price,p.cur)} / ${esc(d.unit)}`]];
+  if(expLabel(p.exp))items.push([t('f.exp'),esc(expLabel(p.exp))]);
   if(p.lang.length)items.push([t('langs'),p.lang.map(x=>esc(ln(x))).join(', ')]);
   return `<div class="facts${items.length===2?' two':''}">${items.map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')}</div>`;
 };
-const open=(i,back)=>{
-  const p=LISTP[i];const d=L(p);const [b,f]=AV[i%AV.length];const first=p.n.split(' ')[0];
-  if(pay&&pay.i!==i)pay=null;
+const reqFields=(curS,budgetPh)=>`<div class="fields"><label>${t('q.name')}<input id="q-name" autocomplete="name" value="${esc(ME?.name||'')}"></label><label>${t('f.tel')}<input id="q-tel" type="tel" autocomplete="tel" placeholder="${t('f.telph')}" value="${esc(ME?.tel||'')}"></label><label class="full">${t('q.need')}<textarea id="q-need" maxlength="4000" placeholder="${esc(t('q.needph'))}"></textarea></label><label>${t('q.budget',curS)}<input id="q-budget" inputmode="numeric"${budgetPh?` placeholder="${fmt(budgetPh)}"`:''}></label><label>${t('q.when')}<select id="q-when">${t('when').map(w=>`<option>${esc(w)}</option>`).join('')}</select></label></div>`;
+const quoteBox=(p,first)=>{
+  if(ME&&ME.id===p.id)return `<div class="quote" id="qbox"><p class="muted">${t('q.self')}</p></div>`;
+  if(!ME)return `<div class="quote" id="qbox"><h4>${esc(t('q.h',first))}</h4><p class="muted">${t('q.login')}</p><div class="row2"><button class="btn y" type="button" data-auth="login">${t('a.login')}</button><button class="btn ghost" type="button" data-auth="signup">${t('a.signup')}</button></div></div>`;
+  return `<div class="quote" id="qbox"><h4>${esc(t('q.h',first))}</h4><form id="qform" novalidate>${reqFields(CUR[p.cur].s,p.price*3)}<p class="err" role="alert"></p><button class="btn y" type="submit">${t('q.send')}</button></form></div>`;
+};
+const readReq=()=>{
+  const r={client_name:$('#q-name').value.trim(),client_whatsapp:$('#q-tel').value.trim(),need:$('#q-need').value.trim(),budget_amount:Number(digits($('#q-budget').value))||null,timing:$('#q-when').value};
+  if(r.client_name.length<2)return [null,t('e.name')];
+  if(digits(r.client_whatsapp).length<8)return [null,t('e.tel')];
+  if(r.need.length<5)return [null,t('e.need')];
+  return [r,''];
+};
+const sendReq=async(form,row,okText)=>{
+  const err=form.querySelector('.err');const [r,er]=readReq();
+  if(er){err.textContent=er;shakeIt(form);return;}
+  const btn=form.querySelector('button[type=submit]');busy(btn,true);err.textContent='';
+  const {error}=await sbc.from('quote_requests').insert({...row,...r,client_id:ME.id});
+  if(error){busy(btn,false);err.textContent=/too_many/.test(error.message||'')?t('q.many'):t('q.err');return;}
+  if(!ME.tel){ME.tel=r.client_whatsapp;sbc.from('profiles').update({whatsapp:r.client_whatsapp}).eq('id',ME.id).then(()=>{});}
+  const ok=thanks(form.parentElement,t('q.thx',r.client_name.split(' ')[0]),okText);
+  const w=document.createElement('div');w.style.marginTop='14px';
+  const b=document.createElement('button');b.type='button';b.className='btn ghost';b.dataset.acc='sent';b.textContent=t('a.myreqs');w.append(b);ok.append(w);
+  dlg.querySelector('.paybar .acts')?.remove();
+};
+const open=i=>{
+  const p=LISTP[i];if(!p)return;const d=L(p);const [b,f]=AV[i%AV.length];const first=p.n.split(' ')[0];const mine=!!(ME&&ME.id===p.id);
   setView(`<div class="dh"><div class="av" style="background:${b};color:${f}" aria-hidden="true">${esc(ini(p.n))}</div><div><h3>${esc(p.n)}</h3><div class="sub"><span>${esc(d.job)}</span><span>${esc(p.city)}, ${esc(cn(p.country))}</span><span>${p.rev?`★ ${dec(p.rate)} (${p.rev} ${t('reviews')})`:t('newp')}</span>${p.ok?`<span>${t('idver')}</span>`:''}</div></div></div>${mini}
-<div class="db"><p class="bio">${esc(d.bio)}</p>
-${galHTML(p,d)}
+<div class="db">${d.bio?`<p class="bio">${esc(d.bio)}</p>`:''}
+${galHTML(p)}
 ${factsHTML(p,d)}
 <div><h4>${t('checks')}</h4><ul class="checks"><li class="${p.ok?'y':'n'}">${p.ok?t('c.idok'):t('c.idwait')}</li><li class="${d.proof?'y':'n'}">${d.proof?esc(d.proof):t('c.proofwait')}</li></ul></div>
-<div><h4>${t('skills')}</h4><div class="tags">${d.skills.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div>
-<div class="quote" id="qbox"><h4>${esc(t('q.h',first))}</h4>
-<form id="qform"><div class="fields"><label>${t('q.name')}<input id="q-name" required autocomplete="name"></label><label>${t('f.tel')}<input id="q-tel" type="tel" required autocomplete="tel" placeholder="${t('f.telph')}"></label><label class="full">${t('q.need')}<textarea id="q-need" required placeholder="${esc(t('q.ex',d.ex))}"></textarea></label><label>${t('q.budget',CUR[p.cur].s)}<input id="q-budget" inputmode="numeric" placeholder="${fmt(p.price*3)}"></label><label>${t('q.when')}<select id="q-when">${t('when').map(w=>`<option>${esc(w)}</option>`).join('')}</select></label></div><p class="err" id="qerr" role="alert"></p><button class="btn y" type="submit">${t('q.send')}</button></form></div></div>
-<div class="paybar"><div><div class="from">${t('from')}</div><div class="price">${money(p.price,p.cur)} <small>/ ${esc(d.unit)}</small></div></div>${p.real?`<div class="acts"><button class="btn y" type="button" data-go>${t('q.ask')}</button></div>`:`<div class="acts"><button class="btn ghost" type="button" data-go>${t('quote')}</button><button class="btn y" type="button" data-pay="${i}">${t('book')}</button></div>`}</div>`,back);
-  $('#qform').addEventListener('submit',async e=>{
+${d.skills.length?`<div><h4>${t('skills')}</h4><div class="tags">${d.skills.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div>`:''}
+${quoteBox(p,first)}</div>
+<div class="paybar"><div><div class="from">${t('from')}</div><div class="price">${money(p.price,p.cur)} <small>/ ${esc(d.unit)}</small></div></div>${mine?'':`<div class="acts"><button class="btn y" type="button" data-go>${t('q.ask')}</button></div>`}</div>`);
+  const fm=$('#qform');
+  if(fm)fm.addEventListener('submit',e=>{e.preventDefault();sendReq(fm,{freelancer_id:p.id,currency:p.cur},t('q.sent',first));});
+  CUR_OPEN={kind:'profile',i};
+  showDlg();
+};
+
+/* demande libre à l'équipe */
+const needView=()=>{
+  if(!ME){after=needView;authView('login','a.why.need');return;}
+  const cur=(CO[ME.country]||{}).cur||'XOF';
+  setView(`${head(t('need.h'),t('need.sub'))}<div class="db"><form id="nform" novalidate><div class="fields"><label class="full">${t('f.cat')}<select id="n-cat">${opt('',t('choose'),!st.cat)}${CATS.map(c=>opt(c.id,catL(c.id),c.id===st.cat)).join('')}</select></label></div>${reqFields(CUR[cur].s,0)}<p class="err" role="alert"></p><button class="btn y" type="submit">${t('q.send')}</button></form></div>`);
+  const fm=$('#nform');
+  fm.addEventListener('submit',e=>{e.preventDefault();if(!$('#n-cat').value){fm.querySelector('.err').textContent=t('e.cat');shakeIt(fm);return;}sendReq(fm,{category_id:$('#n-cat').value,currency:cur},t('need.sent'));});
+  CUR_OPEN={kind:'need'};
+  showDlg();
+};
+
+/* connexion, création de compte, mot de passe oublié */
+const authView=(mode,why)=>{
+  const w=why?`<p class="muted">${t(why)}</p>`:'';
+  const email=`<label class="full">${t('f.email')}<input id="a-email" type="email" autocomplete="email" inputmode="email" data-tp="f.emailph" placeholder="${t('f.emailph')}"></label>`;
+  const tel=full=>`<label${full?' class="full"':''}>${t('f.tel')}<input id="a-tel" type="tel" autocomplete="tel" placeholder="${t('f.telph')}"></label>`;
+  const trap='<input id="a-web" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">';
+  let body='';
+  if(mode==='login')body=`${w}<form id="aform" novalidate><div class="fields">${email}<label class="full">${t('a.pass')}<input id="a-pass" type="password" autocomplete="current-password"></label></div><p class="err" role="alert"></p><button class="btn y wide" type="submit">${t('a.login')}</button></form><div class="alt"><button type="button" class="lnk" data-auth="forgot">${t('a.forgot')}</button><button type="button" class="lnk" data-auth="signup">${t('a.nosignup')}</button></div>`;
+  else if(mode==='signup')body=`${w}<form id="aform" novalidate>${trap}<div class="fields"><label class="full">${t('f.name')}<input id="a-name" autocomplete="name" placeholder="${t('f.nameph')}"></label>${email}${tel(false)}<label>${t('f.country')}<select id="a-country">${[...ALL].sort(byName).map(c=>opt(c,cn(c))).join('')+opt('other',t('other'))}</select></label><label class="full">${t('f.pass')}<input id="a-pass" type="password" autocomplete="new-password" minlength="8"></label></div><p class="err" role="alert"></p><button class="btn y wide" type="submit">${t('a.create')}</button></form><div class="alt"><button type="button" class="lnk" data-auth="login">${t('a.haveacc')}</button><a class="lnk" href="#devenir" data-close>${t('a.isfree')}</a></div>`;
+  else body=`<p class="muted">${t('a.forgotp')}</p><form id="aform" novalidate>${trap}<div class="fields">${email}${tel(true)}</div><p class="err" role="alert"></p><button class="btn y wide" type="submit">${t('a.send')}</button></form><div class="alt"><button type="button" class="lnk" data-auth="login">${t('a.backlogin')}</button></div>`;
+  setView(`${head(t('a.h.'+mode))}<div class="db">${body}</div>`);
+  $('#aform').addEventListener('submit',e=>{e.preventDefault();authGo(mode,e.target);});
+  if(CUR_OPEN&&CUR_OPEN.kind!=='auth')CUR_OPEN={kind:'auth'};else if(!CUR_OPEN)CUR_OPEN={kind:'auth'};
+  showDlg();
+};
+const authGo=async(mode,form)=>{
+  const err=form.querySelector('.err');const btn=form.querySelector('button[type=submit]');
+  const em=($('#a-email')?.value||'').trim().toLowerCase();
+  const fail=m=>{busy(btn,false);err.textContent=m;shakeIt(form);};
+  err.textContent='';
+  if(mode==='signup'&&$('#a-name').value.trim().length<2)return fail(t('e.name'));
+  if(!isEmail(em))return fail(t('e.email'));
+  if(mode==='login'){
+    const pw=$('#a-pass').value;if(!pw)return fail(t('e.pass0'));
+    busy(btn,true);
+    const {error}=await sbc.auth.signInWithPassword({email:em,password:pw});
+    if(error)return fail(/invalid|credentials/i.test(error.message||'')?t('e.login'):t('e.send'));
+    await loadMe();busy(btn,false);afterAuth();return;
+  }
+  const tel=$('#a-tel').value.trim();
+  if(digits(tel).length<8)return fail(t('e.tel'));
+  if(mode==='signup'){
+    const pw=$('#a-pass').value;if(pw.length<8)return fail(t('e.pass'));
+    busy(btn,true);
+    const out=await api('signup',{email:em,password:pw,full_name:$('#a-name').value.trim(),whatsapp:tel,country:$('#a-country').value,lang,website:$('#a-web').value});
+    if(out.error)return fail(out.error==='email_taken'?t('e.taken2'):t('e.send'));
+    const {error}=await sbc.auth.signInWithPassword({email:em,password:pw});
+    if(error)return fail(t('e.send'));
+    await loadMe();busy(btn,false);afterAuth();return;
+  }
+  busy(btn,true);
+  const out=await api('help',{email:em,whatsapp:tel,website:$('#a-web').value});
+  if(out.error)return fail(t('e.send'));
+  thanks(form.parentElement,t('a.helpok'),t('a.helpokp',tel));
+};
+const afterAuth=()=>{const f=after;after=null;if(f)f();else accountView();};
+
+/* mon espace */
+const statusHTML=()=>{
+  const s=ME.fl.status;
+  return `<div class="stat ${esc(s)}"><span class="dot" aria-hidden="true"></span><div><b>${t('st.'+s+'.h')}</b><p>${t('st.'+s+'.p')}</p>${s==='verified'&&LISTP.some(p=>p.id===ME.id)?`<button class="btn ghost" type="button" data-mine>${t('see.mine')}</button>`:''}</div></div>`;
+};
+const accountView=tabSel=>{
+  if(!ME){authView('login');return;}
+  const tabs=ME.fl?['in','fiche','sent','me']:['sent','me'];
+  accTab=tabs.includes(tabSel)?tabSel:tabs[0];
+  setView(`<div class="dh"><div class="av" style="background:${Y};color:${K}" aria-hidden="true">${esc(ini(ME.name||ME.email).toUpperCase())}</div><div><h3>${esc(ME.name||t('acc.my'))}</h3><div class="sub"><span>${esc(ME.email)}</span><span>${t(ME.fl?'acc.free':'acc.client')}</span></div></div></div>${mini}
+<div class="db">${ME.fl?statusHTML():''}${ME.admin?`<a class="btn ghost" href="admin.html">${t('admin.open')}</a>`:''}<div class="seg acctabs" role="group" aria-label="${t('acc.my')}">${tabs.map(k=>`<button type="button" data-tab="${k}" aria-pressed="${k===accTab}">${t('tab.'+k)}</button>`).join('')}</div><div id="accbody"></div></div>`);
+  CUR_OPEN={kind:'account'};
+  showDlg();
+  accBody();
+};
+const chip=(s,pre)=>`<span class="chip s-${esc(s)}">${t(pre+s)}</span>`;
+const inItem=x=>{
+  const msg=t('wa.reply',(x.client_name||'').split(' ')[0],(ME.fl.display_name||ME.name).split(' ')[0]);
+  const bud=x.budget_amount?` · ${t('budget')} ${money(x.budget_amount,CUR[x.currency]?x.currency:'XOF')}`:'';
+  return `<li class="req"><div class="rh"><b>${esc(x.client_name)}</b>${chip(x.status,'si.')}</div><small>${esc(dateL(x.created_at))}${x.timing?' · '+esc(x.timing):''}${esc(bud)}</small><p>${esc(x.need)}</p><a class="btn y" href="${esc(waLink(x.client_whatsapp,msg))}" target="_blank" rel="noopener" data-answer="${esc(x.id)}">${t('wa.btn')}</a></li>`;
+};
+const sentItem=x=>{
+  const gen=!x.freelancer_id;
+  const who=gen?`${t('team')} · ${esc(catL(x.category_id))}`:esc(x.freelancers?.display_name||'—');
+  return `<li class="req"><div class="rh"><b>${who}</b>${chip(x.status,gen?'sg.':'s.')}</div><small>${esc(dateL(x.created_at))}${x.timing?' · '+esc(x.timing):''}</small><p>${esc(x.need)}</p></li>`;
+};
+const accBody=async()=>{
+  const box=$('#accbody');if(!box||!ME)return;
+  if(accTab==='me'){box.innerHTML=meHTML();bindMe();return;}
+  if(accTab==='fiche'){box.innerHTML=ficheHTML();bindFiche();return;}
+  const tab=accTab;
+  box.innerHTML=`<p class="muted">${t('loading')}</p>`;
+  const q=tab==='in'
+    ?sbc.from('quote_requests').select('id,client_name,client_whatsapp,need,budget_amount,currency,timing,status,created_at').eq('freelancer_id',ME.id)
+    :sbc.from('quote_requests').select('id,need,timing,status,created_at,category_id,freelancer_id,freelancers(display_name)').eq('client_id',ME.id);
+  const {data,error}=await q.order('created_at',{ascending:false}).limit(100);
+  if(accTab!==tab||!$('#accbody'))return;
+  if(error){box.innerHTML=`<p class="err">${t('e.load')}</p>`;return;}
+  if(!data.length){box.innerHTML=`<div class="emptyx"><p>${t(tab==='in'?'in.none':'sent.none')}</p>${tab==='sent'?`<button class="btn ghost" type="button" data-need>${t('need.btn')}</button>`:''}</div>`;return;}
+  box.innerHTML=`<ul class="reqs">${data.map(tab==='in'?inItem:sentItem).join('')}</ul>`;
+  if(tab==='in'){const ids=data.filter(x=>x.status==='new').map(x=>x.id);if(ids.length)sbc.from('quote_requests').update({status:'seen'}).in('id',ids).then(()=>{});}
+};
+const ficheHTML=()=>{
+  const f=ME.fl;const until=f.available_from&&f.available_from>today()?f.available_from:'';
+  return `<form id="fform" novalidate><p class="muted" style="margin-bottom:16px">${t('fiche.lock')}</p><div class="fields"><label class="full">${t('f.bio')}<textarea id="e-bio" maxlength="1500">${esc(f.bio||'')}</textarea></label><label class="full"><span>${t('f.price')} (${esc(CUR[f.currency]?CUR[f.currency].s:f.currency)})</span><span class="pr"><input id="e-price" inputmode="numeric" value="${esc(f.price_amount??'')}"><select id="e-unit" aria-label="${t('f.unit')}">${UNITS.map(u=>opt(u,unitL(u,lang),u===f.price_unit)).join('')}</select></span></label><label class="full">${t('f.skills')}<input id="e-skills" value="${esc((f.skills||[]).join(', '))}" placeholder="${t('f.skillsph')}"></label><label>${t('f.city')}<input id="e-city" value="${esc(f.city||'')}"></label><label>${t('fiche.busy')}<input id="e-busy" type="date" value="${esc(until)}" min="${today()}"></label></div><p class="err" role="alert"></p><p class="okmsg" role="status"></p><button class="btn y" type="submit">${t('save')}</button></form>`;
+};
+const bindFiche=()=>{
+  const fm=$('#fform');
+  fm.addEventListener('submit',async e=>{
     e.preventDefault();
-    const nm=$('#q-name').value.trim(),tel=$('#q-tel').value.trim();
-    if(!p.real){thanks($('#qbox'),t('q.thx',nm),t('q.demo',first,tel));return;}
-    const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;btn.textContent=t('sending');$('#qerr').textContent='';
-    const {error}=await sbc.from('quote_requests').insert({freelancer_id:p.id,client_name:nm,client_whatsapp:tel,need:$('#q-need').value.trim(),budget_amount:Number(digits($('#q-budget').value))||null,currency:p.cur,timing:$('#q-when').value});
-    if(error){btn.disabled=false;btn.textContent=t('q.send');$('#qerr').textContent=t('q.err');return;}
-    thanks($('#qbox'),t('q.thx',nm),t('q.sent',first));
+    const err=fm.querySelector('.err'),ok=fm.querySelector('.okmsg');err.textContent='';ok.textContent='';
+    const row={bio:$('#e-bio').value.trim(),price_amount:Number(digits($('#e-price').value)),price_unit:$('#e-unit').value,skills:$('#e-skills').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12),city:$('#e-city').value.trim(),available_from:$('#e-busy').value||null};
+    if(row.bio.length<20){err.textContent=t('e.bio');return;}
+    if(!(row.price_amount>0)){err.textContent=t('e.price');return;}
+    if(!row.city){err.textContent=t('e.city');return;}
+    const btn=fm.querySelector('button[type=submit]');busy(btn,true);
+    const {error}=await sbc.from('freelancers').update(row).eq('id',ME.id);
+    busy(btn,false);
+    if(error){err.textContent=t('e.send');return;}
+    Object.assign(ME.fl,row);ok.textContent=t('saved');loadLive();
   });
-  if(!dlg.open){dlg.classList.remove('out');dlg.style.removeProperty('--dy');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}
 };
-const methsHTML=()=>methList(pay.country).map((m,k)=>{const [bg,fg]=m==='card'?[K,Y]:MCOL[k%4];const ic=m==='card'?CARD:m==='bank'?BANK:PHONE;return `<label class="meth${m===pay.meth?' sel':''}"><input type="radio" name="meth" value="${esc(m)}"${m===pay.meth?' checked':''}><i style="background:${bg};color:${fg}">${ic}</i>${esc(mname(m))}</label>`;}).join('');
-const payField=()=>{
-  const box=$('#pfield');if(!box)return;
-  if(pay.meth==='card')box.innerHTML=`<div class="safe neutral">${CARD}<div>${t('p.cardnote')}</div></div>`;
-  else if(pay.meth==='bank')box.innerHTML=`<div class="safe neutral">${BANK}<div>${t('p.banknote')}</div></div>`;
-  else{box.innerHTML=`<div class="fields" style="margin:0"><label class="full">${esc(t('p.num',mname(pay.meth)))}<input id="pnum" type="tel" autocomplete="tel" placeholder="${t('p.numph')}"></label></div>`;$('#pnum').value=pay.num;}
-  $('#perr').textContent='';
+const meHTML=()=>`<form id="mform" novalidate><h4>${t('me.h')}</h4><div class="fields"><label>${t('f.name')}<input id="m-name" autocomplete="name" value="${esc(ME.name)}"></label><label>${t('f.tel')}<input id="m-tel" type="tel" autocomplete="tel" value="${esc(ME.tel)}" placeholder="${t('f.telph')}"></label></div><p class="err" role="alert"></p><p class="okmsg" role="status"></p><button class="btn y" type="submit">${t('save')}</button></form>
+<form id="pform" novalidate style="margin-top:26px"><h4>${t('me.pass')}</h4><div class="fields"><label class="full">${t('me.newpass')}<input id="m-pass" type="password" autocomplete="new-password" minlength="8"></label></div><p class="err" role="alert"></p><p class="okmsg" role="status"></p><button class="btn ghost" type="submit">${t('me.passbtn')}</button></form>
+<button class="btn ghost wide" type="button" data-logout style="margin-top:26px">${t('logout')}</button>`;
+const bindMe=()=>{
+  const mf=$('#mform'),pf=$('#pform');
+  mf.addEventListener('submit',async e=>{
+    e.preventDefault();const err=mf.querySelector('.err'),ok=mf.querySelector('.okmsg');err.textContent='';ok.textContent='';
+    const name=$('#m-name').value.trim(),tel=$('#m-tel').value.trim();
+    if(name.length<2){err.textContent=t('e.name');return;}
+    if(digits(tel).length<8){err.textContent=t('e.tel');return;}
+    const btn=mf.querySelector('button[type=submit]');busy(btn,true);
+    const {error}=await sbc.from('profiles').update({full_name:name,whatsapp:tel}).eq('id',ME.id);
+    busy(btn,false);
+    if(error){err.textContent=t('e.send');return;}
+    ME.name=name;ME.tel=tel;ok.textContent=t('saved');renderAcc();
+    const h=dlg.querySelector('.dh h3');if(h)h.textContent=name;
+  });
+  pf.addEventListener('submit',async e=>{
+    e.preventDefault();const err=pf.querySelector('.err'),ok=pf.querySelector('.okmsg');err.textContent='';ok.textContent='';
+    const pw=$('#m-pass').value;if(pw.length<8){err.textContent=t('e.pass');return;}
+    const btn=pf.querySelector('button[type=submit]');busy(btn,true);
+    const {error}=await sbc.auth.updateUser({password:pw});
+    busy(btn,false);
+    if(error){err.textContent=t('e.send');return;}
+    $('#m-pass').value='';ok.textContent=t('me.passok');
+  });
 };
-const payAmounts=()=>{
-  const p=LISTP[pay.i];const {a,f,t:tot}=amt();
-  $('#pq').textContent=plural(pay.qty,L(p).unit);
-  $('#pa').textContent=money(a,p.cur);$('#pf').textContent=money(f,p.cur);$('#pt').textContent=money(tot,p.cur);
-  $('#paygo').textContent=t('p.go',money(tot,p.cur));
-  const el=$('#pt');el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');
-};
-const payView=(i,back)=>{
-  const p=LISTP[i];const d=L(p);const first=p.n.split(' ')[0];
-  if(!pay||pay.i!==i)pay={i,qty:1,country:p.country,meth:methList(p.country)[0],num:''};
-  const countries=[...Object.keys(CO).sort(byName),'other'];
-  setView(`${head(t('pay.h'),true)}<div class="pb">
-<div class="recap"><div class="r"><span>${t('p.free')}</span><b>${esc(p.n)}</b></div><div class="r"><span>${t('p.service')}</span><b>${esc(d.job)}</b></div><div class="r"><span>${t('p.qty')}</span><span class="qty"><button type="button" data-q="-1" aria-label="−">−</button><b id="pq"></b><button type="button" data-q="1" aria-label="+">+</button></span></div><div class="r"><span>${t('p.amt')}</span><b id="pa"></b></div><div class="r"><span>${t('p.fee')}</span><b id="pf"></b></div><div class="r tot"><span>${t('p.tot')}</span><b id="pt"></b></div></div>
-<div class="fields" style="margin:0"><label class="full">${t('p.from')}<select id="pcountry">${countries.map(c=>opt(c,cn(c),c===pay.country)).join('')}</select></label></div>
-<div><h4>${t('p.with')}</h4><div class="meths" id="pmeths" role="radiogroup" aria-label="${t('p.meth')}">${methsHTML()}</div></div>
-<div id="pfield"></div>
-<div class="safe">${SHIELD}<div><b>${t('p.safe')}</b><br>${esc(t('p.safetxt',first))}</div></div>
-<p class="err" id="perr" role="alert"></p>
-<button class="btn y wide" type="button" id="paygo"></button>
-<p class="note" style="margin:0">${t('p.demo')}</p></div>`,back);
-  payField();payAmounts();
-};
-const okView=()=>{
-  tmr=0;if(!dlg.open||!pay)return;
-  const p=LISTP[pay.i];const first=p.n.split(' ')[0];const {t:tot}=amt();const x=money(tot,p.cur);
-  const ref='AZO-'+Date.now().toString(36).slice(-6).toUpperCase();
-  const d=new Date().toLocaleDateString(lang==='en'?'en-GB':'fr-FR',{day:'numeric',month:'long',year:'numeric'});
-  const bank=pay.meth==='bank';
-  setView(`${head(bank?t('o.bank'):t('o.ok'),false)}<div class="pb"><div class="okhead">${OKC}<h3>${bank?t('o.booked'):esc(t('o.paid',x))}</h3><p class="muted">${esc(bank?t('o.bankp',x,first):t('o.okp',first))}</p></div>
-<div class="recap"><div class="r"><span>${t('o.ref')}</span><b>${ref}</b></div><div class="r"><span>${t('o.meth')}</span><b>${esc(mname(pay.meth))}</b></div><div class="r"><span>${t('o.date')}</span><b>${d}</b></div></div>
-<div><h4>${t('o.track')}</h4><ol class="track"><li class="${bank?'now':'done'}"><span class="dot">${bank?'':'✓'}</span><div><b>${bank?t('o.wait'):t('o.recv')}</b><small>${esc(bank?t('o.towire',x):t('o.held',x))}</small></div></li><li class="${bank?'':'now'}"><span class="dot"></span><div><b>${t('o.work')}</b><small>${esc(t('o.works',first))}</small></div></li><li><span class="dot"></span><div><b>${t('o.deliv')}</b><small>${t('o.delivs')}</small></div></li><li><span class="dot"></span><div><b>${t('o.val')}</b><small>${esc(t('o.vals',first))}</small></div></li></ol></div>
-<p class="note" style="margin:0">${t('o.demo')}</p><button class="btn y wide" type="button" data-done>${t('done')}</button></div>`);
-};
-const waitView=()=>{
-  const p=LISTP[pay.i];const card=pay.meth==='card';const bank=pay.meth==='bank';const {t:tot}=amt();
-  const title=card?t('w.cardh'):bank?t('w.bankh'):t('w.phoneh');
-  const text=card?t('w.cardp'):bank?t('w.bankp'):t('w.phonep',money(tot,p.cur),pay.num,mname(pay.meth));
-  setView(`${head(card?t('w.card'):bank?t('w.bank'):t('w.conf'),false)}<div class="wait"><div class="ring">${card?CARD:bank?BANK:PHONE}</div><h3>${title}</h3><p>${esc(text)}</p><div class="bar"><i></i></div><button class="btn ghost" type="button" data-cancel>${t('cancel')}</button></div>`);
-  clearTimeout(tmr);tmr=setTimeout(okView,still()?1200:3200);
-};
-const payGo=()=>{
-  if(isPhone(pay.meth)&&digits(pay.num).length<8){$('#perr').textContent=t('p.err',mname(pay.meth));shakeIt($('#pfield'));$('#pnum')?.focus();return;}
-  waitView();
-};
-const done=()=>{clearTimeout(tmr);tmr=0;dlg.classList.remove('out');dlg.style.removeProperty('--dy');dlg.style.transition='';if(dlg.open)dlg.close?dlg.close():dlg.removeAttribute('open');};
+const logout=async()=>{try{await sbc.auth.signOut();}catch(_){}ME=null;renderAcc();shut();};
+
+/* ouverture et fermeture de la feuille */
+const done=()=>{dlg.classList.remove('out');dlg.style.removeProperty('--dy');dlg.style.transition='';after=null;CUR_OPEN=null;if(dlg.open)dlg.close?dlg.close():dlg.removeAttribute('open');};
 const shut=()=>{if(!dlg.open||dlg.classList.contains('out'))return;if(still()){done();return;}dlg.classList.add('out');dlg.addEventListener('animationend',done,{once:true});setTimeout(()=>{if(dlg.classList.contains('out'))done();},500);};
-$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){pay=null;open(+b.dataset.p);}if(e.target.closest('[data-reset]')){Object.assign(st,{q:'',country:'',cat:''});$('#q').value='';$('#country').value='';render();}});
+$('#grid').addEventListener('click',e=>{
+  const b=e.target.closest('[data-p]');if(b){open(+b.dataset.p);return;}
+  if(e.target.closest('[data-reset]')){Object.assign(st,{q:'',country:'',cat:''});$('#q').value='';$('#country').value='';render();return;}
+  if(e.target.closest('[data-retry]')){loaded=false;loadErr=false;render();loadLive();}
+});
+document.addEventListener('click',e=>{
+  if(dlg.contains(e.target))return;
+  const a=e.target.closest('[data-acc],[data-need]');if(!a)return;
+  e.preventDefault();
+  if(a.hasAttribute('data-need'))needView();else if(ME)accountView(a.dataset.acc);else authView('login');
+});
+$('#acc').addEventListener('click',()=>{if(ME)accountView();else authView('login');});
 $('#close').addEventListener('click',shut);
 dlg.addEventListener('cancel',e=>{e.preventDefault();shut();});
 const galGo=dir=>{const g=$('#gal');if(!g)return;const f=g.querySelector('figure');g.scrollBy({left:dir*(f.offsetWidth+12),behavior:still()?'auto':'smooth'});};
@@ -1029,26 +1171,52 @@ dlg.addEventListener('click',e=>{
   if(e.target===dlg){shut();return;}
   const x=e.target;let b;
   if((b=x.closest('[data-gal]'))){galGo(Number(b.dataset.gal));return;}
-  if((b=x.closest('[data-q]'))&&pay){pay.qty=Math.min(20,Math.max(1,pay.qty+Number(b.dataset.q)));payAmounts();return;}
-  if((b=x.closest('[data-pay]'))){payView(+b.dataset.pay);return;}
-  if(x.closest('[data-go]')){$('#qbox')?.scrollIntoView({behavior:still()?'auto':'smooth',block:'start'});setTimeout(()=>$('#q-name')?.focus({preventScroll:true}),still()?0:450);return;}
-  if(x.closest('[data-back]')&&pay){open(pay.i,true);return;}
-  if(x.closest('#paygo')){payGo();return;}
-  if(x.closest('[data-cancel]')&&pay){clearTimeout(tmr);payView(pay.i,true);return;}
-  if(x.closest('[data-done]')){shut();}
+  if(x.closest('[data-go]')){$('#qbox')?.scrollIntoView({behavior:still()?'auto':'smooth',block:'start'});setTimeout(()=>($('#q-need')||$('#qbox .btn'))?.focus({preventScroll:true}),still()?0:450);return;}
+  if((b=x.closest('[data-auth]'))){if(!after&&CUR_OPEN&&CUR_OPEN.kind==='profile'){const i=CUR_OPEN.i;after=()=>open(i);}authView(b.dataset.auth,CUR_OPEN&&CUR_OPEN.kind==='profile'?'q.login2':'');return;}
+  if((b=x.closest('[data-tab]'))){accTab=b.dataset.tab;dlg.querySelectorAll('.acctabs button').forEach(z=>z.setAttribute('aria-pressed',String(z===b)));accBody();return;}
+  if((b=x.closest('[data-answer]'))){const id=b.dataset.answer;sbc.from('quote_requests').update({status:'answered'}).eq('id',id).then(({error})=>{if(!error){const c=b.closest('.req')?.querySelector('.chip');if(c){c.className='chip s-answered';c.textContent=t('si.answered');}}});return;}
+  if(x.closest('[data-mine]')){const k=LISTP.findIndex(p=>p.id===ME?.id);if(k>=0)open(k);return;}
+  if(x.closest('[data-need]')){needView();return;}
+  if((b=x.closest('[data-acc]'))){accountView(b.dataset.acc);return;}
+  if(x.closest('[data-logout]')){logout();return;}
+  if(x.closest('[data-close]')){shut();}
 });
 dlg.addEventListener('keydown',e=>{if(e.target.id==='gal'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();galGo(e.key==='ArrowLeft'?-1:1);}});
-dlg.addEventListener('change',e=>{
-  if(!pay)return;
-  if(e.target.id==='pcountry'){pay.country=e.target.value;pay.meth=methList(pay.country)[0];$('#pmeths').innerHTML=methsHTML();payField();return;}
-  if(e.target.name==='meth'){pay.meth=e.target.value;dlg.querySelectorAll('.meth').forEach(l=>l.classList.toggle('sel',l.querySelector('input').checked));payField();}
-});
-dlg.addEventListener('input',e=>{if(e.target.id==='pnum'&&pay){pay.num=e.target.value;$('#perr').textContent='';}});
 let y0=null,dy=0;
 dlg.addEventListener('pointerdown',e=>{if(!e.target.closest('.dh,.grab')||e.target.closest('button')||dlg.scrollTop>0)return;y0=e.clientY;dy=0;dlg.style.transition='none';try{dlg.setPointerCapture(e.pointerId)}catch(_){}});
 dlg.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);dlg.style.setProperty('--dy',dy+'px');});
 const drop=()=>{if(y0===null)return;y0=null;if(dy>110){shut();return;}dlg.style.transition='transform .3s cubic-bezier(.2,.9,.3,1.25)';dlg.style.removeProperty('--dy');};
 dlg.addEventListener('pointerup',drop);dlg.addEventListener('pointercancel',drop);
+
+/* session */
+let ME=null;
+const hideEl=(sel,h)=>{const el=$(sel);if(el)el.hidden=h;};
+const renderAcc=()=>{
+  const a=$('#acc'),ai=$('#acc-in');
+  a.classList.toggle('in',!!ME);ai.hidden=!ME;a.querySelector('svg').style.display=ME?'none':'';
+  ai.textContent=ME?ini(ME.name||ME.email||'?').toUpperCase():'';
+  a.setAttribute('aria-label',t(ME?'acc.my':'acc.open'));
+  const isFl=!!(ME&&ME.fl);
+  hideEl('.top .cta',isFl);
+  hideEl('#j-already',!isFl);hideEl('#join',isFl);hideEl('#joinbox .prog',isFl);hideEl('#stepname',isFl);
+  hideEl('#j-email-l',!!ME);hideEl('#j-pass-l',!!ME);
+  const as=$('#j-asme');if(as){as.hidden=!ME||isFl;as.textContent=ME?t('j.asme',ME.email):'';}
+  if(ME&&!isFl&&$('#j-name')){if(!v('j-name'))$('#j-name').value=ME.name;if(!v('j-tel'))$('#j-tel').value=ME.tel;}
+};
+const loadMe=async()=>{
+  if(!sbc){ME=null;renderAcc();return;}
+  try{
+    const {data:{session}}=await sbc.auth.getSession();
+    if(!session){ME=null;renderAcc();return;}
+    const uid=session.user.id;
+    const [pr,fl]=await Promise.all([
+      sbc.from('profiles').select('full_name,whatsapp,country,is_admin').eq('id',uid).maybeSingle(),
+      sbc.from('freelancers').select('id,status,display_name,title,category_id,bio,price_amount,price_unit,currency,skills,city,country,available_from').eq('id',uid).maybeSingle()]);
+    ME={id:uid,email:session.user.email||'',name:pr.data?.full_name||'',tel:pr.data?.whatsapp||'',country:pr.data?.country||'',admin:!!pr.data?.is_admin,fl:fl.data||null};
+  }catch(_){ME=null;}
+  renderAcc();
+};
+const token=async()=>{try{return (await sbc.auth.getSession()).data.session?.access_token||null;}catch(_){return null;}};
 
 /* ---------- inscription ---------- */
 const steps=[...document.querySelectorAll('.stp')];
@@ -1070,7 +1238,7 @@ $('#j-proof').addEventListener('change',()=>document.querySelectorAll('.opt').fo
 const curOf=c=>CO[c]?CUR[CO[c].cur].s:t('localcur');
 const proofLabel=()=>{const pt=document.querySelector('input[name=proof]:checked');return pt?t('p.'+pt.value)[0]:'—';};
 const row=(k,val)=>{const r=document.createElement('div');r.className='r';const a=document.createElement('span');a.textContent=k;const b=document.createElement('b');b.textContent=val;r.append(a,b);return r;};
-const recap=()=>{$('#j-recap').replaceChildren(row(t('r.name'),v('j-name')),row(t('r.email'),v('j-email')),row(t('r.place'),`${v('j-cityname')}, ${cn(v('j-country'))}`),row(t('r.job'),`${v('j-title')} (${catL(v('j-cat'))})`),row(t('r.proof'),proofLabel()),row(t('r.works'),t('photos',F.works.length)));};
+const recap=()=>{$('#j-recap').replaceChildren(row(t('r.name'),v('j-name')),row(t('r.email'),ME?ME.email:v('j-email')),row(t('r.place'),`${v('j-cityname')}, ${cn(v('j-country'))}`),row(t('r.job'),`${v('j-title')} (${catL(v('j-cat'))})`),row(t('r.proof'),proofLabel()),row(t('r.works'),t('photos',F.works.length)));};
 const NAMES=()=>[t('j.s0'),t('j.s1'),t('j.s2'),t('j.s3')];
 const fillOps=()=>{const ops=opsFor(v('j-country'));const cur=v('j-op');$('#j-op').innerHTML=ops.map(m=>opt(m,mname(m),m===cur)).join('');};
 const stepTexts=()=>{
@@ -1088,7 +1256,7 @@ const showStep=(n,back)=>{
   stepTexts();
 };
 const check=n=>{
-  if(n===0){if(!v('j-name'))return t('e.name');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('j-email')))return t('e.email');if($('#j-pass').value.length<8)return t('e.pass');if(digits(v('j-tel')).length<8)return t('e.tel');if(!v('j-cityname'))return t('e.city');if(!F.id)return t('e.id');}
+  if(n===0){if(!v('j-name'))return t('e.name');if(!ME){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('j-email')))return t('e.email');if($('#j-pass').value.length<8)return t('e.pass');}if(digits(v('j-tel')).length<8)return t('e.tel');if(!v('j-cityname'))return t('e.city');if(!F.id)return t('e.id');}
   if(n===1){if(!v('j-title'))return t('e.title');if(!v('j-exp'))return t('e.exp');if(!Number(digits(v('j-price'))))return t('e.price');if(v('j-bio').length<20)return t('e.bio');}
   if(n===2){if(!document.querySelector('input[name=proof]:checked'))return t('e.ptype');if(!F.proof)return t('e.proof');if(F.works.length<2)return t('e.works');}
   if(n===3){if(digits(v('j-paytel')).length<8)return t('e.paytel');if(!$('#j-ok').checked)return t('e.ok');}
@@ -1105,19 +1273,22 @@ $('#join').addEventListener('submit',async e=>{
     const files={id:await shrink(F.id,1800,.85),proof:await shrink(F.proof,1800,.85),works:[]};
     for(const w of F.works)files.works.push(await shrink(w,1400,.8));
     let link=v('j-link');if(link&&!/^https?:\/\//i.test(link))link='https://'+link;
-    const data={email:v('j-email'),password:$('#j-pass').value,full_name:v('j-name'),whatsapp:v('j-tel'),country:v('j-country'),city:v('j-cityname'),id_type:v('j-idtype'),category:v('j-cat'),title:v('j-title'),experience:v('j-exp'),price:digits(v('j-price')),currency:(CO[v('j-country')]||{}).cur||'XOF',unit:v('j-unit'),skills:v('j-skills'),bio:v('j-bio'),link,proof_type:document.querySelector('input[name=proof]:checked').value,payout_method:v('j-op'),payout_number:v('j-paytel'),lang,website:$('#j-web').value};
-    const res=await fetch(SB_URL+'/functions/v1/azo-api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'apply',data,files})});
+    const data={email:ME?'':v('j-email'),password:ME?'':$('#j-pass').value,full_name:v('j-name'),whatsapp:v('j-tel'),country:v('j-country'),city:v('j-cityname'),id_type:v('j-idtype'),category:v('j-cat'),title:v('j-title'),experience:v('j-exp'),price:digits(v('j-price')),currency:(CO[v('j-country')]||{}).cur||'XOF',unit:v('j-unit'),skills:v('j-skills'),bio:v('j-bio'),link,proof_type:document.querySelector('input[name=proof]:checked').value,payout_method:v('j-op'),payout_number:v('j-paytel'),lang,website:$('#j-web').value};
+    const tk=ME?await token():null;
+    const res=await fetch(SB_URL+'/functions/v1/azo-api',{method:'POST',headers:{'Content-Type':'application/json',...(tk?{Authorization:'Bearer '+tk}:{})},body:JSON.stringify({action:'apply',data,files})});
     const out=await res.json().catch(()=>({}));
     if(!res.ok||!out.ok)throw new Error(out.error||'send');
     const first=v('j-name').split(' ')[0];
     $('#joinbox').innerHTML=`<div class="view"><div class="okhead">${OKC}<h3>${esc(t('ok.h',first))}</h3><p class="muted">${esc(t('ok.p',v('j-tel')))}</p></div>
 <ol class="track" style="margin-top:20px"><li class="done"><span class="dot">✓</span><div><b>${t('tr.recv')}</b><small>${esc(t('tr.recvs',F.works.length))}</small></div></li><li class="now"><span class="dot"></span><div><b>${t('tr.id')}</b><small>${t('tr.ids')}</small></div></li><li><span class="dot"></span><div><b>${t('tr.skill')}</b><small>${esc(t('tr.skills',proofLabel()))}</small></div></li><li><span class="dot"></span><div><b>${t('tr.pub')}</b><small>${t('tr.pubs')}</small></div></li></ol>
-<p class="note">${t('ok.p2')}</p></div>`;
+<p class="note">${t('ok.p2')}</p><button class="btn y" type="button" data-acc style="margin-top:16px">${t('ok.follow')}</button></div>`;
     toPanel();
+    if(!ME&&data.email){try{await sbc.auth.signInWithPassword({email:data.email,password:data.password});}catch(_){}}
+    loadMe();
   }catch(err){
     btn.disabled=false;btn.textContent=t('submit');
     const code=String((err&&err.message)||err);
-    $('#j-err').textContent=code==='email_taken'?t('e.taken'):code==='file'||code==='files'||code==='works'?t('e.file'):t('e.send');
+    $('#j-err').textContent=code==='email_taken'?t('e.taken'):code==='already_freelancer'?t('e.already'):code==='file'||code==='files'||code==='works'?t('e.file'):t('e.send');
     shakeIt($('#joinbox'));
   }
 });
@@ -1154,25 +1325,25 @@ const apply=()=>{
   keepVal('j-exp',opt('',t('choose'))+t('exp').map((x,k)=>opt('e'+k,x)).join(''));
   const pc=document.querySelector('input[name=proof]:checked')?.value;
   $('#j-proof').innerHTML=['dip','app','ref','reg'].map(k=>{const [a,b]=t('p.'+k);return `<label class="opt${pc===k?' sel':''}"><input type="radio" name="proof" value="${k}"${pc===k?' checked':''}><span>${esc(a)}<small>${esc(b)}</small></span></label>`;}).join('');
-  const dn=document.querySelector('[data-t="note.demo"]');if(dn)dn.hidden=LIVE;
   keepVal('j-unit',UNITS.map(u=>opt(u,unitL(u,lang))).join(''));
   if(pwaOpen)$('#pwa').innerHTML=pwaHTML();
   $('#pwa-link').parentElement.hidden=isStandalone();
   $('#apk-link').parentElement.hidden=isStandalone();
+  renderAcc();
   showHello(false);stepTexts();
   if(dlg.open)done();
   shown='';render();
 };
 document.querySelector('.langsw').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;try{localStorage.setItem('azo-lang',lang);}catch(_){}apply();});
+const refreshList=()=>{keepVal('country',opt('',t('s.all'))+[...new Set(LISTP.map(p=>p.country))].sort(byName).map(c=>opt(c,cn(c))).join(''));shown='';render();};
 const loadLive=async()=>{
-  if(!sbc)return;
   try{
-    const {data,error}=await sbc.from('freelancers').select('id,display_name,country,city,category_id,title,experience,bio,skills,languages,price_amount,currency,price_unit,id_verified,proof_label,rating,reviews_count,portfolio_items(storage_path,position)').eq('status','verified').order('created_at',{ascending:false}).limit(300);
-    if(error||!data||!data.length)return;
-    LIVE=true;LISTP=data.map(fromDb);
-    if(dlg.open)done();
-    apply();
-  }catch(_){}
+    if(!sbc)throw new Error('offline');
+    const {data,error}=await sbc.from('freelancers').select('id,display_name,country,city,category_id,title,experience,bio,skills,languages,price_amount,currency,price_unit,id_verified,proof_label,rating,reviews_count,available_from,portfolio_items(storage_path,position)').eq('status','verified').order('created_at',{ascending:false}).limit(300);
+    if(error)throw error;
+    LISTP=data.map(fromDb);loadErr=false;
+  }catch(_){loadErr=true;}
+  loaded=true;refreshList();
 };
 /* ---------- appli installable (PWA) ---------- */
 let deferredPrompt=null,pwaOpen=false,pwaManual=false;
@@ -1196,6 +1367,8 @@ $('#pwa-link').addEventListener('click',e=>{e.preventDefault();showPwa(true);});
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
 apply();
 loadLive();
+loadMe();
+if(sbc)sbc.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&ME){ME=null;renderAcc();}});
 }
 </script>
 </body>
