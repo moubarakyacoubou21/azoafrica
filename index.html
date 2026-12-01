@@ -570,7 +570,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     <div class="panel" id="joinbox">
       <h3 data-t="panel.h">Créer mon profil</h3>
       <div id="j-already" hidden><p data-t="j.already"></p><button class="btn y" type="button" data-acc data-t="acc.my"></button></div>
-      <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
       <p class="stepname" id="stepname" aria-live="polite"></p>
       <form id="join" novalidate>
         <input id="j-web" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
@@ -584,10 +584,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
             <label><span data-t="f.tel"></span><input id="j-tel" type="tel" autocomplete="tel" data-tp="f.telph"></label>
             <label><span data-t="f.country"></span><select id="j-country"></select></label>
             <label><span data-t="f.city"></span><input id="j-cityname" autocomplete="address-level2" data-tp="f.cityph"></label>
-            <label><span data-t="f.id"></span><select id="j-idtype"></select></label>
           </div>
-          <label class="drop"><input type="file" id="f-id" accept="image/*,.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14.5 10h4M14.5 13.5h3"/></svg><span data-t="drop.id"></span><small data-t="drop.idsm"></small></label>
-          <div class="thumbs" id="t-id"></div>
         </fieldset>
         <fieldset class="stp">
           <legend class="sr" data-t="j.s1"></legend>
@@ -596,28 +593,18 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
             <label><span data-t="f.title"></span><input id="j-title" data-tp="f.titleph"></label>
             <label class="full"><span data-t="f.exp"></span><select id="j-exp"></select></label>
             <label class="full"><span><span data-t="f.price"></span> <span id="j-cur">(FCFA)</span></span><span class="pr"><input id="j-price" inputmode="numeric" placeholder="15 000"><select id="j-unit" data-ta="f.unit"></select></span></label>
-            <label class="full"><span data-t="f.skills"></span><input id="j-skills" data-tp="f.skillsph"></label>
             <label class="full"><span data-t="f.bio"></span><textarea id="j-bio" maxlength="1500" data-tp="f.bioph"></textarea></label>
           </div>
         </fieldset>
         <fieldset class="stp">
           <legend class="sr" data-t="j.s2"></legend>
           <p class="hint" data-t="hint"></p>
-          <div class="opts" id="j-proof" role="radiogroup" data-ta="f.ptype"></div>
+          <div class="fields"><label class="full"><span data-t="f.id"></span><select id="j-idtype"></select></label></div>
+          <label class="drop"><input type="file" id="f-id" accept="image/*,.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14.5 10h4M14.5 13.5h3"/></svg><span data-t="drop.id"></span><small data-t="drop.idsm"></small></label>
+          <div class="thumbs" id="t-id"></div>
+          <div class="fields" style="margin-top:6px"><label class="full"><span data-t="f.ptype"></span><select id="j-proof"></select></label></div>
           <label class="drop"><input type="file" id="f-proof" accept="image/*,.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg><span data-t="drop.proof"></span><small data-t="drop.proofsm"></small></label>
           <div class="thumbs" id="t-proof"></div>
-          <h4 class="sub4"><span data-t="works.h"></span> <small data-t="works.sm"></small></h4>
-          <label class="drop"><input type="file" id="f-works" accept="image/*" multiple><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m21 16-5-5-8 9"/></svg><span data-t="drop.works"></span><small data-t="drop.workssm"></small></label>
-          <div class="thumbs" id="t-works"></div>
-          <div class="fields" style="margin:16px 0 0"><label class="full"><span data-t="f.link"></span><input id="j-link" type="url" data-tp="f.linkph"></label></div>
-        </fieldset>
-        <fieldset class="stp">
-          <legend class="sr" data-t="j.s3"></legend>
-          <div class="fields">
-            <label><span data-t="f.op"></span><select id="j-op"></select></label>
-            <label><span data-t="f.paytel"></span><input id="j-paytel" type="tel" data-tp="f.telph"></label>
-          </div>
-          <div class="recap" id="j-recap"></div>
           <label class="chk"><input type="checkbox" id="j-ok"><span data-t="certify"></span></label>
         </fieldset>
         <p class="err" id="j-err" role="alert"></p>
@@ -762,6 +749,10 @@ en:{
 'q.h':f=>`Ask ${f} for a free quote`,'q.name':'Your name','q.need':'What you need','q.ex':x=>`E.g. ${x}`,'q.budget':c=>`Budget (${c})`,'q.when':'When?','when':['As soon as possible','This week','This month','No rush'],'q.send':'Send my request','q.thx':n=>`Thanks ${n}!`,'q.demo':(f,tel)=>`Demo: on the live site, ${f} would get your request and reply on WhatsApp at ${tel}.`,
 }};
 Object.assign(T.fr,{
+'join.p':"Créez votre profil en trois étapes, où que vous soyez en Afrique. Chaque talent est vérifié avant d'apparaître sur Azɔ̌ : c'est ce qui rassure les clients.",
+'perk2':"Diplôme, CQP ou CQM, ou attestation d'un client ou d'un employeur",'j.s2':'Vérification','stepname':(n,s)=>`Étape ${n} sur 3 : ${s}`,
+'hint':"Envoyez votre pièce d'identité et un justificatif de votre métier. Notre équipe les vérifie avant de publier votre profil ; ils ne sont jamais montrés aux clients.",
+'certify':'Je certifie que mes documents sont authentiques.','tr.recvs':"Pièce d'identité et justificatif",
 'hero.lead':'Trouvez un freelance vérifié, partout en Afrique.',
 'st1p':'Cherchez par métier, par compétence ou par pays. Chaque profil montre ses tarifs en monnaie locale, ses réalisations et ses vérifications.',
 'st2p':'Décrivez votre besoin en quelques lignes depuis votre compte gratuit. Le freelance vous répond sur WhatsApp avec un prix et un délai.',
@@ -801,6 +792,10 @@ Object.assign(T.fr,{
 'j.asme':e=>`Connecté avec ${e} : votre profil freelance sera lié à ce compte.`,'j.already':'Vous avez déjà un profil freelance. Suivez votre dossier et vos demandes dans votre espace.','ok.follow':'Suivre mon dossier'
 });
 Object.assign(T.en,{
+'join.p':'Create your profile in three steps, wherever you are in Africa. Every freelancer is verified before appearing on Azɔ̌: that is what reassures clients.',
+'perk2':'Diploma, apprenticeship certificate, or a client or employer reference','j.s2':'Verification','stepname':(n,s)=>`Step ${n} of 3: ${s}`,
+'hint':'Send your ID and proof of your skill. Our team checks them before publishing your profile; clients never see them.',
+'certify':'I certify that my documents are genuine.','tr.recvs':'ID and proof of skill',
 'hero.lead':'Find a verified freelancer, anywhere in Africa.',
 'st1p':'Search by skill, job or country. Every profile shows its rates in local currency, its work and its checks.',
 'st2p':'Describe what you need in a few lines from your free account. The freelancer replies on WhatsApp with a price and a timeframe.',
@@ -873,8 +868,6 @@ const money=(n,c)=>`${fmt(n)} ${CUR[c].s}`;
 const CO={'Bénin':{cur:'XOF',pay:['MTN MoMo','Moov Money','Celtiis Cash']},'Burkina Faso':{cur:'XOF',pay:['Orange Money','Moov Money']},'Cameroun':{cur:'XAF',pay:['MTN MoMo','Orange Money']},"Côte d'Ivoire":{cur:'XOF',pay:['Orange Money','MTN MoMo','Moov Money','Wave']},'Ghana':{cur:'GHS',pay:['MTN MoMo','Telecel Cash']},'Kenya':{cur:'KES',pay:['M-Pesa','Airtel Money']},'Nigeria':{cur:'NGN',pay:['bank','OPay']},'Sénégal':{cur:'XOF',pay:['Wave','Orange Money']},'Togo':{cur:'XOF',pay:['Moov Money','Mixx by Yas']},'Gabon':{cur:'XAF',pay:['Airtel Money','Moov Money']},'Guinée':{cur:'GNF',pay:['Orange Money','MTN MoMo']},'Mali':{cur:'XOF',pay:['Orange Money','Moov Money']},'Niger':{cur:'XOF',pay:['Airtel Money','Moov Money']},'RD Congo':{cur:'CDF',pay:['M-Pesa','Orange Money','Airtel Money']},'Rwanda':{cur:'RWF',pay:['MTN MoMo','Airtel Money']}};
 const byName=(a,b)=>cn(a).localeCompare(cn(b),lang);
 const ALL=Object.keys(CO);
-const opsFor=c=>CO[c]?CO[c].pay.filter(m=>m!=='bank'):['mm','bankacc'];
-const mname=m=>({card:t('m.card'),bank:t('m.bank'),mm:t('m.mm'),bankacc:t('m.bankacc')})[m]||m;
 const AV=[[R,'#fff'],[G,'#fff'],[I,'#fff'],[Y,K],[K,Y]];
 
 /* ---------- base de données (Supabase) ---------- */
@@ -1238,7 +1231,7 @@ const token=async()=>{try{return (await sbc.auth.getSession()).data.session?.acc
 
 /* ---------- inscription ---------- */
 const steps=[...document.querySelectorAll('.stp')];
-const F={id:null,proof:null,works:[]};
+const F={id:null,proof:null};
 let js=0;
 const v=id=>($('#'+id)?.value||'').trim();
 const DOC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>';
@@ -1251,33 +1244,25 @@ const thumb=(box,file,onRemove)=>{
 };
 $('#f-id').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;F.id=f;$('#t-id').replaceChildren();thumb($('#t-id'),f,()=>{F.id=null;});e.target.value='';});
 $('#f-proof').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;F.proof=f;$('#t-proof').replaceChildren();thumb($('#t-proof'),f,()=>{F.proof=null;});e.target.value='';});
-$('#f-works').addEventListener('change',e=>{for(const f of e.target.files){if(F.works.length>=6)break;F.works.push(f);thumb($('#t-works'),f,()=>{F.works=F.works.filter(w=>w!==f);});}e.target.value='';});
-$('#j-proof').addEventListener('change',()=>document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o.querySelector('input').checked)));
 const curOf=c=>CO[c]?CUR[CO[c].cur].s:t('localcur');
-const proofLabel=()=>{const pt=document.querySelector('input[name=proof]:checked');return pt?t('p.'+pt.value)[0]:'—';};
-const row=(k,val)=>{const r=document.createElement('div');r.className='r';const a=document.createElement('span');a.textContent=k;const b=document.createElement('b');b.textContent=val;r.append(a,b);return r;};
-const recap=()=>{$('#j-recap').replaceChildren(row(t('r.name'),v('j-name')),row(t('r.email'),ME?ME.email:v('j-email')),row(t('r.place'),`${v('j-cityname')}, ${cn(v('j-country'))}`),row(t('r.job'),`${v('j-title')} (${catL(v('j-cat'))})`),row(t('r.proof'),proofLabel()),row(t('r.works'),t('photos',F.works.length)));};
-const NAMES=()=>[t('j.s0'),t('j.s1'),t('j.s2'),t('j.s3')];
-const fillOps=()=>{const ops=opsFor(v('j-country'));const cur=v('j-op');$('#j-op').innerHTML=ops.map(m=>opt(m,mname(m),m===cur)).join('');};
+const proofLabel=()=>{const pt=v('j-proof');return pt?t('p.'+pt)[0]:'—';};
+const NAMES=()=>[t('j.s0'),t('j.s1'),t('j.s2')];
 const stepTexts=()=>{
   if(!$('#stepname'))return;
   $('#stepname').textContent=t('stepname',js+1,NAMES()[js]);
-  $('#j-next').textContent=js===3?t('submit'):t('next');
+  $('#j-next').textContent=js===2?t('submit'):t('next');
   $('#j-cur').textContent=`(${curOf(v('j-country'))})`;
-  if(js===3){fillOps();recap();}
 };
 const showStep=(n,back)=>{
   steps.forEach((x,k)=>{x.classList.toggle('cur',k===n);x.classList.toggle('back',k===n&&!!back);});
   document.querySelectorAll('.prog i').forEach((x,k)=>x.classList.toggle('on',k<=n));
   $('#j-prev').style.visibility=n?'visible':'hidden';$('#j-err').textContent='';
-  if(n===3&&!v('j-paytel'))$('#j-paytel').value=v('j-tel');
   stepTexts();
 };
 const check=n=>{
-  if(n===0){if(!v('j-name'))return t('e.name');if(!ME){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('j-email')))return t('e.email');if($('#j-pass').value.length<8)return t('e.pass');}if(digits(v('j-tel')).length<8)return t('e.tel');if(!v('j-cityname'))return t('e.city');if(!F.id)return t('e.id');}
+  if(n===0){if(!v('j-name'))return t('e.name');if(!ME){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('j-email')))return t('e.email');if($('#j-pass').value.length<8)return t('e.pass');}if(digits(v('j-tel')).length<8)return t('e.tel');if(!v('j-cityname'))return t('e.city');}
   if(n===1){if(!v('j-title'))return t('e.title');if(!v('j-exp'))return t('e.exp');if(!Number(digits(v('j-price'))))return t('e.price');if(v('j-bio').length<20)return t('e.bio');}
-  if(n===2){if(!document.querySelector('input[name=proof]:checked'))return t('e.ptype');if(!F.proof)return t('e.proof');if(F.works.length<2)return t('e.works');}
-  if(n===3){if(digits(v('j-paytel')).length<8)return t('e.paytel');if(!$('#j-ok').checked)return t('e.ok');}
+  if(n===2){if(!F.id)return t('e.id');if(!v('j-proof'))return t('e.ptype');if(!F.proof)return t('e.proof');if(!$('#j-ok').checked)return t('e.ok');}
   return'';
 };
 const toPanel=()=>{const r=$('#joinbox').getBoundingClientRect();if(r.top<70||r.top>innerHeight*.5)$('#joinbox').scrollIntoView({behavior:still()?'auto':'smooth',block:'start'});};
@@ -1285,20 +1270,18 @@ $('#j-prev').addEventListener('click',()=>{if(js>0){js--;showStep(js,true);toPan
 $('#join').addEventListener('submit',async e=>{
   e.preventDefault();
   const er=check(js);if(er){$('#j-err').textContent=er;shakeIt($('#joinbox'));return;}
-  if(js<3){js++;showStep(js);toPanel();return;}
+  if(js<2){js++;showStep(js);toPanel();return;}
   const btn=$('#j-next');btn.disabled=true;btn.textContent=t('sending');$('#j-err').textContent='';
   try{
-    const files={id:await shrink(F.id,1800,.85),proof:await shrink(F.proof,1800,.85),works:[]};
-    for(const w of F.works)files.works.push(await shrink(w,1400,.8));
-    let link=v('j-link');if(link&&!/^https?:\/\//i.test(link))link='https://'+link;
-    const data={email:ME?'':v('j-email'),password:ME?'':$('#j-pass').value,full_name:v('j-name'),whatsapp:v('j-tel'),country:v('j-country'),city:v('j-cityname'),id_type:v('j-idtype'),category:v('j-cat'),title:v('j-title'),experience:v('j-exp'),price:digits(v('j-price')),currency:(CO[v('j-country')]||{}).cur||'XOF',unit:v('j-unit'),skills:v('j-skills'),bio:v('j-bio'),link,proof_type:document.querySelector('input[name=proof]:checked').value,payout_method:v('j-op'),payout_number:v('j-paytel'),lang,website:$('#j-web').value};
+    const files={id:await shrink(F.id,1800,.85),proof:await shrink(F.proof,1800,.85)};
+    const data={email:ME?'':v('j-email'),password:ME?'':$('#j-pass').value,full_name:v('j-name'),whatsapp:v('j-tel'),country:v('j-country'),city:v('j-cityname'),id_type:v('j-idtype'),category:v('j-cat'),title:v('j-title'),experience:v('j-exp'),price:digits(v('j-price')),currency:(CO[v('j-country')]||{}).cur||'XOF',unit:v('j-unit'),bio:v('j-bio'),proof_type:v('j-proof'),lang,website:$('#j-web').value};
     const tk=ME?await token():null;
     const res=await fetch(SB_URL+'/functions/v1/azo-api',{method:'POST',headers:{'Content-Type':'application/json',...(tk?{Authorization:'Bearer '+tk}:{})},body:JSON.stringify({action:'apply',data,files})});
     const out=await res.json().catch(()=>({}));
     if(!res.ok||!out.ok)throw new Error(out.error||'send');
     const first=v('j-name').split(' ')[0];
     $('#joinbox').innerHTML=`<div class="view"><div class="okhead">${OKC}<h3>${esc(t('ok.h',first))}</h3><p class="muted">${esc(t('ok.p',v('j-tel')))}</p></div>
-<ol class="track" style="margin-top:20px"><li class="done"><span class="dot">✓</span><div><b>${t('tr.recv')}</b><small>${esc(t('tr.recvs',F.works.length))}</small></div></li><li class="now"><span class="dot"></span><div><b>${t('tr.id')}</b><small>${t('tr.ids')}</small></div></li><li><span class="dot"></span><div><b>${t('tr.skill')}</b><small>${esc(t('tr.skills',proofLabel()))}</small></div></li><li><span class="dot"></span><div><b>${t('tr.pub')}</b><small>${t('tr.pubs')}</small></div></li></ol>
+<ol class="track" style="margin-top:20px"><li class="done"><span class="dot">✓</span><div><b>${t('tr.recv')}</b><small>${esc(t('tr.recvs'))}</small></div></li><li class="now"><span class="dot"></span><div><b>${t('tr.id')}</b><small>${t('tr.ids')}</small></div></li><li><span class="dot"></span><div><b>${t('tr.skill')}</b><small>${esc(t('tr.skills',proofLabel()))}</small></div></li><li><span class="dot"></span><div><b>${t('tr.pub')}</b><small>${t('tr.pubs')}</small></div></li></ol>
 <p class="note">${t('ok.p2')}</p><button class="btn y" type="button" data-acc style="margin-top:16px">${t('ok.follow')}</button></div>`;
     toPanel();
     if(!ME&&data.email){try{await sbc.auth.signInWithPassword({email:data.email,password:data.password});}catch(_){}}
@@ -1306,7 +1289,7 @@ $('#join').addEventListener('submit',async e=>{
   }catch(err){
     btn.disabled=false;btn.textContent=t('submit');
     const code=String((err&&err.message)||err);
-    $('#j-err').textContent=code==='email_taken'?t('e.taken'):code==='already_freelancer'?t('e.already'):code==='file'||code==='files'||code==='works'?t('e.file'):t('e.send');
+    $('#j-err').textContent=code==='email_taken'?t('e.taken'):code==='already_freelancer'?t('e.already'):code==='file'||code==='files'?t('e.file'):t('e.send');
     shakeIt($('#joinbox'));
   }
 });
@@ -1342,8 +1325,7 @@ const apply=()=>{
   keepVal('j-cat',CATS.map(c=>opt(c.id,catL(c.id))).join(''));
   keepVal('j-idtype',['cni','pass','drive','other'].map(k=>opt(k,t('id.'+k))).join(''));
   keepVal('j-exp',opt('',t('choose'))+t('exp').map((x,k)=>opt('e'+k,x)).join(''));
-  const pc=document.querySelector('input[name=proof]:checked')?.value;
-  $('#j-proof').innerHTML=['dip','app','ref','reg'].map(k=>{const [a,b]=t('p.'+k);return `<label class="opt${pc===k?' sel':''}"><input type="radio" name="proof" value="${k}"${pc===k?' checked':''}><span>${esc(a)}<small>${esc(b)}</small></span></label>`;}).join('');
+  keepVal('j-proof',opt('',t('choose'))+['dip','app','ref','reg'].map(k=>opt(k,t('p.'+k)[0])).join(''));
   keepVal('j-unit',UNITS.map(u=>opt(u,unitL(u,lang))).join(''));
   if(pwaOpen)$('#pwa').innerHTML=pwaHTML();
   $('#pwa-link').parentElement.hidden=isStandalone();
