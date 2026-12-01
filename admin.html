@@ -118,7 +118,7 @@ const sbc=window.supabase.createClient(SB_URL,SB_KEY);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const digits=s=>String(s??'').replace(/\D/g,'');
-const CAT={web:'Tech & web',design:'Design',couture:'Couture & mode',photo:'Photo & vidéo',textes:'Textes & langues',marketing:'Marketing',compta:'Compta',cours:'Cours',musique:'Musique & DJ'};
+const CAT={web:'Tech & web',design:'Design',couture:'Couture & mode',photo:'Photo & vidéo',textes:'Textes & langues',marketing:'Marketing',compta:'Compta',cours:'Cours',musique:'Musique & DJ',beaute:'Beauté & coiffure',batiment:'Bâtiment & dépannage',traiteur:'Cuisine & traiteur'};
 const EXP=["Moins d'un an",'1 à 3 ans','3 à 5 ans','5 à 10 ans','Plus de 10 ans'];
 const UNIT={day:'jour',hour:'heure',project:'projet',month:'mois',piece:'pièce'};
 const IDT={cni:"Carte nationale d'identité",pass:'Passeport',drive:'Permis de conduire',other:'Autre pièce officielle'};
