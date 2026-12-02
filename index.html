@@ -116,15 +116,6 @@ h2{font-size:clamp(28px,3.6vw,42px)}
 .empty p{margin:0 0 14px;color:var(--soft)}
 .note{font-size:13px;color:var(--soft);margin:18px 0 0}
 .how{padding-top:clamp(12px,2vw,24px)}
-.tex{position:relative;isolation:isolate}
-.tex::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tex) 0 0/250px 200px;opacity:.045;pointer-events:none}
-:root[data-theme=dark] .tex::before{opacity:.08}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tex::before{opacity:.08}}
-.frise{--fw:48px;--fh:69.6px;height:var(--fh);overflow:hidden;background:#1a1412}
-.frise i{display:block;height:100%;width:calc(100% + var(--fw) * 2);background:var(--frise) 0 0/var(--fw) var(--fh) repeat-x}
-.frise.live i{animation:drift 5s linear infinite}
-.frise.mini{--fw:20px;--fh:29px}
-@keyframes drift{to{transform:translateX(calc(var(--fw) * -1))}}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:30px}
 .step{padding:22px;border-radius:22px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--rim);box-shadow:0 10px 30px rgb(60 30 10/.07)}
 .step svg{width:64px;height:64px;display:block;margin-bottom:16px;transition:transform .45s var(--spring)}
@@ -392,7 +383,7 @@ label.opt,label.chk{display:flex;gap:12px;align-items:flex-start;font-size:15px;
 @keyframes sheetout{from{transform:translateY(var(--dy,0px))}to{opacity:0;transform:translateY(calc(var(--dy,0px) + 40px)) scale(.97)}}
 @media(max-width:1000px){.patch{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.steps,.join .wrap{grid-template-columns:minmax(0,1fr)}.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 16px}.step svg{grid-row:span 2;margin:0}}
-@media(max-width:600px){.frise:not(.mini){--fw:36px;--fh:52.2px}.links a:not(.cta){display:none}.search{grid-template-columns:minmax(0,1fr) auto}.search input{grid-column:1/-1}.tile{padding:12px 6px}.tile span{font-size:13px}.fields,.facts{grid-template-columns:minmax(0,1fr)}.head .seg{width:100%}.seg button{flex:1}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .brand{grid-column:1/-1}
+@media(max-width:600px){.links a:not(.cta){display:none}.search{grid-template-columns:minmax(0,1fr) auto}.search input{grid-column:1/-1}.tile{padding:12px 6px}.tile span{font-size:13px}.fields,.facts{grid-template-columns:minmax(0,1fr)}.head .seg{width:100%}.seg button{flex:1}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .brand{grid-column:1/-1}
 dialog{width:100%;margin:auto 0 0;max-height:92dvh;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
 dialog[open]{animation:sheetup .45s var(--ease)}dialog.out{animation:sheetdown .28s ease-in forwards}
 .grab{display:block}.dh{flex-direction:column;align-items:flex-start;padding-top:30px}.dh.ph{flex-direction:row;align-items:center}.meths{grid-template-columns:minmax(0,1fr)}
@@ -534,7 +525,6 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     <div class="patch" id="patch" data-ta="cats"></div>
   </div>
 </section>
-<div class="frise live" aria-hidden="true"><i></i></div>
 
 <section class="band" id="talents">
   <div class="wrap">
@@ -652,7 +642,6 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 </section>
 </main>
 
-<div class="frise" aria-hidden="true"><i></i></div>
 <footer class="band">
   <div class="wrap">
     <div class="brand">
@@ -690,11 +679,6 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const ini=n=>n.split(' ').slice(0,2).map(w=>w[0]).join('');
-const FRISE='<svg xmlns="http://www.w3.org/2000/svg" width="40" height="58" viewBox="0 0 40 58"><rect width="40" height="58" fill="#1a1412"/><rect y="2" width="40" height="14" fill="#f4c20d"/><rect y="18" width="40" height="14" fill="#c8361d"/><rect y="34" width="40" height="14" fill="#0a7a45"/><path d="M0 13l5-8 5 8 5-8 5 8 5-8 5 8 5-8 5 8" fill="none" stroke="#1a1412" stroke-width="1.7" stroke-linejoin="round"/><g fill="none" stroke="#fffdf9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 19.5l5.5 5.5-5.5 5.5-5.5-5.5zM18.5 20.5v9M21.5 20.5v9M26 20.5h10l-5 4.5zM26 29.5h10l-5-4.5z"/><circle cx="10" cy="41" r="3.4"/><circle cx="30" cy="41" r="3.4"/><path d="M18.5 37.5v7M21.5 37.5v7M1.5 37.5v7M38.5 37.5v7"/></g><g fill="#fffdf9"><circle cx="8" cy="25" r="1.1"/><circle cx="5" cy="53" r="1.5"/><circle cx="15" cy="53" r="1.5"/><circle cx="25" cy="53" r="1.5"/><circle cx="35" cy="53" r="1.5"/></g></svg>';
-const TEX='<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="0 0 200 160"><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#0a7a45" d="M10 10h36v36H16V22h18v12h-8"/><path stroke="#c8361d" d="M80 8l17 20-17 20-17-20z"/><path fill="#e39b00" stroke="#e39b00" d="M80 20l7 8-7 8-7-8z"/><path stroke="#1a1412" d="M112 6l10 8-10 8 10 8-10 8 10 8"/><path stroke="#c8361d" d="M136 8h28l-14 18zM136 48h28l-14-18z"/><path stroke="#0a7a45" d="M178 6c4 5-4 10 0 15s-4 10 0 15-4 10 0 15M188 6c4 5-4 10 0 15s-4 10 0 15-4 10 0 15"/><path stroke="#1a1412" d="M10 72l5-8 5 8zM50 72l5-8 5 8zM90 72l5-8 5 8zM130 72l5-8 5 8zM170 72l5-8 5 8z"/><path stroke="#0a7a45" d="M30 90v40M13 100l34 20M13 120l34-20"/><path stroke="#e39b00" d="M62 90h34v40H62zM62 90l34 40M96 90l-34 40"/><path stroke="#e39b00" d="M128 90h34l-17 40zM134 98h22M139 108h12M143 118h4"/><path stroke="#c8361d" d="M174 92l10 8 10-8M174 104l10 8 10-8M174 116l10 8 10-8M174 128l10 8 10-8"/></g><g fill="#c8361d"><circle cx="35" cy="68" r="2.2"/><circle cx="75" cy="68" r="2.2"/><circle cx="115" cy="68" r="2.2"/><circle cx="155" cy="68" r="2.2"/><circle cx="195" cy="68" r="2.2"/></g><g fill="#1a1412"><circle cx="113" cy="94" r="2.4"/><circle cx="113" cy="110" r="2.4"/><circle cx="113" cy="126" r="2.4"/></g></svg>';
-const svgUrl=x=>`url("data:image/svg+xml,${encodeURIComponent(x)}")`;
-document.documentElement.style.setProperty('--frise',svgUrl(FRISE));
-document.documentElement.style.setProperty('--tex',svgUrl(TEX));
 const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const Y='#f4c20d',K='#1a1412',G='#0a7a45',W='#fffdf9',I='#26346e',R='#c8361d';
 const SH='<ellipse cx="50" cy="67" rx="30" ry="3.5" fill="#000" opacity=".2"/>';
@@ -1027,8 +1011,7 @@ const shakeIt=el=>{if(!el)return;el.classList.remove('shake');void el.offsetWidt
 const thanks=(box,title,text)=>{const d=document.createElement('div');d.className='ok';const b=document.createElement('b');b.textContent=title;d.append(b,text);box.replaceChildren(d);return d;};
 const OKC='<svg class="okc" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#18a35c"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>';
 const setView=(html,back)=>{$('#dlgbody').innerHTML=`<div class="view${back?' back':''}">${html}</div>`;dlg.scrollTop=0;};
-const mini='<div class="frise mini" aria-hidden="true"><i></i></div>';
-const head=(title,sub)=>`<div class="dh ph"><div><h3>${title}</h3>${sub?`<div class="sub"><span>${sub}</span></div>`:''}</div></div>${mini}`;
+const head=(title,sub)=>`<div class="dh ph"><div><h3>${title}</h3>${sub?`<div class="sub"><span>${sub}</span></div>`:''}</div></div>`;
 const showDlg=()=>{if(!dlg.open){dlg.classList.remove('out');dlg.style.removeProperty('--dy');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}};
 const today=()=>new Date().toISOString().slice(0,10);
 const dateL=d=>new Date(d).toLocaleDateString(lang==='en'?'en-GB':'fr-FR',{day:'numeric',month:'short',year:'numeric'});
@@ -1145,7 +1128,7 @@ const sendReq=async(form,row,okText)=>{
 };
 const open=i=>{
   const p=LISTP[i];if(!p)return;const d=L(p);const [b,f]=AV[i%AV.length];const first=p.n.split(' ')[0];const mine=!!(ME&&ME.id===p.id);
-  setView(`<div class="dh"><div class="av" style="background:${b};color:${f}" aria-hidden="true">${esc(ini(p.n))}</div><div><h3>${esc(p.n)}</h3><div class="sub"><span>${esc(d.job)}</span><span>${esc(p.city)}, ${esc(cn(p.country))}</span><span>${p.rev?`★ ${dec(p.rate)} (${p.rev} ${t('reviews')})`:t('newp')}</span>${p.ok?`<span>${t('idver')}</span>`:''}${p.feat?`<span>${t('feat')}</span>`:''}</div></div></div>${mini}
+  setView(`<div class="dh"><div class="av" style="background:${b};color:${f}" aria-hidden="true">${esc(ini(p.n))}</div><div><h3>${esc(p.n)}</h3><div class="sub"><span>${esc(d.job)}</span><span>${esc(p.city)}, ${esc(cn(p.country))}</span><span>${p.rev?`★ ${dec(p.rate)} (${p.rev} ${t('reviews')})`:t('newp')}</span>${p.ok?`<span>${t('idver')}</span>`:''}${p.feat?`<span>${t('feat')}</span>`:''}</div></div></div>
 <div class="db">${d.bio?`<p class="bio">${esc(d.bio)}</p>`:''}
 ${galHTML(p)}
 ${factsHTML(p,d)}
@@ -1236,7 +1219,7 @@ const accountView=tabSel=>{
   if(!ME){authView('login');return;}
   const tabs=ME.fl?['in','fiche','sent','me']:['sent','me'];
   accTab=tabs.includes(tabSel)?tabSel:tabs[0];
-  setView(`<div class="dh"><div class="av" style="background:${Y};color:${K}" aria-hidden="true">${esc(ini(ME.name||ME.email).toUpperCase())}</div><div><h3>${esc(ME.name||t('acc.my'))}</h3><div class="sub"><span>${esc(ME.email)}</span><span>${t(ME.fl?'acc.free':'acc.client')}</span></div></div></div>${mini}
+  setView(`<div class="dh"><div class="av" style="background:${Y};color:${K}" aria-hidden="true">${esc(ini(ME.name||ME.email).toUpperCase())}</div><div><h3>${esc(ME.name||t('acc.my'))}</h3><div class="sub"><span>${esc(ME.email)}</span><span>${t(ME.fl?'acc.free':'acc.client')}</span></div></div></div>
 <div class="db">${ME.fl?statusHTML()+boostHTML():''}${ME.admin?`<a class="btn ghost" href="admin.html">${t('admin.open')}</a>`:''}<div class="seg acctabs" role="group" aria-label="${t('acc.my')}">${tabs.map(k=>`<button type="button" data-tab="${k}" aria-pressed="${k===accTab}">${t('tab.'+k)}</button>`).join('')}</div><div id="accbody"></div></div>`);
   CUR_OPEN={kind:'account'};
   showDlg();
