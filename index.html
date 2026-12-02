@@ -488,6 +488,17 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .db form .btn[type=submit]{margin-top:4px}
 .card.sk{min-height:230px;background:linear-gradient(100deg,var(--glass) 30%,color-mix(in srgb,var(--glass) 55%,#fff) 50%,var(--glass) 70%);background-size:300% 100%;animation:shimmer 1.4s linear infinite}
 @keyframes shimmer{from{background-position:100% 0}to{background-position:-200% 0}}
+.card.feat{border-color:color-mix(in srgb,var(--yellow) 75%,transparent);box-shadow:0 10px 30px rgb(244 194 13/.25)}
+.featb{align-self:flex-start;justify-self:start;width:fit-content;font-size:12px;font-weight:800;letter-spacing:.01em;padding:3px 10px;border-radius:999px;background:var(--yellow);color:var(--black)}
+.boost{margin-top:10px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--yellow) 16%,var(--card));border:1px solid color-mix(in srgb,var(--yellow) 50%,transparent);display:grid;gap:6px}
+.boost b{font-size:16px}.boost p{margin:0;color:var(--soft);font-size:14px}
+.boost .btn{min-height:42px;padding:0 16px;font-size:15px;margin:0}
+.boost .err{margin:0}
+.biz{padding-top:0}
+.bizbox{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;padding:clamp(20px,3vw,32px);border-radius:26px;background:var(--earth);color:#fff;box-shadow:0 18px 40px rgb(120 30 10/.18)}
+.bizbox h2{font-size:clamp(24px,3vw,34px)}
+.bizbox p{margin:8px 0 0;color:#f8ddd4;max-width:54ch}
+.bizbox .btn{flex:none}
 </style>
 </head>
 <body>
@@ -567,6 +578,18 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   </div>
 </section>
 
+<section class="band biz" id="entreprises">
+  <div class="wrap">
+    <div class="bizbox">
+      <div>
+        <h2 data-t="biz.h">Entreprises et ONG</h2>
+        <p data-t="biz.p"></p>
+      </div>
+      <button class="btn y" type="button" data-biz data-t="biz.btn"></button>
+    </div>
+  </div>
+</section>
+
 <section class="band join" id="devenir">
   <i class="glow g4" aria-hidden="true"></i><i class="glow g5" aria-hidden="true"></i>
   <div class="wrap">
@@ -638,7 +661,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     </div>
     <div>
       <h3 data-t="foot.clients">Clients</h3>
-      <ul><li><a href="#talents" data-t="nav.find"></a></li><li><a href="#comment" data-t="nav.how"></a></li><li><a href="#" id="pwa-link" data-t="pwa.link"></a></li><li><a href="app/azo.apk" download id="apk-link" data-t="pwa.apkf"></a></li></ul>
+      <ul><li><a href="#talents" data-t="nav.find"></a></li><li><a href="#comment" data-t="nav.how"></a></li><li><a href="#entreprises" data-t="biz.foot"></a></li><li><a href="#" id="pwa-link" data-t="pwa.link"></a></li><li><a href="app/azo.apk" download id="apk-link" data-t="pwa.apkf"></a></li></ul>
     </div>
     <div>
       <h3 data-t="foot.free">Freelances</h3>
@@ -762,14 +785,14 @@ en:{
 'q.h':f=>`Ask ${f} for a free quote`,'q.name':'Your name','q.need':'What you need','q.ex':x=>`E.g. ${x}`,'q.budget':c=>`Budget (${c})`,'q.when':'When?','when':['As soon as possible','This week','This month','No rush'],'q.send':'Send my request','q.thx':n=>`Thanks ${n}!`,'q.demo':(f,tel)=>`Demo: on the live site, ${f} would get your request and reply on WhatsApp at ${tel}.`,
 }};
 Object.assign(T.fr,{
-'the.free':'le freelance','o.prop':f=>`Proposition de ${f}`,'o.delayl':'Délai','o.amount':'Prestation','o.fee':'Frais de service (5 %)','o.total':'Total à payer',
+'the.free':'le freelance','o.prop':f=>`Proposition de ${f}`,'o.delayl':'Délai','o.amount':'Prestation','o.fee':'Frais de service (7 %)','o.total':'Total à payer',
 'o.pay':s=>`Payer ${s}`,'o.decline':'Refuser','o.safe':"Paiement sécurisé par FedaPay (Mobile Money ou carte). Azɔ̌ garde l'argent jusqu'à ce que vous confirmiez la fin du travail.",'o.test':'Mode test : aucun vrai paiement.',
 'o.paid':s=>`Payé : ${s} ✓`,'o.heldc':"Azɔ̌ garde l'argent jusqu'à la fin du travail. Le freelance voit votre paiement et peut commencer.",
 'o.deliv':f=>`${f} a terminé le travail`,'o.delivp':"Si tout est bon, confirmez : le freelance sera alors payé. En cas de souci, écrivez-nous avant de confirmer.",
 'o.release':'Confirmer, tout est bon','o.problem':'Signaler un problème','o.issue':r=>`Bonjour, j'ai un problème avec la commande ${r} sur Azɔ̌.`,
 'o.done':'Terminé ✓ Merci d’avoir utilisé Azɔ̌ !','o.refunded':'Paiement remboursé','o.payerr':"Le paiement n'a pas pu démarrer. Réessayez dans un instant.",
 'o.propose':'Proposer un prix','o.what':'Travail proposé','o.whatph':'Ex. : site vitrine de 5 pages','o.price':'Votre prix','o.delayph':'Ex. : 2 semaines',
-'o.calc':(tot,you)=>`Le client paiera ${tot} (5 % de frais de service compris). Vous recevrez ${you}.`,'o.sendprop':'Envoyer la proposition','o.back':'Annuler',
+'o.calc':(tot,you)=>`Le client paiera ${tot} (7 % de frais de service compris). Vous recevrez ${you} (commission Azɔ̌ de 7 % déduite).`,'o.sendprop':'Envoyer la proposition','o.back':'Annuler',
 'o.e.what':'Décrivez le travail proposé.','o.e.amount':'Indiquez votre prix (100 FCFA minimum).','o.toohigh':'Le total ne peut pas dépasser 300 000 FCFA pour le moment.',
 'o.sent':s=>`Proposition envoyée : ${s}`,'o.waitpay':'En attente du paiement du client. Prévenez-le sur WhatsApp : votre proposition l’attend dans son espace Azɔ̌.','o.cancel':'Annuler la proposition',
 'o.clientpaid':'Le client a payé ✓','o.start':'Vous pouvez commencer le travail.','o.youget':'Vous recevrez','o.markdone':"J'ai terminé le travail",'o.waitconf':'En attente de la confirmation du client',
@@ -817,17 +840,25 @@ Object.assign(T.fr,{
 'wa.btn':'Répondre sur WhatsApp','wa.reply':(c,f)=>`Bonjour ${c}, c'est ${f}, freelance sur Azɔ̌. J'ai bien reçu votre demande de devis.`,
 'fiche.lock':"Votre nom, votre métier et votre catégorie ont été vérifiés par l'équipe : ils ne se modifient pas ici.",'fiche.busy':"Occupé jusqu'au (vide si disponible)",
 'save':'Enregistrer','saved':'Enregistré ✓','me.h':'Mes informations','me.pass':'Mot de passe','me.newpass':'Nouveau mot de passe (8 caractères minimum)','me.passbtn':'Changer le mot de passe','me.passok':'Mot de passe changé ✓','logout':'Se déconnecter',
+'feat':'★ En vedette','b.h':'★ Passez en tête des résultats','b.p':s=>`Votre profil apparaît en premier, avec le badge « En vedette », pendant 30 jours, pour ${s}.`,
+'b.pay':s=>`Payer ${s}`,'b.extend':s=>`Prolonger de 30 jours · ${s}`,'b.ask':'Demander sur WhatsApp','b.wa':(n,s)=>`Bonjour, je suis ${n}, freelance sur Azɔ̌. Je veux mettre mon profil en avant pendant 30 jours (${s}).`,
+'b.on':d=>`★ Profil en vedette jusqu'au ${d}`,'b.onp':'Vous apparaissez en premier dans les résultats.',
+'b.ret.ok':'Profil mis en avant ✓','b.ret.okp':d=>`Votre profil apparaît en premier jusqu'au ${d}.`,'b.ret.kop':"Le paiement n'a pas été validé. Vous pouvez réessayer depuis votre espace.",
+'biz.h':'Entreprises et ONG','biz.p':"Dites-nous qui vous cherchez : nous sélectionnons pour vous des freelances vérifiés, sous 48 h.",'biz.btn':'Confier un recrutement','biz.foot':'Entreprises et ONG',
+'biz.h2':'Recrutement accompagné','biz.sub':'Nous trouvons les bons freelances pour vous','biz.co':'Entreprise ou organisation','e.co':"Indiquez le nom de votre entreprise ou organisation.",
+'biz.fee':"Nous vous proposons des profils et nos frais d'accompagnement avant de commencer. Vous ne payez rien sans accord.",'biz.sent':"Notre équipe vous écrit sur WhatsApp sous 48 h avec des profils adaptés. Vous suivez votre demande dans votre espace.",
+'biz.tag':'Recrutement accompagné','a.why.biz':'Connectez-vous ou créez un compte gratuit pour confier votre recrutement.',
 'j.asme':e=>`Connecté avec ${e} : votre profil freelance sera lié à ce compte.`,'j.already':'Vous avez déjà un profil freelance. Suivez votre dossier et vos demandes dans votre espace.','ok.follow':'Suivre mon dossier'
 });
 Object.assign(T.en,{
-'the.free':'the freelancer','o.prop':f=>`Offer from ${f}`,'o.delayl':'Timeframe','o.amount':'Service','o.fee':'Service fee (5%)','o.total':'Total to pay',
+'the.free':'the freelancer','o.prop':f=>`Offer from ${f}`,'o.delayl':'Timeframe','o.amount':'Service','o.fee':'Service fee (7%)','o.total':'Total to pay',
 'o.pay':s=>`Pay ${s}`,'o.decline':'Decline','o.safe':'Secure payment by FedaPay (mobile money or card). Azɔ̌ holds the money until you confirm the work is done.','o.test':'Test mode: no real payment.',
 'o.paid':s=>`Paid: ${s} ✓`,'o.heldc':'Azɔ̌ holds the money until the work is done. The freelancer sees your payment and can start.',
 'o.deliv':f=>`${f} has finished the work`,'o.delivp':'If everything is fine, confirm: the freelancer then gets paid. If something is wrong, contact us before confirming.',
 'o.release':"Confirm, all good",'o.problem':'Report a problem','o.issue':r=>`Hello, I have a problem with order ${r} on Azɔ̌.`,
 'o.done':'Done ✓ Thank you for using Azɔ̌!','o.refunded':'Payment refunded','o.payerr':"The payment couldn't start. Please try again in a moment.",
 'o.propose':'Send a price','o.what':'Proposed work','o.whatph':'E.g. 5-page website','o.price':'Your price','o.delayph':'E.g. 2 weeks',
-'o.calc':(tot,you)=>`The client will pay ${tot} (5% service fee included). You will receive ${you}.`,'o.sendprop':'Send the offer','o.back':'Cancel',
+'o.calc':(tot,you)=>`The client will pay ${tot} (7% service fee included). You will receive ${you} (after Azɔ̌'s 7% commission).`,'o.sendprop':'Send the offer','o.back':'Cancel',
 'o.e.what':'Describe the proposed work.','o.e.amount':'Enter your price (100 FCFA minimum).','o.toohigh':'The total cannot exceed 300,000 FCFA for now.',
 'o.sent':s=>`Offer sent: ${s}`,'o.waitpay':'Waiting for the client to pay. Let them know on WhatsApp that your offer is waiting in their Azɔ̌ account.','o.cancel':'Cancel the offer',
 'o.clientpaid':'The client has paid ✓','o.start':'You can start the work.','o.youget':'You will receive','o.markdone':"I've finished the work",'o.waitconf':'Waiting for the client to confirm',
@@ -875,6 +906,14 @@ Object.assign(T.en,{
 'wa.btn':'Reply on WhatsApp','wa.reply':(c,f)=>`Hello ${c}, this is ${f}, a freelancer on Azɔ̌. I've received your quote request.`,
 'fiche.lock':'Your name, job title and category were verified by the team, so they can’t be changed here.','fiche.busy':'Busy until (empty if available)',
 'save':'Save','saved':'Saved ✓','me.h':'My details','me.pass':'Password','me.newpass':'New password (at least 8 characters)','me.passbtn':'Change password','me.passok':'Password changed ✓','logout':'Log out',
+'feat':'★ Featured','b.h':'★ Get to the top of the results','b.p':s=>`Your profile shows first, with the “Featured” badge, for 30 days, for just ${s}.`,
+'b.pay':s=>`Pay ${s}`,'b.extend':s=>`Extend by 30 days · ${s}`,'b.ask':'Ask on WhatsApp','b.wa':(n,s)=>`Hello, I'm ${n}, a freelancer on Azɔ̌. I'd like to feature my profile for 30 days (${s}).`,
+'b.on':d=>`★ Featured until ${d}`,'b.onp':'Your profile shows first in the results.',
+'b.ret.ok':'Profile featured ✓','b.ret.okp':d=>`Your profile shows first until ${d}.`,'b.ret.kop':"The payment wasn't approved. You can try again from your account.",
+'biz.h':'Companies and NGOs','biz.p':'Tell us who you are looking for: we shortlist verified freelancers for you within 48 hours.','biz.btn':'Hand us a hire','biz.foot':'Companies and NGOs',
+'biz.h2':'Assisted hiring','biz.sub':'We find the right freelancers for you','biz.co':'Company or organisation','e.co':'Enter the name of your company or organisation.',
+'biz.fee':"We send you profiles and our service fee before anything starts. You pay nothing without agreeing.",'biz.sent':'Our team will message you on WhatsApp within 48 hours with suitable profiles. You can track your request in your account.',
+'biz.tag':'Assisted hiring','a.why.biz':'Log in or create a free account to hand us your hire.',
 'j.asme':e=>`Logged in as ${e}: your freelancer profile will be linked to this account.`,'j.already':'You already have a freelancer profile. Track your application and requests in your account.','ok.follow':'Track my application'
 });
 const t=(k,...a)=>{const v=T[lang][k]??T.fr[k];return typeof v==='function'?v(...a):v;};
@@ -923,7 +962,7 @@ const expLabel=k=>{const i=Number(String(k||'').slice(1));return (t('exp')[i])||
 const fromDb=(r,i)=>{
   const pics=(r.portfolio_items||[]).slice().sort((a,b)=>a.position-b.position).map(x=>sbc.storage.from('portfolio').getPublicUrl(x.storage_path).data.publicUrl);
   const base={job:r.title,bio:r.bio||'',skills:r.skills||[],work:[],ex:'',proof:r.proof_label||''};
-  return {i,real:true,id:r.id,n:r.display_name,c:r.category_id,city:r.city,country:r.country,price:Number(r.price_amount)||0,rate:r.rating==null?0:Number(r.rating),rev:r.reviews_count||0,ok:!!r.id_verified,lang:r.languages||[],pics,exp:r.experience,sc:[],cur:CUR[r.currency]?r.currency:'XOF',freeFrom:r.available_from&&r.available_from>new Date().toISOString().slice(0,10)?r.available_from:'',fr:{...base,unit:unitL(r.price_unit,'fr'),days:''},en:{...base,unit:unitL(r.price_unit,'en'),days:''}};
+  return {i,real:true,id:r.id,n:r.display_name,c:r.category_id,city:r.city,country:r.country,price:Number(r.price_amount)||0,rate:r.rating==null?0:Number(r.rating),rev:r.reviews_count||0,ok:!!r.id_verified,lang:r.languages||[],pics,exp:r.experience,sc:[],cur:CUR[r.currency]?r.currency:'XOF',freeFrom:r.available_from&&r.available_from>new Date().toISOString().slice(0,10)?r.available_from:'',feat:isFeat(r.featured_until),fr:{...base,unit:unitL(r.price_unit,'fr'),days:''},en:{...base,unit:unitL(r.price_unit,'en'),days:''}};
 };
 const L=p=>p[lang];
 const freeTxt=p=>p.freeFrom?t('freefrom',new Date(p.freeFrom+'T12:00:00').toLocaleDateString(lang==='en'?'en-GB':'fr-FR',{day:'numeric',month:'short'})):t('avail');
@@ -939,7 +978,7 @@ const st={q:'',country:'',cat:'',sort:'note'};
 let shown='';
 const opt=(v,l,sel)=>`<option value="${esc(v)}"${sel?' selected':''}>${esc(l)}</option>`;
 const pin='<svg class="i" aria-hidden="true"><use href="#pin"/></svg>';
-const card=(p,n)=>{const [b,f]=AV[p.i%AV.length];const d=L(p);return `<article class="card" style="--n:${Math.min(n,8)}">
+const card=(p,n)=>{const [b,f]=AV[p.i%AV.length];const d=L(p);return `<article class="card${p.feat?' feat':''}" style="--n:${Math.min(n,8)}">${p.feat?`<span class="featb">${t('feat')}</span>`:''}
 <div class="who"><div class="av" style="background:${b};color:${f}" aria-hidden="true">${esc(ini(p.n))}</div><div><div class="name">${esc(p.n)} ${p.ok?`<span class="ver">${t('ver')}</span>`:''}</div><div class="job">${esc(d.job)}</div></div></div>
 <div class="meta"><span>${pin}${esc(p.city)}, ${esc(cn(p.country))}</span>${p.rev?`<span class="star">${dec(p.rate)} <small>(${p.rev} ${t('reviews')})</small></span>`:`<span class="newb">${t('newp')}</span>`}<span class="${p.freeFrom?'off':'on'}">${esc(freeTxt(p))}</span></div>
 <div class="tags">${d.skills.slice(0,3).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
@@ -950,7 +989,7 @@ const list=()=>{
   const r=LISTP.filter(p=>(!st.cat||p.c===st.cat)&&(!st.country||p.country===st.country)&&(!words.length||(h=>words.every(w=>h.includes(w)))(hay(p))));
   const eur=p=>p.price/CUR[p.cur].e;
   const by={note:(a,b)=>b.rate-a.rate||b.rev-a.rev,avis:(a,b)=>b.rev-a.rev,prix:(a,b)=>eur(a)-eur(b)};
-  return r.sort(by[st.sort]);
+  return r.sort((a,b)=>(b.feat-a.feat)||by[st.sort](a,b));
 };
 const render=()=>{
   const r=list();const state=!loaded?'load':loadErr?'err':!LISTP.length?'first':'ok';
@@ -1009,12 +1048,17 @@ let PAY='off';
 const SUPPORT='+2290156273414';
 const payTest=(()=>{try{if(/[?&]paytest(=|&|$)/.test(location.search))localStorage.setItem('azo-paytest','1');return localStorage.getItem('azo-paytest')==='1';}catch(_){return false;}})();
 const payOn=()=>PAY==='live'||(PAY==='sandbox'&&(payTest||!!(ME&&ME.admin)));
-const loadPay=async()=>{if(!sbc)return;try{const {data}=await sbc.from('app_settings').select('value').eq('key','payments').maybeSingle();PAY=data?.value||'off';}catch(_){}};
+const loadPay=async()=>{if(!sbc)return;try{const {data}=await sbc.from('app_settings').select('key,value').in('key',['payments','boost_price']);for(const r of data||[]){if(r.key==='payments')PAY=r.value||'off';if(r.key==='boost_price'&&Number(r.value)>=100)BOOST=Number(r.value);}}catch(_){}};
 const MOMO=['MTN MoMo','Moov Money','Celtiis Cash','Orange Money','Wave','Free Money','T-Money','Autre'];
 const XO=n=>money(Number(n)||0,'XOF');
-const ORDER_COLS='orders(id,reference,title,delay,amount,fee,total,status,provider_tx_id,payout_at)';
+const FEE=0.07; /* 7 % payés par le client + 7 % retenus sur le montant du freelance */
+let BOOST=3000;
+const netOf=o=>Number(o.payout??(o.amount-(o.fl_fee||0)));
+const dayL=d=>{const x=new Date(d).toLocaleDateString(lang==='en'?'en-GB':'fr-FR',{day:'numeric',month:'long'});return lang==='fr'?x.replace(/^1 /,'1er '):x;};
+const isFeat=d=>!!(d&&new Date(d)>new Date());
+const ORDER_COLS='orders(id,reference,title,delay,amount,fee,fl_fee,payout,total,status,provider_tx_id,payout_at)';
 const orderOf=x=>(x.orders||[]).find(o=>o.status!=='cancelled')||null;
-const errNear=(el,msg)=>{const box=el.closest('.ob,.req');if(!box)return;let p=box.querySelector(':scope>.err');if(!p){p=document.createElement('p');p.className='err';box.append(p);}p.textContent=msg;};
+const errNear=(el,msg)=>{const box=el.closest('.ob,.req,.boost');if(!box)return;let p=box.querySelector(':scope>.err');if(!p){p=document.createElement('p');p.className='err';box.append(p);}p.textContent=msg;};
 const orderClient=x=>{
   const o=orderOf(x);if(!o||!x.freelancer_id)return '';
   const f=(x.freelancers?.display_name||'').split(' ')[0]||t('the.free');
@@ -1029,9 +1073,9 @@ const orderFree=x=>{
   const o=orderOf(x);
   if(!o)return payOn()&&x.client_id&&ME.fl&&ME.fl.currency==='XOF'?`<div class="ob-prop"><button class="btn ghost" type="button" data-propose="${esc(x.id)}">${t('o.propose')}</button></div>`:'';
   if(o.status==='pending_payment')return `<div class="ob"><b class="ob-h">${esc(t('o.sent',XO(o.amount)))}</b><p>${esc(o.title||'')}${o.delay?' · '+esc(o.delay):''}</p><small class="ob-n">${t('o.waitpay')}</small>${o.provider_tx_id?'':`<div class="row2 l"><button class="btn ghost" type="button" data-cancel="${esc(o.id)}">${t('o.cancel')}</button></div>`}</div>`;
-  if(o.status==='held'||o.status==='in_progress')return `<div class="ob good"><b class="ob-h">${t('o.clientpaid')}</b><p>${t('o.start')} ${t('o.youget')} <b>${XO(o.amount)}</b>.</p><div class="row2 l"><button class="btn y" type="button" data-delivered="${esc(o.id)}">${t('o.markdone')}</button></div></div>`;
-  if(o.status==='delivered')return `<div class="ob"><b class="ob-h">${t('o.waitconf')}</b><p>${t('o.youget')} <b>${XO(o.amount)}</b>.</p></div>`;
-  if(o.status==='released')return `<div class="ob good"><b class="ob-h">${esc(o.payout_at?t('o.paidout',XO(o.amount)):t('o.payout',XO(o.amount)))}</b>${!o.payout_at&&!(ME.payout&&ME.payout.number)?`<p>${t('o.addmomo')}</p>`:''}</div>`;
+  if(o.status==='held'||o.status==='in_progress')return `<div class="ob good"><b class="ob-h">${t('o.clientpaid')}</b><p>${t('o.start')} ${t('o.youget')} <b>${XO(netOf(o))}</b>.</p><div class="row2 l"><button class="btn y" type="button" data-delivered="${esc(o.id)}">${t('o.markdone')}</button></div></div>`;
+  if(o.status==='delivered')return `<div class="ob"><b class="ob-h">${t('o.waitconf')}</b><p>${t('o.youget')} <b>${XO(netOf(o))}</b>.</p></div>`;
+  if(o.status==='released')return `<div class="ob good"><b class="ob-h">${esc(o.payout_at?t('o.paidout',XO(netOf(o))):t('o.payout',XO(netOf(o))))}</b>${!o.payout_at&&!(ME.payout&&ME.payout.number)?`<p>${t('o.addmomo')}</p>`:''}</div>`;
   if(o.status==='refunded')return `<div class="ob"><b class="ob-h">${t('o.refunded')}</b></div>`;
   return '';
 };
@@ -1041,7 +1085,7 @@ const proposeGo=async f=>{
   const what=f.querySelector('[name=what]').value.trim(),amount=Number(digits(f.querySelector('[name=amount]').value)),delay=f.querySelector('[name=delay]').value.trim();
   if(what.length<2){err.textContent=t('o.e.what');return;}
   if(!(amount>=100)){err.textContent=t('o.e.amount');return;}
-  if(amount+Math.round(amount*0.05)>300000){err.textContent=t('o.toohigh');return;}
+  if(amount+Math.round(amount*FEE)>300000){err.textContent=t('o.toohigh');return;}
   const btn=f.querySelector('button[type=submit]');busy(btn,true);
   const {error}=await sbc.from('orders').insert({freelancer_id:ME.id,quote_id:f.dataset.qid,amount,title:what,delay:delay||null});
   if(error){busy(btn,false);err.textContent=/amount_too_high/.test(error.message||'')?t('o.toohigh'):t('e.send');return;}
@@ -1050,12 +1094,19 @@ const proposeGo=async f=>{
 };
 const orderRpc=async(b,fn,id)=>{busy(b,true);const {error}=await sbc.rpc(fn,{p_order:id});if(error){busy(b,false);errNear(b,t('e.send'));return;}accBody();};
 const payGo=async b=>{busy(b,true);const out=await api('pay-start',{order_id:b.dataset.pay},await token());if(out.paid){accBody();return;}if(!out.url){busy(b,false);errNear(b,t('o.payerr'));return;}location.href=out.url;};
+const boostGo=async b=>{busy(b,true);const out=await api('boost-start',{},await token());if(out.paid){if(ME&&ME.fl)ME.fl.featured_until=out.until;loadLive();accountView(accTab);return;}if(!out.url){busy(b,false);errNear(b,t('o.payerr'));return;}location.href=out.url;};
 const backFromPay=async()=>{
   let q;try{q=new URLSearchParams(location.search);}catch(_){return;}
   const tx=q.get('id');if(!tx||!q.has('status')||!/^\d{1,20}$/.test(tx))return;
   try{history.replaceState(null,'',location.pathname+location.hash);}catch(_){}
   setView(`${head(t('o.checking'))}<div class="db"><p class="muted">${t('loading')}</p></div>`);CUR_OPEN={kind:'pay'};showDlg();
-  const out=await api('pay-check',{tx});const ok=out.status==='held'||out.status==='delivered'||out.status==='released';
+  const out=await api('pay-check',{tx});
+  if(out.kind==='boost'){
+    const ok=out.status==='paid';if(ok){loadLive();loadMe();}
+    setView(`<div class="db"><div class="okhead">${ok?OKC:''}<h3>${t(ok?'b.ret.ok':'o.ret.ko')}</h3><p class="muted">${esc(ok?t('b.ret.okp',out.until?dayL(out.until):''):t('b.ret.kop'))}</p></div><button class="btn y wide" type="button" data-acc>${t('acc.my')}</button></div>`);
+    return;
+  }
+  const ok=out.status==='held'||out.status==='delivered'||out.status==='released';
   setView(`<div class="db"><div class="okhead">${ok?OKC:''}<h3>${t(ok?'o.ret.ok':'o.ret.ko')}</h3><p class="muted">${esc(ok?t('o.ret.okp',XO(out.total),out.reference||''):t('o.ret.kop'))}</p></div><button class="btn y wide" type="button" data-acc="sent">${t('a.myreqs')}</button></div>`);
 };
 
@@ -1094,7 +1145,7 @@ const sendReq=async(form,row,okText)=>{
 };
 const open=i=>{
   const p=LISTP[i];if(!p)return;const d=L(p);const [b,f]=AV[i%AV.length];const first=p.n.split(' ')[0];const mine=!!(ME&&ME.id===p.id);
-  setView(`<div class="dh"><div class="av" style="background:${b};color:${f}" aria-hidden="true">${esc(ini(p.n))}</div><div><h3>${esc(p.n)}</h3><div class="sub"><span>${esc(d.job)}</span><span>${esc(p.city)}, ${esc(cn(p.country))}</span><span>${p.rev?`★ ${dec(p.rate)} (${p.rev} ${t('reviews')})`:t('newp')}</span>${p.ok?`<span>${t('idver')}</span>`:''}</div></div></div>${mini}
+  setView(`<div class="dh"><div class="av" style="background:${b};color:${f}" aria-hidden="true">${esc(ini(p.n))}</div><div><h3>${esc(p.n)}</h3><div class="sub"><span>${esc(d.job)}</span><span>${esc(p.city)}, ${esc(cn(p.country))}</span><span>${p.rev?`★ ${dec(p.rate)} (${p.rev} ${t('reviews')})`:t('newp')}</span>${p.ok?`<span>${t('idver')}</span>`:''}${p.feat?`<span>${t('feat')}</span>`:''}</div></div></div>${mini}
 <div class="db">${d.bio?`<p class="bio">${esc(d.bio)}</p>`:''}
 ${galHTML(p)}
 ${factsHTML(p,d)}
@@ -1109,12 +1160,16 @@ ${quoteBox(p,first)}</div>
 };
 
 /* demande libre à l'équipe */
-const needView=()=>{
-  if(!ME){after=needView;authView('login','a.why.need');return;}
+const needView=biz=>{
+  biz=biz===true;
+  if(!ME){after=()=>needView(biz);authView('login',biz?'a.why.biz':'a.why.need');return;}
   const cur=(CO[ME.country]||{}).cur||'XOF';
-  setView(`${head(t('need.h'),t('need.sub'))}<div class="db"><form id="nform" novalidate><div class="fields"><label class="full">${t('f.cat')}<select id="n-cat">${opt('',t('choose'),!st.cat)}${CATS.map(c=>opt(c.id,catL(c.id),c.id===st.cat)).join('')}</select></label></div>${reqFields(CUR[cur].s,0)}<p class="err" role="alert"></p><button class="btn y" type="submit">${t('q.send')}</button></form></div>`);
+  setView(`${head(t(biz?'biz.h2':'need.h'),t(biz?'biz.sub':'need.sub'))}<div class="db"><form id="nform" novalidate><div class="fields">${biz?`<label class="full">${t('biz.co')}<input id="n-co" maxlength="120" autocomplete="organization"></label>`:''}<label class="full">${t('f.cat')}<select id="n-cat">${opt('',t('choose'),!st.cat)}${CATS.map(c=>opt(c.id,catL(c.id),c.id===st.cat)).join('')}</select></label></div>${reqFields(CUR[cur].s,0)}${biz?`<p class="ob-n">${t('biz.fee')}</p>`:''}<p class="err" role="alert"></p><button class="btn y" type="submit">${t('q.send')}</button></form></div>`);
   const fm=$('#nform');
-  fm.addEventListener('submit',e=>{e.preventDefault();if(!$('#n-cat').value){fm.querySelector('.err').textContent=t('e.cat');shakeIt(fm);return;}sendReq(fm,{category_id:$('#n-cat').value,currency:cur},t('need.sent'));});
+  fm.addEventListener('submit',e=>{e.preventDefault();const er=fm.querySelector('.err');const co=biz?$('#n-co').value.trim():'';
+    if(biz&&co.length<2){er.textContent=t('e.co');shakeIt(fm);return;}
+    if(!$('#n-cat').value){er.textContent=t('e.cat');shakeIt(fm);return;}
+    sendReq(fm,{category_id:$('#n-cat').value,currency:cur,...(biz?{company:co}:{})},t(biz?'biz.sent':'need.sent'));});
   CUR_OPEN={kind:'need'};
   showDlg();
 };
@@ -1171,12 +1226,18 @@ const statusHTML=()=>{
   const s=ME.fl.status;
   return `<div class="stat ${esc(s)}"><span class="dot" aria-hidden="true"></span><div><b>${t('st.'+s+'.h')}</b><p>${t('st.'+s+'.p')}</p>${s==='verified'&&LISTP.some(p=>p.id===ME.id)?`<button class="btn ghost" type="button" data-mine>${t('see.mine')}</button>`:''}</div></div>`;
 };
+const boostHTML=()=>{
+  const f=ME.fl;if(!f||f.status!=='verified')return '';
+  const on=isFeat(f.featured_until);
+  const act=payOn()?`<button class="btn y" type="button" data-boost>${esc(t(on?'b.extend':'b.pay',XO(BOOST)))}</button>`:`<a class="btn y" href="${esc(waLink(SUPPORT,t('b.wa',f.display_name||ME.name,XO(BOOST))))}" target="_blank" rel="noopener">${t('b.ask')}</a>`;
+  return `<div class="boost"><b>${esc(on?t('b.on',dayL(f.featured_until)):t('b.h'))}</b><p>${esc(on?t('b.onp'):t('b.p',XO(BOOST)))}</p><div class="row2 l">${act}</div>${payOn()&&PAY==='sandbox'?`<small class="ob-n">${t('o.test')}</small>`:''}</div>`;
+};
 const accountView=tabSel=>{
   if(!ME){authView('login');return;}
   const tabs=ME.fl?['in','fiche','sent','me']:['sent','me'];
   accTab=tabs.includes(tabSel)?tabSel:tabs[0];
   setView(`<div class="dh"><div class="av" style="background:${Y};color:${K}" aria-hidden="true">${esc(ini(ME.name||ME.email).toUpperCase())}</div><div><h3>${esc(ME.name||t('acc.my'))}</h3><div class="sub"><span>${esc(ME.email)}</span><span>${t(ME.fl?'acc.free':'acc.client')}</span></div></div></div>${mini}
-<div class="db">${ME.fl?statusHTML():''}${ME.admin?`<a class="btn ghost" href="admin.html">${t('admin.open')}</a>`:''}<div class="seg acctabs" role="group" aria-label="${t('acc.my')}">${tabs.map(k=>`<button type="button" data-tab="${k}" aria-pressed="${k===accTab}">${t('tab.'+k)}</button>`).join('')}</div><div id="accbody"></div></div>`);
+<div class="db">${ME.fl?statusHTML()+boostHTML():''}${ME.admin?`<a class="btn ghost" href="admin.html">${t('admin.open')}</a>`:''}<div class="seg acctabs" role="group" aria-label="${t('acc.my')}">${tabs.map(k=>`<button type="button" data-tab="${k}" aria-pressed="${k===accTab}">${t('tab.'+k)}</button>`).join('')}</div><div id="accbody"></div></div>`);
   CUR_OPEN={kind:'account'};
   showDlg();
   accBody();
@@ -1189,7 +1250,7 @@ const inItem=x=>{
 };
 const sentItem=x=>{
   const gen=!x.freelancer_id;
-  const who=gen?`${t('team')} · ${esc(catL(x.category_id))}`:esc(x.freelancers?.display_name||'—');
+  const who=gen?`${x.company?`${t('biz.tag')} · ${esc(x.company)}`:t('team')} · ${esc(catL(x.category_id))}`:esc(x.freelancers?.display_name||'—');
   return `<li class="req"><div class="rh"><b>${who}</b>${chip(x.status,gen?'sg.':'s.')}</div><small>${esc(dateL(x.created_at))}${x.timing?' · '+esc(x.timing):''}</small><p>${esc(x.need)}</p>${orderClient(x)}</li>`;
 };
 const accBody=async()=>{
@@ -1200,7 +1261,7 @@ const accBody=async()=>{
   box.innerHTML=`<p class="muted">${t('loading')}</p>`;
   const q=tab==='in'
     ?sbc.from('quote_requests').select('id,client_id,client_name,client_whatsapp,need,budget_amount,currency,timing,status,created_at,'+ORDER_COLS).eq('freelancer_id',ME.id)
-    :sbc.from('quote_requests').select('id,need,timing,status,created_at,category_id,freelancer_id,freelancers(display_name),'+ORDER_COLS).eq('client_id',ME.id);
+    :sbc.from('quote_requests').select('id,need,timing,status,created_at,category_id,company,freelancer_id,freelancers(display_name),'+ORDER_COLS).eq('client_id',ME.id);
   const {data,error}=await q.order('created_at',{ascending:false}).limit(100);
   if(accTab!==tab||!$('#accbody'))return;
   if(error){box.innerHTML=`<p class="err">${t('e.load')}</p>`;return;}
@@ -1276,9 +1337,9 @@ $('#grid').addEventListener('click',e=>{
 });
 document.addEventListener('click',e=>{
   if(dlg.contains(e.target))return;
-  const a=e.target.closest('[data-acc],[data-need]');if(!a)return;
+  const a=e.target.closest('[data-acc],[data-need],[data-biz]');if(!a)return;
   e.preventDefault();
-  if(a.hasAttribute('data-need'))needView();else if(ME)accountView(a.dataset.acc);else authView('login');
+  if(a.hasAttribute('data-biz'))needView(true);else if(a.hasAttribute('data-need'))needView();else if(ME)accountView(a.dataset.acc);else authView('login');
 });
 $('#acc').addEventListener('click',()=>{if(ME)accountView();else authView('login');});
 $('#close').addEventListener('click',shut);
@@ -1293,6 +1354,7 @@ dlg.addEventListener('click',e=>{
   if((b=x.closest('[data-tab]'))){accTab=b.dataset.tab;dlg.querySelectorAll('.acctabs button').forEach(z=>z.setAttribute('aria-pressed',String(z===b)));accBody();return;}
   if((b=x.closest('[data-answer]'))){const id=b.dataset.answer;sbc.from('quote_requests').update({status:'answered'}).eq('id',id).then(({error})=>{if(!error){const c=b.closest('.req')?.querySelector('.chip');if(c){c.className='chip s-answered';c.textContent=t('si.answered');}}});return;}
   if((b=x.closest('[data-pay]'))){payGo(b);return;}
+  if((b=x.closest('[data-boost]'))){boostGo(b);return;}
   if((b=x.closest('[data-cancel]'))){orderRpc(b,'cancel_order',b.dataset.cancel);return;}
   if((b=x.closest('[data-release]'))){orderRpc(b,'release_order',b.dataset.release);return;}
   if((b=x.closest('[data-delivered]'))){orderRpc(b,'mark_delivered',b.dataset.delivered);return;}
@@ -1305,7 +1367,7 @@ dlg.addEventListener('click',e=>{
   if(x.closest('[data-close]')){shut();}
 });
 dlg.addEventListener('submit',e=>{const f=e.target.closest('.pform');if(!f)return;e.preventDefault();proposeGo(f);});
-dlg.addEventListener('input',e=>{const f=e.target.closest('.pform');if(!f||e.target.name!=='amount')return;const a=Number(digits(e.target.value))||0;f.querySelector('[data-calc]').textContent=a?t('o.calc',XO(a+Math.round(a*0.05)),XO(a)):'';});
+dlg.addEventListener('input',e=>{const f=e.target.closest('.pform');if(!f||e.target.name!=='amount')return;const a=Number(digits(e.target.value))||0;f.querySelector('[data-calc]').textContent=a?t('o.calc',XO(a+Math.round(a*FEE)),XO(a-Math.round(a*FEE))):'';});
 dlg.addEventListener('keydown',e=>{if(e.target.id==='gal'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();galGo(e.key==='ArrowLeft'?-1:1);}});
 let y0=null,dy=0;
 dlg.addEventListener('pointerdown',e=>{if(!e.target.closest('.dh,.grab')||e.target.closest('button')||dlg.scrollTop>0)return;y0=e.clientY;dy=0;dlg.style.transition='none';try{dlg.setPointerCapture(e.pointerId)}catch(_){}});
@@ -1336,7 +1398,7 @@ const loadMe=async()=>{
     const uid=session.user.id;
     const [pr,fl,pv]=await Promise.all([
       sbc.from('profiles').select('full_name,whatsapp,country,is_admin').eq('id',uid).maybeSingle(),
-      sbc.from('freelancers').select('id,status,display_name,title,category_id,bio,price_amount,price_unit,currency,skills,city,country,available_from').eq('id',uid).maybeSingle(),
+      sbc.from('freelancers').select('id,status,display_name,title,category_id,bio,price_amount,price_unit,currency,skills,city,country,available_from,featured_until').eq('id',uid).maybeSingle(),
       sbc.from('freelancer_private').select('payout_method,payout_number').eq('freelancer_id',uid).maybeSingle()]);
     ME={id:uid,email:session.user.email||'',name:pr.data?.full_name||'',tel:pr.data?.whatsapp||'',country:pr.data?.country||'',admin:!!pr.data?.is_admin,fl:fl.data||null,payout:pv.data?{method:pv.data.payout_method,number:pv.data.payout_number}:null};
   }catch(_){ME=null;}
@@ -1455,7 +1517,7 @@ const refreshList=()=>{keepVal('country',opt('',t('s.all'))+[...new Set(LISTP.ma
 const loadLive=async()=>{
   try{
     if(!sbc)throw new Error('offline');
-    const {data,error}=await sbc.from('freelancers').select('id,display_name,country,city,category_id,title,experience,bio,skills,languages,price_amount,currency,price_unit,id_verified,proof_label,rating,reviews_count,available_from,portfolio_items(storage_path,position)').eq('status','verified').order('created_at',{ascending:false}).limit(300);
+    const {data,error}=await sbc.from('freelancers').select('id,display_name,country,city,category_id,title,experience,bio,skills,languages,price_amount,currency,price_unit,id_verified,proof_label,rating,reviews_count,available_from,featured_until,portfolio_items(storage_path,position)').eq('status','verified').order('created_at',{ascending:false}).limit(300);
     if(error)throw error;
     LISTP=data.map(fromDb);loadErr=false;
   }catch(_){loadErr=true;}

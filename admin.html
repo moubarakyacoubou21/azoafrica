@@ -68,6 +68,12 @@ label{display:grid;gap:6px;font-weight:600;font-size:14px}
 [hidden]{display:none!important}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
 .top{padding-top:env(safe-area-inset-top,0px)}
+.pill.y{background:var(--y);color:#1a1412}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px}
+.sum div span{display:block;color:var(--soft);font-size:13px}.sum b{font-size:22px;font-stretch:115%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.row label{flex:0 1 220px}
+.mini{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 0;border-top:1px solid var(--line)}
+@media(max-width:600px){.sum{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -128,7 +134,9 @@ const CUR={XOF:'FCFA',XAF:'FCFA',GHS:'GH₵',NGN:'₦',KES:'KSh',GNF:'GNF',CDF:'
 const money=(n,c)=>`${Number(n||0).toLocaleString('fr-FR')} ${CUR[c]||c||''}`;
 const date=d=>new Date(d).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const wa=(tel,text)=>`https://wa.me/${digits(tel)}${text?'?text='+encodeURIComponent(text):''}`;
-let me=null,tab='pending',rows=[],quotes=[],helps=[],orders=[];const newPw={};
+let me=null,tab='pending',rows=[],quotes=[],helps=[],orders=[],boosts=[],boostPrice=3000;const newPw={};
+const isFeat=d=>!!(d&&new Date(d)>new Date());
+const day=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}).replace(/^1 /,'1er ');
 
 const show=v=>{$('#v-login').hidden=v!=='login';$('#v-app').hidden=v!=='app';$('#logout').hidden=v!=='app';};
 const flash=m=>{$('#flash').textContent=m;setTimeout(()=>{if($('#flash').textContent===m)$('#flash').textContent='';},4000);};
@@ -142,14 +150,16 @@ async function boot(){
 }
 async function load(){
   $('#list').innerHTML='<div class="empty">Chargement…</div>';
-  const [f,q,h,o]=await Promise.all([
+  const [f,q,h,o,b,s]=await Promise.all([
     sbc.from('freelancers').select('*,profiles(whatsapp),freelancer_private(payout_method,payout_number),verification_documents(id,kind,doc_type,storage_path,status),portfolio_items(storage_path,position)').order('created_at',{ascending:false}),
     sbc.from('quote_requests').select('*,freelancers(display_name,profiles(whatsapp))').order('created_at',{ascending:false}).limit(200),
     sbc.from('support_requests').select('id,email,whatsapp,user_id,status,created_at').order('created_at',{ascending:false}).limit(200),
-    sbc.from('orders').select('*,freelancers(display_name,profiles(whatsapp),freelancer_private(payout_method,payout_number)),client:profiles!orders_client_id_fkey(full_name,whatsapp)').in('status',['held','in_progress','delivered','released','refunded']).order('created_at',{ascending:false}).limit(200)
+    sbc.from('orders').select('*,freelancers(display_name,profiles(whatsapp),freelancer_private(payout_method,payout_number)),client:profiles!orders_client_id_fkey(full_name,whatsapp)').in('status',['held','in_progress','delivered','released','refunded']).order('created_at',{ascending:false}).limit(200),
+    sbc.from('boosts').select('id,reference,amount,days,provider,paid_at,freelancers(display_name)').eq('status','paid').order('paid_at',{ascending:false}).limit(200),
+    sbc.from('app_settings').select('value').eq('key','boost_price').maybeSingle()
   ]);
-  if(f.error||q.error||h.error||o.error){$('#list').innerHTML='<div class="empty">Impossible de charger les données. Réessayez.</div>';return;}
-  rows=f.data;quotes=q.data;helps=h.data;orders=o.data;
+  if(f.error||q.error||h.error||o.error||b.error){$('#list').innerHTML='<div class="empty">Impossible de charger les données. Réessayez.</div>';return;}
+  rows=f.data;quotes=q.data;helps=h.data;orders=o.data;boosts=b.data;if(Number(s.data?.value)>=100)boostPrice=Number(s.data.value);
   const paths=rows.flatMap(r=>(r.verification_documents||[]).map(d=>d.storage_path));
   const signed={};
   if(paths.length){const {data}=await sbc.storage.from('verification').createSignedUrls(paths,3600);(data||[]).forEach(x=>{if(x.signedUrl)signed[x.path]=x.signedUrl;});}
@@ -169,10 +179,10 @@ function fcard(r){
   const defLabel=pr?PROOF[pr.doc_type]||'Justificatif vérifié':'Justificatif vérifié';
   let acts='';
   if(r.status==='pending')acts=`<div class="acts"><label>Texte affiché sur le profil<input data-label="${r.id}" value="${esc(r.proof_label||defLabel)}"></label><button class="btn ok" type="button" data-act="approve" data-id="${r.id}">Valider</button><button class="btn ko" type="button" data-act="reject" data-id="${r.id}">Refuser</button></div>`;
-  else if(r.status==='verified')acts=`<div class="acts"><button class="btn ko" type="button" data-act="suspend" data-id="${r.id}">Suspendre le profil</button></div>`;
+  else if(r.status==='verified')acts=`<div class="acts"><button class="btn ok" type="button" data-act="boost" data-id="${r.id}">★ Mettre en avant 30 jours</button>${isFeat(r.featured_until)?`<button class="btn ghost" type="button" data-act="unboost" data-id="${r.id}">Retirer la mise en avant</button>`:''}<button class="btn ko" type="button" data-act="suspend" data-id="${r.id}">Suspendre le profil</button></div>`;
   else acts=`<div class="acts"><button class="btn ghost" type="button" data-act="restore" data-id="${r.id}">Remettre en vérification</button></div>`;
   return `<article class="card">
-<div><h3>${esc(r.display_name)} <span class="pill">${esc({pending:'En attente',verified:'Validé',rejected:'Refusé',suspended:'Suspendu'}[r.status])}</span></h3>
+<div><h3>${esc(r.display_name)} <span class="pill">${esc({pending:'En attente',verified:'Validé',rejected:'Refusé',suspended:'Suspendu'}[r.status])}</span>${isFeat(r.featured_until)?` <span class="pill y">★ En vedette jusqu'au ${esc(day(r.featured_until))}</span>`:''}</h3>
 <div class="meta"><span>${esc(r.title)}</span><span>${esc(CAT[r.category_id]||r.category_id)}</span><span>${esc(r.city)}, ${esc(r.country)}</span><span>Inscrit le ${esc(date(r.created_at))}</span></div></div>
 <div class="grid"><div><span>Tarif</span>${esc(money(r.price_amount,r.currency))} / ${esc(UNIT[r.price_unit]||'')}</div><div><span>Expérience</span>${esc(exp)}</div><div><span>WhatsApp</span>${tel?`<a class="wa" href="${esc(wa(tel))}" target="_blank" rel="noopener">${esc(tel)}</a>`:'—'}</div>${r.portfolio_url?`<div><span>Lien vers ses travaux</span><a href="${esc(r.portfolio_url)}" target="_blank" rel="noopener nofollow">${esc(r.portfolio_url)}</a></div>`:''}</div>
 ${r.bio?`<p style="margin:0">${esc(r.bio)}</p>`:''}
@@ -187,10 +197,10 @@ function qcard(x){
   const fname=x.freelancers?.display_name||'';const ftel=x.freelancers?.profiles?.whatsapp||'';
   const msg=`Bonjour ${fname.split(' ')[0]}, nouvelle demande de devis sur Azɔ̌ :\n${x.need}\nClient : ${x.client_name} (${x.client_whatsapp})${x.budget_amount?`\nBudget : ${money(x.budget_amount,x.currency)}`:''}${x.timing?`\nPour : ${x.timing}`:''}`;
   return `<article class="card">
-<div><h3>${esc(x.client_name)} → ${gen?`<em>Demande à l'équipe</em> · ${esc(CAT[x.category_id]||x.category_id||'')}`:esc(fname)} <span class="pill">${esc(QST[x.status]||x.status)}</span></h3><div class="meta"><span>${esc(date(x.created_at))}</span>${x.timing?`<span>${esc(x.timing)}</span>`:''}${x.budget_amount?`<span>Budget : ${esc(money(x.budget_amount,x.currency))}</span>`:''}</div></div>
+<div><h3>${esc(x.client_name)}${x.company?` (${esc(x.company)})`:''} → ${gen?`<em>${x.company?'Recrutement accompagné':"Demande à l'équipe"}</em> · ${esc(CAT[x.category_id]||x.category_id||'')}`:esc(fname)} <span class="pill">${esc(QST[x.status]||x.status)}</span>${x.company?' <span class="pill y">Entreprise</span>':''}</h3><div class="meta"><span>${esc(date(x.created_at))}</span>${x.timing?`<span>${esc(x.timing)}</span>`:''}${x.budget_amount?`<span>Budget : ${esc(money(x.budget_amount,x.currency))}</span>`:''}</div></div>
 <p style="margin:0">${esc(x.need)}</p>
 <div class="acts">${!gen&&ftel?`<a class="btn ok" href="${esc(wa(ftel,msg))}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Transmettre au freelance</a>`:''}<a class="btn ghost" href="${esc(wa(x.client_whatsapp))}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Écrire au client</a>${x.status==='new'||x.status==='seen'?`<button class="btn ghost" type="button" data-act="quote-done" data-id="${x.id}">Marquer comme traitée</button>`:''}</div>
-${gen?'<p class="muted" style="margin:0">Trouvez un freelance validé pour ce besoin, puis écrivez au client.</p>':'<p class="muted" style="margin:0">Le freelance voit aussi cette demande dans son espace.</p>'}</article>`;
+${gen&&x.company?'<p class="muted" style="margin:0">Entreprise : proposez 2 ou 3 profils validés et vos frais d\'accompagnement (par exemple 10 à 15 % du montant de la mission) avant de commencer.</p>':gen?'<p class="muted" style="margin:0">Trouvez un freelance validé pour ce besoin, puis écrivez au client.</p>':'<p class="muted" style="margin:0">Le freelance voit aussi cette demande dans son espace.</p>'}</article>`;
 }
 const SITE=new URL('./',location.href).href;
 function hcard(x){
@@ -213,15 +223,28 @@ function ocard(o){
   const note=o.status==='released'&&!o.payout_at?"Envoyez ce montant au freelance depuis votre tableau de bord FedaPay ou par Mobile Money, puis marquez-le comme reversé.":o.status==='refunded'?'Faites le remboursement depuis votre tableau de bord FedaPay, rubrique Remboursements.':o.status==='delivered'?"Le client doit confirmer. S'il ne répond pas après quelques jours, vous pouvez libérer le paiement.":"L'argent reste sur votre compte FedaPay jusqu'à la confirmation du client.";
   return `<article class="card">
 <div><h3>${esc(o.reference)} · ${esc(o.title||'')} <span class="pill">${esc(st)}</span></h3><div class="meta"><span>Payé le ${esc(date(o.paid_at||o.created_at))}</span><span>Client : ${esc(c.full_name||'—')}${c.whatsapp?` · <a class="wa" href="${esc(wa(c.whatsapp))}" target="_blank" rel="noopener">${esc(c.whatsapp)}</a>`:''}</span><span>Freelance : ${esc(f.display_name||'—')}${ftel?` · <a class="wa" href="${esc(wa(ftel))}" target="_blank" rel="noopener">${esc(ftel)}</a>`:''}</span></div></div>
-<div class="grid"><div><span>Payé par le client</span>${esc(money(o.total,o.currency))}</div><div><span>Commission Azɔ̌ (5 %)</span>${esc(money(o.fee,o.currency))}</div><div><span>À reverser au freelance</span><b>${esc(money(o.amount,o.currency))}</b></div><div><span>Mobile Money du freelance</span>${pv&&pv.payout_number?esc((pv.payout_method||'')+' '+pv.payout_number):'<em>Non renseigné : demandez-le-lui sur WhatsApp</em>'}</div></div>
+<div class="grid"><div><span>Payé par le client</span>${esc(money(o.total,o.currency))}</div><div><span>Votre commission (frais client + part freelance)</span>${esc(money(Number(o.fee)+Number(o.fl_fee||0),o.currency))}</div><div><span>À reverser au freelance</span><b>${esc(money(o.payout??o.amount,o.currency))}</b></div><div><span>Mobile Money du freelance</span>${pv&&pv.payout_number?esc((pv.payout_method||'')+' '+pv.payout_number):'<em>Non renseigné : demandez-le-lui sur WhatsApp</em>'}</div></div>
 ${acts?`<div class="acts">${acts}</div>`:''}<p class="muted" style="margin:0">${note}</p></article>`;
+}
+function paySummary(){
+  const done=orders.filter(o=>o.status==='released');
+  const com=done.reduce((a,o)=>a+Number(o.fee)+Number(o.fl_fee||0),0);
+  const bst=boosts.reduce((a,x)=>a+Number(x.amount),0);
+  const fed=Math.round(done.reduce((a,o)=>a+Number(o.total),0)*0.018+boosts.filter(x=>x.provider==='fedapay').reduce((a,x)=>a+Number(x.amount),0)*0.018);
+  return `<article class="card"><h3>Vos gains</h3>
+<div class="sum"><div><span>Commissions (missions terminées)</span><b>${esc(money(com,'XOF'))}</b></div><div><span>Mises en avant</span><b>${esc(money(bst,'XOF'))}</b></div><div><span>Total, moins frais FedaPay estimés (${esc(money(fed,'XOF'))})</span><b>${esc(money(com+bst-fed,'XOF'))}</b></div></div>
+<form class="row" id="f-price"><label>Prix de la mise en avant (30 jours, FCFA)<input id="b-price" inputmode="numeric" value="${esc(boostPrice)}"></label><button class="btn ghost" type="submit">Enregistrer</button></form>
+<p class="muted" style="margin:0">Sur chaque mission payée en ligne : 7 % payés par le client + 7 % retenus sur le montant du freelance. FedaPay prend environ 1,8 % du montant payé.</p></article>`;
+}
+function bcard(x){
+  return `<div class="mini"><b>${esc(x.reference)}</b><span>Mise en avant ${esc(x.days)} jours · ${esc(x.freelancers?.display_name||'—')}</span><span>${esc(money(x.amount,'XOF'))}</span><span>${esc(x.provider==='fedapay'?'Payé via FedaPay':'Payé en direct')} · ${esc(date(x.paid_at))}</span></div>`;
 }
 function render(){
   counts();
   let html='';
   if(tab==='quotes')html=quotes.map(qcard).join('');
   else if(tab==='help')html=helps.map(hcard).join('');
-  else if(tab==='pay')html=orders.map(ocard).join('');
+  else if(tab==='pay')html=paySummary()+orders.map(ocard).join('')+boosts.map(bcard).join('');
   else{const st=tab==='other'?['rejected','suspended']:[tab];html=rows.filter(r=>st.includes(r.status)).map(fcard).join('');}
   $('#list').innerHTML=html||'<div class="empty">Rien pour le moment.</div>';
 }
@@ -235,6 +258,12 @@ async function act(kind,id,btn){
     res=await sbc.from('freelancers').update({status:'rejected',id_verified:false,skill_verified:false}).eq('id',id);
     if(!res.error)res=await sbc.from('verification_documents').update({status:'rejected',reviewed_by:me.id,reviewed_at:now}).eq('freelancer_id',id);
   }else if(kind==='suspend'){res=await sbc.from('freelancers').update({status:'suspended'}).eq('id',id);}
+  else if(kind==='boost'){
+    const v=window.prompt('Montant reçu du freelance pour 30 jours (FCFA). Mettez 0 si c\'est offert.',String(boostPrice));
+    if(v===null){btn.disabled=false;return;}
+    res=await sbc.from('boosts').insert({freelancer_id:id,amount:Number(digits(v))||0,days:30,status:'paid',provider:'manual'});
+  }
+  else if(kind==='unboost'){res=await sbc.from('freelancers').update({featured_until:null}).eq('id',id);}
   else if(kind==='restore'){res=await sbc.from('freelancers').update({status:'pending'}).eq('id',id);}
   else if(kind==='quote-done'){res=await sbc.from('quote_requests').update({status:'answered'}).eq('id',id);}
   else if(kind==='release'){res=await sbc.from('orders').update({status:'released',released_at:now}).eq('id',id);}
@@ -251,10 +280,18 @@ async function act(kind,id,btn){
     }catch(_){btn.disabled=false;flash('La création du mot de passe a échoué, vérifiez votre connexion.');return;}
   }
   if(res&&res.error){btn.disabled=false;flash("L'action a échoué : "+res.error.message);return;}
-  flash({approve:'Profil validé : il est maintenant visible sur le site.',reject:'Dossier refusé.',suspend:'Profil suspendu.',restore:'Profil remis en vérification.','quote-done':'Demande marquée comme traitée.','help-done':'Demande marquée comme traitée.',release:'Paiement libéré : à reverser au freelance.',payout:'Marqué comme reversé.',refund:'Marqué comme remboursé.',reset:'Nouveau mot de passe créé : envoyez-le sur WhatsApp.'}[kind]);
+  flash({approve:'Profil validé : il est maintenant visible sur le site.',reject:'Dossier refusé.',suspend:'Profil suspendu.',restore:'Profil remis en vérification.','quote-done':'Demande marquée comme traitée.','help-done':'Demande marquée comme traitée.',release:'Paiement libéré : à reverser au freelance.',payout:'Marqué comme reversé.',refund:'Marqué comme remboursé.',boost:'Profil mis en avant pour 30 jours.',unboost:'Mise en avant retirée.',reset:'Nouveau mot de passe créé : envoyez-le sur WhatsApp.'}[kind]);
   await load();
 }
-$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const Q={reject:'Refuser ce dossier ?',suspend:'Suspendre ce profil ?',refund:'Marquer ce paiement comme remboursé ? Le remboursement lui-même se fait dans FedaPay.',payout:'Confirmer que le freelance a bien reçu son argent ?',release:'Libérer ce paiement sans la confirmation du client ?'};if(Q[b.dataset.act]&&!window.confirm(Q[b.dataset.act]))return;act(b.dataset.act,b.dataset.id,b);});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const Q={unboost:'Retirer la mise en avant de ce profil ?',reject:'Refuser ce dossier ?',suspend:'Suspendre ce profil ?',refund:'Marquer ce paiement comme remboursé ? Le remboursement lui-même se fait dans FedaPay.',payout:'Confirmer que le freelance a bien reçu son argent ?',release:'Libérer ce paiement sans la confirmation du client ?'};if(Q[b.dataset.act]&&!window.confirm(Q[b.dataset.act]))return;act(b.dataset.act,b.dataset.id,b);});
+$('#list').addEventListener('submit',async e=>{
+  if(e.target.id!=='f-price')return;e.preventDefault();
+  const n=Number(digits($('#b-price').value));const b=e.target.querySelector('button');
+  if(!(n>=100&&n<=300000)){flash('Prix entre 100 et 300 000 FCFA.');return;}
+  b.disabled=true;const {error}=await sbc.from('app_settings').update({value:String(n),updated_at:new Date().toISOString()}).eq('key','boost_price');b.disabled=false;
+  if(error){flash("L'enregistrement a échoué : "+error.message);return;}
+  boostPrice=n;flash('Prix enregistré.');
+});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;render();});
 $('#to-setup').addEventListener('click',e=>{e.preventDefault();$('#f-login').hidden=true;$('#f-setup').hidden=false;});
 $('#to-login').addEventListener('click',e=>{e.preventDefault();$('#f-setup').hidden=true;$('#f-login').hidden=false;});
