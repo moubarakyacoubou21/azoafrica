@@ -471,6 +471,19 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .emptyx{text-align:center;padding:20px 8px;color:var(--soft)}
 .emptyx p{margin:0 0 12px}
 .okmsg{color:#18a35c;font-weight:700;font-size:14px;margin:12px 0 0}
+.ob{margin-top:8px;padding:12px 14px;border-radius:14px;background:var(--chip);display:grid;gap:6px}
+.ob.good{background:color-mix(in srgb,#18a35c 16%,var(--card))}
+.ob-h{font-size:15px}
+.req .ob p{margin:0;font-size:14px;color:var(--soft)}
+.ob-sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:14px;margin-top:2px}
+.ob-sum span{color:var(--soft)}
+.ob-sum b{text-align:right;white-space:nowrap}
+.ob-sum .big{font-size:17px}
+.ob-n{color:var(--soft);font-size:12.5px;line-height:1.45}
+.row2.l{justify-content:flex-start}
+.ob .row2 .btn,.ob-prop .btn{min-height:42px;padding:0 16px;font-size:15px;margin:0}
+.ob .err{margin:0}
+.pform .fields{margin:4px 0 0}
 .okmsg:empty{display:none}
 .db form .btn[type=submit]{margin-top:4px}
 .card.sk{min-height:230px;background:linear-gradient(100deg,var(--glass) 30%,color-mix(in srgb,var(--glass) 55%,#fff) 50%,var(--glass) 70%);background-size:300% 100%;animation:shimmer 1.4s linear infinite}
@@ -749,6 +762,21 @@ en:{
 'q.h':f=>`Ask ${f} for a free quote`,'q.name':'Your name','q.need':'What you need','q.ex':x=>`E.g. ${x}`,'q.budget':c=>`Budget (${c})`,'q.when':'When?','when':['As soon as possible','This week','This month','No rush'],'q.send':'Send my request','q.thx':n=>`Thanks ${n}!`,'q.demo':(f,tel)=>`Demo: on the live site, ${f} would get your request and reply on WhatsApp at ${tel}.`,
 }};
 Object.assign(T.fr,{
+'the.free':'le freelance','o.prop':f=>`Proposition de ${f}`,'o.delayl':'Délai','o.amount':'Prestation','o.fee':'Frais de service (5 %)','o.total':'Total à payer',
+'o.pay':s=>`Payer ${s}`,'o.decline':'Refuser','o.safe':"Paiement sécurisé par FedaPay (Mobile Money ou carte). Azɔ̌ garde l'argent jusqu'à ce que vous confirmiez la fin du travail.",'o.test':'Mode test : aucun vrai paiement.',
+'o.paid':s=>`Payé : ${s} ✓`,'o.heldc':"Azɔ̌ garde l'argent jusqu'à la fin du travail. Le freelance voit votre paiement et peut commencer.",
+'o.deliv':f=>`${f} a terminé le travail`,'o.delivp':"Si tout est bon, confirmez : le freelance sera alors payé. En cas de souci, écrivez-nous avant de confirmer.",
+'o.release':'Confirmer, tout est bon','o.problem':'Signaler un problème','o.issue':r=>`Bonjour, j'ai un problème avec la commande ${r} sur Azɔ̌.`,
+'o.done':'Terminé ✓ Merci d’avoir utilisé Azɔ̌ !','o.refunded':'Paiement remboursé','o.payerr':"Le paiement n'a pas pu démarrer. Réessayez dans un instant.",
+'o.propose':'Proposer un prix','o.what':'Travail proposé','o.whatph':'Ex. : site vitrine de 5 pages','o.price':'Votre prix','o.delayph':'Ex. : 2 semaines',
+'o.calc':(tot,you)=>`Le client paiera ${tot} (5 % de frais de service compris). Vous recevrez ${you}.`,'o.sendprop':'Envoyer la proposition','o.back':'Annuler',
+'o.e.what':'Décrivez le travail proposé.','o.e.amount':'Indiquez votre prix (100 FCFA minimum).','o.toohigh':'Le total ne peut pas dépasser 300 000 FCFA pour le moment.',
+'o.sent':s=>`Proposition envoyée : ${s}`,'o.waitpay':'En attente du paiement du client. Prévenez-le sur WhatsApp : votre proposition l’attend dans son espace Azɔ̌.','o.cancel':'Annuler la proposition',
+'o.clientpaid':'Le client a payé ✓','o.start':'Vous pouvez commencer le travail.','o.youget':'Vous recevrez','o.markdone':"J'ai terminé le travail",'o.waitconf':'En attente de la confirmation du client',
+'o.payout':s=>`Terminé ✓ Vos ${s} arrivent sur votre Mobile Money sous 48 h.`,'o.paidout':s=>`Terminé ✓ ${s} envoyés sur votre Mobile Money.`,'o.addmomo':'Ajoutez votre numéro Mobile Money dans « Ma fiche » pour être payé.',
+'o.checking':'Vérification du paiement','o.ret.ok':'Paiement reçu ✓','o.ret.okp':(s,r)=>`Votre paiement de ${s} est bien reçu (réf. ${r}). Azɔ̌ garde l'argent jusqu'à ce que vous confirmiez la fin du travail.`,
+'o.ret.ko':'Paiement non abouti','o.ret.kop':"Le paiement n'a pas été validé. Vous pouvez réessayer depuis vos demandes.",
+'momo.h':'Recevoir vos paiements','momo.p':'Le numéro Mobile Money sur lequel Azɔ̌ vous envoie l’argent de vos missions.','momo.op':'Opérateur','momo.num':'Numéro Mobile Money','e.momo':'Numéro Mobile Money incomplet.',
 'join.p':"Créez votre profil en trois étapes, où que vous soyez en Afrique. Chaque talent est vérifié avant d'apparaître sur Azɔ̌ : c'est ce qui rassure les clients.",
 'perk2':"Diplôme, CQP ou CQM, ou attestation d'un client ou d'un employeur",'j.s2':'Vérification','stepname':(n,s)=>`Étape ${n} sur 3 : ${s}`,
 'hint':"Envoyez votre pièce d'identité et un justificatif de votre métier. Notre équipe les vérifie avant de publier votre profil ; ils ne sont jamais montrés aux clients.",
@@ -792,6 +820,21 @@ Object.assign(T.fr,{
 'j.asme':e=>`Connecté avec ${e} : votre profil freelance sera lié à ce compte.`,'j.already':'Vous avez déjà un profil freelance. Suivez votre dossier et vos demandes dans votre espace.','ok.follow':'Suivre mon dossier'
 });
 Object.assign(T.en,{
+'the.free':'the freelancer','o.prop':f=>`Offer from ${f}`,'o.delayl':'Timeframe','o.amount':'Service','o.fee':'Service fee (5%)','o.total':'Total to pay',
+'o.pay':s=>`Pay ${s}`,'o.decline':'Decline','o.safe':'Secure payment by FedaPay (mobile money or card). Azɔ̌ holds the money until you confirm the work is done.','o.test':'Test mode: no real payment.',
+'o.paid':s=>`Paid: ${s} ✓`,'o.heldc':'Azɔ̌ holds the money until the work is done. The freelancer sees your payment and can start.',
+'o.deliv':f=>`${f} has finished the work`,'o.delivp':'If everything is fine, confirm: the freelancer then gets paid. If something is wrong, contact us before confirming.',
+'o.release':"Confirm, all good",'o.problem':'Report a problem','o.issue':r=>`Hello, I have a problem with order ${r} on Azɔ̌.`,
+'o.done':'Done ✓ Thank you for using Azɔ̌!','o.refunded':'Payment refunded','o.payerr':"The payment couldn't start. Please try again in a moment.",
+'o.propose':'Send a price','o.what':'Proposed work','o.whatph':'E.g. 5-page website','o.price':'Your price','o.delayph':'E.g. 2 weeks',
+'o.calc':(tot,you)=>`The client will pay ${tot} (5% service fee included). You will receive ${you}.`,'o.sendprop':'Send the offer','o.back':'Cancel',
+'o.e.what':'Describe the proposed work.','o.e.amount':'Enter your price (100 FCFA minimum).','o.toohigh':'The total cannot exceed 300,000 FCFA for now.',
+'o.sent':s=>`Offer sent: ${s}`,'o.waitpay':'Waiting for the client to pay. Let them know on WhatsApp that your offer is waiting in their Azɔ̌ account.','o.cancel':'Cancel the offer',
+'o.clientpaid':'The client has paid ✓','o.start':'You can start the work.','o.youget':'You will receive','o.markdone':"I've finished the work",'o.waitconf':'Waiting for the client to confirm',
+'o.payout':s=>`Done ✓ Your ${s} will reach your mobile money within 48 hours.`,'o.paidout':s=>`Done ✓ ${s} sent to your mobile money.`,'o.addmomo':'Add your mobile money number in "My profile" to get paid.',
+'o.checking':'Checking the payment','o.ret.ok':'Payment received ✓','o.ret.okp':(s,r)=>`Your payment of ${s} has been received (ref. ${r}). Azɔ̌ holds the money until you confirm the work is done.`,
+'o.ret.ko':'Payment not completed','o.ret.kop':"The payment wasn't approved. You can try again from your requests.",
+'momo.h':'Getting paid','momo.p':'The mobile money number Azɔ̌ sends your earnings to.','momo.op':'Operator','momo.num':'Mobile money number','e.momo':'Incomplete mobile money number.',
 'join.p':'Create your profile in three steps, wherever you are in Africa. Every freelancer is verified before appearing on Azɔ̌: that is what reassures clients.',
 'perk2':'Diploma, apprenticeship certificate, or a client or employer reference','j.s2':'Verification','stepname':(n,s)=>`Step ${n} of 3: ${s}`,
 'hint':'Send your ID and proof of your skill. Our team checks them before publishing your profile; clients never see them.',
@@ -961,6 +1004,60 @@ const api=async(action,data,token)=>{
   }catch(_){return {error:'net'};}
 };
 let CUR_OPEN=null,after=null,accTab='';
+/* paiements (FedaPay) : cachés au public tant que le mode n'est pas « live » ; en test, visibles avec ?paytest */
+let PAY='off';
+const SUPPORT='+2290156273414';
+const payTest=(()=>{try{if(/[?&]paytest(=|&|$)/.test(location.search))localStorage.setItem('azo-paytest','1');return localStorage.getItem('azo-paytest')==='1';}catch(_){return false;}})();
+const payOn=()=>PAY==='live'||(PAY==='sandbox'&&(payTest||!!(ME&&ME.admin)));
+const loadPay=async()=>{if(!sbc)return;try{const {data}=await sbc.from('app_settings').select('value').eq('key','payments').maybeSingle();PAY=data?.value||'off';}catch(_){}};
+const MOMO=['MTN MoMo','Moov Money','Celtiis Cash','Orange Money','Wave','Free Money','T-Money','Autre'];
+const XO=n=>money(Number(n)||0,'XOF');
+const ORDER_COLS='orders(id,reference,title,delay,amount,fee,total,status,provider_tx_id,payout_at)';
+const orderOf=x=>(x.orders||[]).find(o=>o.status!=='cancelled')||null;
+const errNear=(el,msg)=>{const box=el.closest('.ob,.req');if(!box)return;let p=box.querySelector(':scope>.err');if(!p){p=document.createElement('p');p.className='err';box.append(p);}p.textContent=msg;};
+const orderClient=x=>{
+  const o=orderOf(x);if(!o||!x.freelancer_id)return '';
+  const f=(x.freelancers?.display_name||'').split(' ')[0]||t('the.free');
+  if(o.status==='pending_payment')return `<div class="ob"><b class="ob-h">${esc(t('o.prop',f))}</b><p>${esc(o.title||'')}${o.delay?` · ${esc(t('o.delayl'))} : ${esc(o.delay)}`:''}</p><div class="ob-sum"><span>${t('o.amount')}</span><b>${XO(o.amount)}</b><span>${t('o.fee')}</span><b>${XO(o.fee)}</b><span>${t('o.total')}</span><b class="big">${XO(o.total)}</b></div><div class="row2 l"><button class="btn y" type="button" data-pay="${esc(o.id)}">${esc(t('o.pay',XO(o.total)))}</button>${o.provider_tx_id?'':`<button class="btn ghost" type="button" data-cancel="${esc(o.id)}">${t('o.decline')}</button>`}</div><small class="ob-n">${t('o.safe')}${PAY==='sandbox'?' '+t('o.test'):''}</small></div>`;
+  if(o.status==='held'||o.status==='in_progress')return `<div class="ob good"><b class="ob-h">${esc(t('o.paid',XO(o.total)))}</b><p>${t('o.heldc')}</p></div>`;
+  if(o.status==='delivered')return `<div class="ob"><b class="ob-h">${esc(t('o.deliv',f))}</b><p>${t('o.delivp')}</p><div class="row2 l"><button class="btn y" type="button" data-release="${esc(o.id)}">${t('o.release')}</button><a class="btn ghost" href="${esc(waLink(SUPPORT,t('o.issue',o.reference)))}" target="_blank" rel="noopener">${t('o.problem')}</a></div></div>`;
+  if(o.status==='released')return `<div class="ob good"><b class="ob-h">${t('o.done')}</b></div>`;
+  if(o.status==='refunded')return `<div class="ob"><b class="ob-h">${t('o.refunded')}</b></div>`;
+  return '';
+};
+const orderFree=x=>{
+  const o=orderOf(x);
+  if(!o)return payOn()&&x.client_id&&ME.fl&&ME.fl.currency==='XOF'?`<div class="ob-prop"><button class="btn ghost" type="button" data-propose="${esc(x.id)}">${t('o.propose')}</button></div>`:'';
+  if(o.status==='pending_payment')return `<div class="ob"><b class="ob-h">${esc(t('o.sent',XO(o.amount)))}</b><p>${esc(o.title||'')}${o.delay?' · '+esc(o.delay):''}</p><small class="ob-n">${t('o.waitpay')}</small>${o.provider_tx_id?'':`<div class="row2 l"><button class="btn ghost" type="button" data-cancel="${esc(o.id)}">${t('o.cancel')}</button></div>`}</div>`;
+  if(o.status==='held'||o.status==='in_progress')return `<div class="ob good"><b class="ob-h">${t('o.clientpaid')}</b><p>${t('o.start')} ${t('o.youget')} <b>${XO(o.amount)}</b>.</p><div class="row2 l"><button class="btn y" type="button" data-delivered="${esc(o.id)}">${t('o.markdone')}</button></div></div>`;
+  if(o.status==='delivered')return `<div class="ob"><b class="ob-h">${t('o.waitconf')}</b><p>${t('o.youget')} <b>${XO(o.amount)}</b>.</p></div>`;
+  if(o.status==='released')return `<div class="ob good"><b class="ob-h">${esc(o.payout_at?t('o.paidout',XO(o.amount)):t('o.payout',XO(o.amount)))}</b>${!o.payout_at&&!(ME.payout&&ME.payout.number)?`<p>${t('o.addmomo')}</p>`:''}</div>`;
+  if(o.status==='refunded')return `<div class="ob"><b class="ob-h">${t('o.refunded')}</b></div>`;
+  return '';
+};
+const proposeForm=qid=>`<form class="ob pform" data-qid="${esc(qid)}" novalidate><b class="ob-h">${t('o.propose')}</b><div class="fields"><label class="full">${t('o.what')}<input name="what" maxlength="200" placeholder="${esc(t('o.whatph'))}"></label><label>${t('o.price')} (FCFA)<input name="amount" inputmode="numeric" placeholder="50 000"></label><label>${t('o.delayl')}<input name="delay" maxlength="60" placeholder="${esc(t('o.delayph'))}"></label></div><p class="ob-n" data-calc></p><p class="err"></p><div class="row2 l"><button class="btn y" type="submit">${t('o.sendprop')}</button><button class="btn ghost" type="button" data-unpropose>${t('o.back')}</button></div></form>`;
+const proposeGo=async f=>{
+  const err=f.querySelector('.err');err.textContent='';
+  const what=f.querySelector('[name=what]').value.trim(),amount=Number(digits(f.querySelector('[name=amount]').value)),delay=f.querySelector('[name=delay]').value.trim();
+  if(what.length<2){err.textContent=t('o.e.what');return;}
+  if(!(amount>=100)){err.textContent=t('o.e.amount');return;}
+  if(amount+Math.round(amount*0.05)>300000){err.textContent=t('o.toohigh');return;}
+  const btn=f.querySelector('button[type=submit]');busy(btn,true);
+  const {error}=await sbc.from('orders').insert({freelancer_id:ME.id,quote_id:f.dataset.qid,amount,title:what,delay:delay||null});
+  if(error){busy(btn,false);err.textContent=/amount_too_high/.test(error.message||'')?t('o.toohigh'):t('e.send');return;}
+  sbc.from('quote_requests').update({status:'answered'}).eq('id',f.dataset.qid).then(()=>{});
+  accBody();
+};
+const orderRpc=async(b,fn,id)=>{busy(b,true);const {error}=await sbc.rpc(fn,{p_order:id});if(error){busy(b,false);errNear(b,t('e.send'));return;}accBody();};
+const payGo=async b=>{busy(b,true);const out=await api('pay-start',{order_id:b.dataset.pay},await token());if(out.paid){accBody();return;}if(!out.url){busy(b,false);errNear(b,t('o.payerr'));return;}location.href=out.url;};
+const backFromPay=async()=>{
+  let q;try{q=new URLSearchParams(location.search);}catch(_){return;}
+  const tx=q.get('id');if(!tx||!q.has('status')||!/^\d{1,20}$/.test(tx))return;
+  try{history.replaceState(null,'',location.pathname+location.hash);}catch(_){}
+  setView(`${head(t('o.checking'))}<div class="db"><p class="muted">${t('loading')}</p></div>`);CUR_OPEN={kind:'pay'};showDlg();
+  const out=await api('pay-check',{tx});const ok=out.status==='held'||out.status==='delivered'||out.status==='released';
+  setView(`<div class="db"><div class="okhead">${ok?OKC:''}<h3>${t(ok?'o.ret.ok':'o.ret.ko')}</h3><p class="muted">${esc(ok?t('o.ret.okp',XO(out.total),out.reference||''):t('o.ret.kop'))}</p></div><button class="btn y wide" type="button" data-acc="sent">${t('a.myreqs')}</button></div>`);
+};
 
 /* fiche d'un freelance */
 const galHTML=p=>p.pics.length?`<div><div class="galbar"><h4>${t('works')}</h4><div class="arrows"><button type="button" data-gal="-1" aria-label="${t('gprev')}">‹</button><button type="button" data-gal="1" aria-label="${t('gnext')}">›</button></div></div><div class="gal" id="gal" tabindex="0">${p.pics.map((u,k)=>`<figure><img src="${esc(u)}" alt="${esc(t('works')+' '+(k+1))}" loading="lazy"></figure>`).join('')}</div></div>`:'';
@@ -1088,12 +1185,12 @@ const chip=(s,pre)=>`<span class="chip s-${esc(s)}">${t(pre+s)}</span>`;
 const inItem=x=>{
   const msg=t('wa.reply',(x.client_name||'').split(' ')[0],(ME.fl.display_name||ME.name).split(' ')[0]);
   const bud=x.budget_amount?` · ${t('budget')} ${money(x.budget_amount,CUR[x.currency]?x.currency:'XOF')}`:'';
-  return `<li class="req"><div class="rh"><b>${esc(x.client_name)}</b>${chip(x.status,'si.')}</div><small>${esc(dateL(x.created_at))}${x.timing?' · '+esc(x.timing):''}${esc(bud)}</small><p>${esc(x.need)}</p><a class="btn y" href="${esc(waLink(x.client_whatsapp,msg))}" target="_blank" rel="noopener" data-answer="${esc(x.id)}">${t('wa.btn')}</a></li>`;
+  return `<li class="req"><div class="rh"><b>${esc(x.client_name)}</b>${chip(x.status,'si.')}</div><small>${esc(dateL(x.created_at))}${x.timing?' · '+esc(x.timing):''}${esc(bud)}</small><p>${esc(x.need)}</p><a class="btn y" href="${esc(waLink(x.client_whatsapp,msg))}" target="_blank" rel="noopener" data-answer="${esc(x.id)}">${t('wa.btn')}</a>${orderFree(x)}</li>`;
 };
 const sentItem=x=>{
   const gen=!x.freelancer_id;
   const who=gen?`${t('team')} · ${esc(catL(x.category_id))}`:esc(x.freelancers?.display_name||'—');
-  return `<li class="req"><div class="rh"><b>${who}</b>${chip(x.status,gen?'sg.':'s.')}</div><small>${esc(dateL(x.created_at))}${x.timing?' · '+esc(x.timing):''}</small><p>${esc(x.need)}</p></li>`;
+  return `<li class="req"><div class="rh"><b>${who}</b>${chip(x.status,gen?'sg.':'s.')}</div><small>${esc(dateL(x.created_at))}${x.timing?' · '+esc(x.timing):''}</small><p>${esc(x.need)}</p>${orderClient(x)}</li>`;
 };
 const accBody=async()=>{
   const box=$('#accbody');if(!box||!ME)return;
@@ -1102,18 +1199,19 @@ const accBody=async()=>{
   const tab=accTab;
   box.innerHTML=`<p class="muted">${t('loading')}</p>`;
   const q=tab==='in'
-    ?sbc.from('quote_requests').select('id,client_name,client_whatsapp,need,budget_amount,currency,timing,status,created_at').eq('freelancer_id',ME.id)
-    :sbc.from('quote_requests').select('id,need,timing,status,created_at,category_id,freelancer_id,freelancers(display_name)').eq('client_id',ME.id);
+    ?sbc.from('quote_requests').select('id,client_id,client_name,client_whatsapp,need,budget_amount,currency,timing,status,created_at,'+ORDER_COLS).eq('freelancer_id',ME.id)
+    :sbc.from('quote_requests').select('id,need,timing,status,created_at,category_id,freelancer_id,freelancers(display_name),'+ORDER_COLS).eq('client_id',ME.id);
   const {data,error}=await q.order('created_at',{ascending:false}).limit(100);
   if(accTab!==tab||!$('#accbody'))return;
   if(error){box.innerHTML=`<p class="err">${t('e.load')}</p>`;return;}
   if(!data.length){box.innerHTML=`<div class="emptyx"><p>${t(tab==='in'?'in.none':'sent.none')}</p>${tab==='sent'?`<button class="btn ghost" type="button" data-need>${t('need.btn')}</button>`:''}</div>`;return;}
   box.innerHTML=`<ul class="reqs">${data.map(tab==='in'?inItem:sentItem).join('')}</ul>`;
+  if(tab==='sent'){const pend=data.flatMap(x=>x.orders||[]).filter(o=>o.status==='pending_payment'&&o.provider_tx_id);if(pend.length)Promise.all(pend.map(o=>api('pay-check',{order_id:o.id}))).then(rs=>{if(rs.some(r=>r.status==='held')&&accTab==='sent')accBody();});}
   if(tab==='in'){const ids=data.filter(x=>x.status==='new').map(x=>x.id);if(ids.length)sbc.from('quote_requests').update({status:'seen'}).in('id',ids).then(()=>{});}
 };
 const ficheHTML=()=>{
   const f=ME.fl;const until=f.available_from&&f.available_from>today()?f.available_from:'';
-  return `<form id="fform" novalidate><p class="muted" style="margin-bottom:16px">${t('fiche.lock')}</p><div class="fields"><label class="full">${t('f.bio')}<textarea id="e-bio" maxlength="1500">${esc(f.bio||'')}</textarea></label><label class="full"><span>${t('f.price')} (${esc(CUR[f.currency]?CUR[f.currency].s:f.currency)})</span><span class="pr"><input id="e-price" inputmode="numeric" value="${esc(f.price_amount??'')}"><select id="e-unit" aria-label="${t('f.unit')}">${UNITS.map(u=>opt(u,unitL(u,lang),u===f.price_unit)).join('')}</select></span></label><label class="full">${t('f.skills')}<input id="e-skills" value="${esc((f.skills||[]).join(', '))}" placeholder="${t('f.skillsph')}"></label><label>${t('f.city')}<input id="e-city" value="${esc(f.city||'')}"></label><label>${t('fiche.busy')}<input id="e-busy" type="date" value="${esc(until)}" min="${today()}"></label></div><p class="err" role="alert"></p><p class="okmsg" role="status"></p><button class="btn y" type="submit">${t('save')}</button></form>`;
+  return `<form id="fform" novalidate><p class="muted" style="margin-bottom:16px">${t('fiche.lock')}</p><div class="fields"><label class="full">${t('f.bio')}<textarea id="e-bio" maxlength="1500">${esc(f.bio||'')}</textarea></label><label class="full"><span>${t('f.price')} (${esc(CUR[f.currency]?CUR[f.currency].s:f.currency)})</span><span class="pr"><input id="e-price" inputmode="numeric" value="${esc(f.price_amount??'')}"><select id="e-unit" aria-label="${t('f.unit')}">${UNITS.map(u=>opt(u,unitL(u,lang),u===f.price_unit)).join('')}</select></span></label><label class="full">${t('f.skills')}<input id="e-skills" value="${esc((f.skills||[]).join(', '))}" placeholder="${t('f.skillsph')}"></label><label>${t('f.city')}<input id="e-city" value="${esc(f.city||'')}"></label><label>${t('fiche.busy')}<input id="e-busy" type="date" value="${esc(until)}" min="${today()}"></label></div>${payOn()?`<h4 style="margin:20px 0 4px">${t('momo.h')}</h4><p class="muted" style="margin:0 0 10px">${t('momo.p')}</p><div class="fields"><label>${t('momo.op')}<select id="e-op">${MOMO.map(m=>opt(m,m,m===(ME.payout&&ME.payout.method))).join('')}</select></label><label>${t('momo.num')}<input id="e-momo" type="tel" value="${esc((ME.payout&&ME.payout.number)||'')}" placeholder="${t('f.telph')}"></label></div>`:''}<p class="err" role="alert"></p><p class="okmsg" role="status"></p><button class="btn y" type="submit">${t('save')}</button></form>`;
 };
 const bindFiche=()=>{
   const fm=$('#fform');
@@ -1128,6 +1226,14 @@ const bindFiche=()=>{
     const {error}=await sbc.from('freelancers').update(row).eq('id',ME.id);
     busy(btn,false);
     if(error){err.textContent=t('e.send');return;}
+    const mn=$('#e-momo');
+    if(mn&&mn.value.trim()){
+      if(digits(mn.value).length<8){err.textContent=t('e.momo');return;}
+      const pv={freelancer_id:ME.id,payout_method:$('#e-op').value,payout_number:mn.value.trim()};
+      const r2=await sbc.from('freelancer_private').upsert(pv);
+      if(r2.error){err.textContent=t('e.send');return;}
+      ME.payout={method:pv.payout_method,number:pv.payout_number};
+    }
     Object.assign(ME.fl,row);ok.textContent=t('saved');loadLive();
   });
 };
@@ -1186,12 +1292,20 @@ dlg.addEventListener('click',e=>{
   if((b=x.closest('[data-auth]'))){if(!after&&CUR_OPEN&&CUR_OPEN.kind==='profile'){const i=CUR_OPEN.i;after=()=>open(i);}authView(b.dataset.auth,CUR_OPEN&&CUR_OPEN.kind==='profile'?'q.login2':'');return;}
   if((b=x.closest('[data-tab]'))){accTab=b.dataset.tab;dlg.querySelectorAll('.acctabs button').forEach(z=>z.setAttribute('aria-pressed',String(z===b)));accBody();return;}
   if((b=x.closest('[data-answer]'))){const id=b.dataset.answer;sbc.from('quote_requests').update({status:'answered'}).eq('id',id).then(({error})=>{if(!error){const c=b.closest('.req')?.querySelector('.chip');if(c){c.className='chip s-answered';c.textContent=t('si.answered');}}});return;}
+  if((b=x.closest('[data-pay]'))){payGo(b);return;}
+  if((b=x.closest('[data-cancel]'))){orderRpc(b,'cancel_order',b.dataset.cancel);return;}
+  if((b=x.closest('[data-release]'))){orderRpc(b,'release_order',b.dataset.release);return;}
+  if((b=x.closest('[data-delivered]'))){orderRpc(b,'mark_delivered',b.dataset.delivered);return;}
+  if((b=x.closest('[data-propose]'))){b.closest('.ob-prop').outerHTML=proposeForm(b.dataset.propose);dlg.querySelector('.pform [name=what]')?.focus();return;}
+  if((b=x.closest('[data-unpropose]'))){const f=b.closest('.pform');f.outerHTML=`<div class="ob-prop"><button class="btn ghost" type="button" data-propose="${esc(f.dataset.qid)}">${t('o.propose')}</button></div>`;return;}
   if(x.closest('[data-mine]')){const k=LISTP.findIndex(p=>p.id===ME?.id);if(k>=0)open(k);return;}
   if(x.closest('[data-need]')){needView();return;}
   if((b=x.closest('[data-acc]'))){accountView(b.dataset.acc);return;}
   if(x.closest('[data-logout]')){logout();return;}
   if(x.closest('[data-close]')){shut();}
 });
+dlg.addEventListener('submit',e=>{const f=e.target.closest('.pform');if(!f)return;e.preventDefault();proposeGo(f);});
+dlg.addEventListener('input',e=>{const f=e.target.closest('.pform');if(!f||e.target.name!=='amount')return;const a=Number(digits(e.target.value))||0;f.querySelector('[data-calc]').textContent=a?t('o.calc',XO(a+Math.round(a*0.05)),XO(a)):'';});
 dlg.addEventListener('keydown',e=>{if(e.target.id==='gal'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();galGo(e.key==='ArrowLeft'?-1:1);}});
 let y0=null,dy=0;
 dlg.addEventListener('pointerdown',e=>{if(!e.target.closest('.dh,.grab')||e.target.closest('button')||dlg.scrollTop>0)return;y0=e.clientY;dy=0;dlg.style.transition='none';try{dlg.setPointerCapture(e.pointerId)}catch(_){}});
@@ -1220,10 +1334,11 @@ const loadMe=async()=>{
     const {data:{session}}=await sbc.auth.getSession();
     if(!session){ME=null;renderAcc();return;}
     const uid=session.user.id;
-    const [pr,fl]=await Promise.all([
+    const [pr,fl,pv]=await Promise.all([
       sbc.from('profiles').select('full_name,whatsapp,country,is_admin').eq('id',uid).maybeSingle(),
-      sbc.from('freelancers').select('id,status,display_name,title,category_id,bio,price_amount,price_unit,currency,skills,city,country,available_from').eq('id',uid).maybeSingle()]);
-    ME={id:uid,email:session.user.email||'',name:pr.data?.full_name||'',tel:pr.data?.whatsapp||'',country:pr.data?.country||'',admin:!!pr.data?.is_admin,fl:fl.data||null};
+      sbc.from('freelancers').select('id,status,display_name,title,category_id,bio,price_amount,price_unit,currency,skills,city,country,available_from').eq('id',uid).maybeSingle(),
+      sbc.from('freelancer_private').select('payout_method,payout_number').eq('freelancer_id',uid).maybeSingle()]);
+    ME={id:uid,email:session.user.email||'',name:pr.data?.full_name||'',tel:pr.data?.whatsapp||'',country:pr.data?.country||'',admin:!!pr.data?.is_admin,fl:fl.data||null,payout:pv.data?{method:pv.data.payout_method,number:pv.data.payout_number}:null};
   }catch(_){ME=null;}
   renderAcc();
 };
@@ -1369,6 +1484,8 @@ if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWo
 apply();
 loadLive();
 loadMe();
+loadPay();
+backFromPay();
 if(sbc)sbc.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&ME){ME=null;renderAcc();}});
 }
 </script>

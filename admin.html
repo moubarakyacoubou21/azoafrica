@@ -104,6 +104,7 @@ label{display:grid;gap:6px;font-weight:600;font-size:14px}
         <button type="button" data-tab="other" aria-pressed="false">Refusés et suspendus</button>
         <button type="button" data-tab="quotes" aria-pressed="false">Demandes de devis</button>
         <button type="button" data-tab="help" aria-pressed="false">Mots de passe</button>
+        <button type="button" data-tab="pay" aria-pressed="false">Paiements</button>
       </div>
       <p class="okmsg" id="flash" role="status"></p>
       <div class="list" id="list"></div>
@@ -127,7 +128,7 @@ const CUR={XOF:'FCFA',XAF:'FCFA',GHS:'GH₵',NGN:'₦',KES:'KSh',GNF:'GNF',CDF:'
 const money=(n,c)=>`${Number(n||0).toLocaleString('fr-FR')} ${CUR[c]||c||''}`;
 const date=d=>new Date(d).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const wa=(tel,text)=>`https://wa.me/${digits(tel)}${text?'?text='+encodeURIComponent(text):''}`;
-let me=null,tab='pending',rows=[],quotes=[],helps=[];const newPw={};
+let me=null,tab='pending',rows=[],quotes=[],helps=[],orders=[];const newPw={};
 
 const show=v=>{$('#v-login').hidden=v!=='login';$('#v-app').hidden=v!=='app';$('#logout').hidden=v!=='app';};
 const flash=m=>{$('#flash').textContent=m;setTimeout(()=>{if($('#flash').textContent===m)$('#flash').textContent='';},4000);};
@@ -141,13 +142,14 @@ async function boot(){
 }
 async function load(){
   $('#list').innerHTML='<div class="empty">Chargement…</div>';
-  const [f,q,h]=await Promise.all([
+  const [f,q,h,o]=await Promise.all([
     sbc.from('freelancers').select('*,profiles(whatsapp),freelancer_private(payout_method,payout_number),verification_documents(id,kind,doc_type,storage_path,status),portfolio_items(storage_path,position)').order('created_at',{ascending:false}),
     sbc.from('quote_requests').select('*,freelancers(display_name,profiles(whatsapp))').order('created_at',{ascending:false}).limit(200),
-    sbc.from('support_requests').select('id,email,whatsapp,user_id,status,created_at').order('created_at',{ascending:false}).limit(200)
+    sbc.from('support_requests').select('id,email,whatsapp,user_id,status,created_at').order('created_at',{ascending:false}).limit(200),
+    sbc.from('orders').select('*,freelancers(display_name,profiles(whatsapp),freelancer_private(payout_method,payout_number)),client:profiles!orders_client_id_fkey(full_name,whatsapp)').in('status',['held','in_progress','delivered','released','refunded']).order('created_at',{ascending:false}).limit(200)
   ]);
-  if(f.error||q.error||h.error){$('#list').innerHTML='<div class="empty">Impossible de charger les données. Réessayez.</div>';return;}
-  rows=f.data;quotes=q.data;helps=h.data;
+  if(f.error||q.error||h.error||o.error){$('#list').innerHTML='<div class="empty">Impossible de charger les données. Réessayez.</div>';return;}
+  rows=f.data;quotes=q.data;helps=h.data;orders=o.data;
   const paths=rows.flatMap(r=>(r.verification_documents||[]).map(d=>d.storage_path));
   const signed={};
   if(paths.length){const {data}=await sbc.storage.from('verification').createSignedUrls(paths,3600);(data||[]).forEach(x=>{if(x.signedUrl)signed[x.path]=x.signedUrl;});}
@@ -155,14 +157,13 @@ async function load(){
   counts();render();
 }
 function counts(){
-  const n={pending:rows.filter(r=>r.status==='pending').length,verified:rows.filter(r=>r.status==='verified').length,other:rows.filter(r=>r.status==='rejected'||r.status==='suspended').length,quotes:quotes.filter(x=>x.status==='new').length,help:helps.filter(x=>x.status==='new').length};
-  const lab={pending:'À vérifier',verified:'Validés',other:'Refusés et suspendus',quotes:'Demandes de devis',help:'Mots de passe'};
+  const n={pending:rows.filter(r=>r.status==='pending').length,verified:rows.filter(r=>r.status==='verified').length,other:rows.filter(r=>r.status==='rejected'||r.status==='suspended').length,quotes:quotes.filter(x=>x.status==='new').length,help:helps.filter(x=>x.status==='new').length,pay:orders.filter(x=>x.status==='delivered'||(x.status==='released'&&!x.payout_at)).length};
+  const lab={pending:'À vérifier',verified:'Validés',other:'Refusés et suspendus',quotes:'Demandes de devis',help:'Mots de passe',pay:'Paiements'};
   document.querySelectorAll('[data-tab]').forEach(b=>{b.textContent=`${lab[b.dataset.tab]} (${n[b.dataset.tab]})`;b.setAttribute('aria-pressed',String(b.dataset.tab===tab));});
 }
 function fcard(r){
   const docs=r.verification_documents||[];const idd=docs.find(d=>d.kind==='id');const pr=docs.find(d=>d.kind==='proof');
   const pics=(r.portfolio_items||[]).slice().sort((a,b)=>a.position-b.position).map(p=>sbc.storage.from('portfolio').getPublicUrl(p.storage_path).data.publicUrl);
-  const priv=Array.isArray(r.freelancer_private)?r.freelancer_private[0]:r.freelancer_private;
   const tel=r.profiles?.whatsapp||'';
   const exp=EXP[Number(String(r.experience||'').slice(1))]||'';
   const defLabel=pr?PROOF[pr.doc_type]||'Justificatif vérifié':'Justificatif vérifié';
@@ -201,11 +202,26 @@ ${pw?`<div class="grid"><div><span>Nouveau mot de passe</span><b style="font-siz
 :x.status==='new'?`<div class="acts">${x.user_id?`<button class="btn ok" type="button" data-act="reset" data-id="${x.id}">Créer un nouveau mot de passe</button>`:''}<button class="btn ghost" type="button" data-act="help-done" data-id="${x.id}">Marquer comme traitée</button></div>`:''}
 <p class="muted" style="margin:0">Vérifiez que le numéro WhatsApp correspond bien à la personne avant d'envoyer un mot de passe.</p></article>`;
 }
+const OST={held:'Payé · travail en cours',in_progress:'Payé · travail en cours',delivered:'Travail livré · attente du client',released:'Terminé · à reverser',refunded:'Remboursé'};
+function ocard(o){
+  const f=o.freelancers||{};const ftel=f.profiles?.whatsapp||'';const pv=Array.isArray(f.freelancer_private)?f.freelancer_private[0]:f.freelancer_private;const c=o.client||{};
+  const st=o.status==='released'&&o.payout_at?'Reversé au freelance':(OST[o.status]||o.status);
+  let acts='';
+  if(o.status==='released'&&!o.payout_at)acts=`<button class="btn ok" type="button" data-act="payout" data-id="${o.id}">Marquer comme reversé</button>`;
+  if(o.status==='delivered')acts=`<button class="btn ok" type="button" data-act="release" data-id="${o.id}">Libérer le paiement</button>`;
+  if(['held','in_progress','delivered'].includes(o.status))acts+=`<button class="btn ko" type="button" data-act="refund" data-id="${o.id}">Marquer comme remboursé</button>`;
+  const note=o.status==='released'&&!o.payout_at?"Envoyez ce montant au freelance depuis votre tableau de bord FedaPay ou par Mobile Money, puis marquez-le comme reversé.":o.status==='refunded'?'Faites le remboursement depuis votre tableau de bord FedaPay, rubrique Remboursements.':o.status==='delivered'?"Le client doit confirmer. S'il ne répond pas après quelques jours, vous pouvez libérer le paiement.":"L'argent reste sur votre compte FedaPay jusqu'à la confirmation du client.";
+  return `<article class="card">
+<div><h3>${esc(o.reference)} · ${esc(o.title||'')} <span class="pill">${esc(st)}</span></h3><div class="meta"><span>Payé le ${esc(date(o.paid_at||o.created_at))}</span><span>Client : ${esc(c.full_name||'—')}${c.whatsapp?` · <a class="wa" href="${esc(wa(c.whatsapp))}" target="_blank" rel="noopener">${esc(c.whatsapp)}</a>`:''}</span><span>Freelance : ${esc(f.display_name||'—')}${ftel?` · <a class="wa" href="${esc(wa(ftel))}" target="_blank" rel="noopener">${esc(ftel)}</a>`:''}</span></div></div>
+<div class="grid"><div><span>Payé par le client</span>${esc(money(o.total,o.currency))}</div><div><span>Commission Azɔ̌ (5 %)</span>${esc(money(o.fee,o.currency))}</div><div><span>À reverser au freelance</span><b>${esc(money(o.amount,o.currency))}</b></div><div><span>Mobile Money du freelance</span>${pv&&pv.payout_number?esc((pv.payout_method||'')+' '+pv.payout_number):'<em>Non renseigné : demandez-le-lui sur WhatsApp</em>'}</div></div>
+${acts?`<div class="acts">${acts}</div>`:''}<p class="muted" style="margin:0">${note}</p></article>`;
+}
 function render(){
   counts();
   let html='';
   if(tab==='quotes')html=quotes.map(qcard).join('');
   else if(tab==='help')html=helps.map(hcard).join('');
+  else if(tab==='pay')html=orders.map(ocard).join('');
   else{const st=tab==='other'?['rejected','suspended']:[tab];html=rows.filter(r=>st.includes(r.status)).map(fcard).join('');}
   $('#list').innerHTML=html||'<div class="empty">Rien pour le moment.</div>';
 }
@@ -221,6 +237,9 @@ async function act(kind,id,btn){
   }else if(kind==='suspend'){res=await sbc.from('freelancers').update({status:'suspended'}).eq('id',id);}
   else if(kind==='restore'){res=await sbc.from('freelancers').update({status:'pending'}).eq('id',id);}
   else if(kind==='quote-done'){res=await sbc.from('quote_requests').update({status:'answered'}).eq('id',id);}
+  else if(kind==='release'){res=await sbc.from('orders').update({status:'released',released_at:now}).eq('id',id);}
+  else if(kind==='payout'){res=await sbc.from('orders').update({payout_at:now}).eq('id',id);}
+  else if(kind==='refund'){res=await sbc.from('orders').update({status:'refunded'}).eq('id',id);}
   else if(kind==='help-done'){res=await sbc.from('support_requests').update({status:'done',handled_at:now}).eq('id',id);}
   else if(kind==='reset'){
     try{
@@ -232,10 +251,10 @@ async function act(kind,id,btn){
     }catch(_){btn.disabled=false;flash('La création du mot de passe a échoué, vérifiez votre connexion.');return;}
   }
   if(res&&res.error){btn.disabled=false;flash("L'action a échoué : "+res.error.message);return;}
-  flash({approve:'Profil validé : il est maintenant visible sur le site.',reject:'Dossier refusé.',suspend:'Profil suspendu.',restore:'Profil remis en vérification.','quote-done':'Demande marquée comme traitée.','help-done':'Demande marquée comme traitée.',reset:'Nouveau mot de passe créé : envoyez-le sur WhatsApp.'}[kind]);
+  flash({approve:'Profil validé : il est maintenant visible sur le site.',reject:'Dossier refusé.',suspend:'Profil suspendu.',restore:'Profil remis en vérification.','quote-done':'Demande marquée comme traitée.','help-done':'Demande marquée comme traitée.',release:'Paiement libéré : à reverser au freelance.',payout:'Marqué comme reversé.',refund:'Marqué comme remboursé.',reset:'Nouveau mot de passe créé : envoyez-le sur WhatsApp.'}[kind]);
   await load();
 }
-$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if((b.dataset.act==='reject'||b.dataset.act==='suspend')&&!window.confirm(b.dataset.act==='reject'?'Refuser ce dossier ?':'Suspendre ce profil ?'))return;act(b.dataset.act,b.dataset.id,b);});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const Q={reject:'Refuser ce dossier ?',suspend:'Suspendre ce profil ?',refund:'Marquer ce paiement comme remboursé ? Le remboursement lui-même se fait dans FedaPay.',payout:'Confirmer que le freelance a bien reçu son argent ?',release:'Libérer ce paiement sans la confirmation du client ?'};if(Q[b.dataset.act]&&!window.confirm(Q[b.dataset.act]))return;act(b.dataset.act,b.dataset.id,b);});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;render();});
 $('#to-setup').addEventListener('click',e=>{e.preventDefault();$('#f-login').hidden=true;$('#f-setup').hidden=false;});
 $('#to-login').addEventListener('click',e=>{e.preventDefault();$('#f-setup').hidden=true;$('#f-login').hidden=false;});
