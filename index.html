@@ -432,6 +432,37 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .acc:active{transform:scale(.92)}
 .acc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .acc.in{background:var(--yellow);color:var(--black);border-color:transparent}
+.acc:not(.in){width:auto;display:flex;align-items:center;gap:6px;padding:0 14px 0 9px;border-radius:999px}
+.acc .acc-t{font-size:15px;font-weight:700;white-space:nowrap}
+.acc.in .acc-t{display:none}
+.welcome{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));color:#fff;
+  background:radial-gradient(120% 70% at 85% 0%,rgb(244 194 13/.30),transparent 60%),radial-gradient(90% 60% at 0% 100%,rgb(10 122 69/.35),transparent 60%),var(--earth);transition:opacity .25s,transform .25s}
+.welcome[hidden]{display:none}
+.welcome.out{opacity:0;transform:scale(1.03)}
+.wc{width:min(100%,380px);display:grid;justify-items:center;text-align:center;gap:14px;animation:rise .6s var(--ease) backwards}
+.welcome .logo{font-size:52px;gap:14px;margin-bottom:4px}
+.welcome .logo>svg{width:68px;height:68px}
+.welcome h1{font-size:clamp(24px,6.5vw,30px);margin:6px 0 0;max-width:16ch}
+.welcome p{margin:0;color:#f8ddd4;font-size:16px}
+.wb{width:100%;display:grid;gap:10px;margin-top:18px}
+.wb .btn{width:100%;margin:0;justify-content:center}
+.wb .btn.ghost{background:rgb(255 255 255/.14);color:#fff;border-color:rgb(255 255 255/.35)}
+.wb .lnk{color:#fff;opacity:.9;justify-self:center;margin-top:4px;font-size:15px}
+html.wopen,html.wopen body{overflow:hidden}
+.top .logo{flex:none;white-space:nowrap}
+@media(max-width:600px){
+  .langsw{padding:0;border:0;background:none}
+  .langsw button[aria-pressed=true]{display:none}
+  .langsw button{min-width:38px;height:38px;border-radius:50%;border:1px solid rgb(255 255 255/.3);background:rgb(255 255 255/.16);color:#fff}
+  .acc:not(.in){padding:0 12px 0 8px;gap:5px}
+  .acc .acc-t{font-size:14px}
+  .acc svg{width:20px;height:20px}
+  .links a.cta{padding-inline:14px}
+}
+@media(max-width:960px){.links a[href="#comment"]{display:none}}
+@media(max-width:860px){.links a:not(.cta){display:none}}
+@media(max-width:340px){.top .logo>span{display:none}}
+@media(max-width:400px){.acc:not(.in) svg{display:none}.acc:not(.in){padding:0 12px}.top .logo{font-size:24px;gap:8px}}
 .needbar{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;padding:16px 18px;border-radius:18px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--rim)}
 .needbar p{margin:0;font-weight:600;flex:1 1 280px}
 .empty.first{padding:40px 22px}
@@ -517,6 +548,19 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 <div class="wall" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Z"/></symbol><symbol id="mark" viewBox="0 0 32 32"><defs><linearGradient id="mkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f29a0c"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#mkg)"/><rect x="1.5" y="1.2" width="29" height="14" rx="8" fill="#fff" opacity=".2"/><path d="M10.94 15.76A6.6 6.6 0 1 1 10.94 24.24" fill="none" stroke="#1a1412" stroke-width="4.2" stroke-linecap="round"/><path d="M11.6 7l3.2 3.1 5.8-5.9" fill="none" stroke="#0a7a45" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
+<div class="welcome" id="welcome" hidden>
+  <div class="wc">
+    <div class="logo" aria-label="Azɔ̌"><svg aria-hidden="true"><use href="#mark"/></svg><span aria-hidden="true">az<b>ɔ<svg class="ck" viewBox="0 0 12 8"><path d="M1.6 4.2l3 2.6L10.4 1.2"/></svg></b></span></div>
+    <h1 data-t="w.h">Les talents africains, vérifiés.</h1>
+    <p data-t="w.p">Trouvez un freelance ou proposez vos services, partout en Afrique.</p>
+    <div class="wb">
+      <button class="btn y" type="button" data-w="signup" data-t="w.signup">Créer un compte</button>
+      <button class="btn ghost" type="button" data-w="login" data-t="w.login">Se connecter</button>
+      <button class="lnk" type="button" data-w="skip" data-t="w.skip">Continuer sans compte</button>
+    </div>
+  </div>
+</div>
+
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#accueil" aria-label="Azɔ̌"><svg aria-hidden="true"><use href="#mark"/></svg><span aria-hidden="true">az<b>ɔ<svg class="ck" viewBox="0 0 12 8"><path d="M1.6 4.2l3 2.6L10.4 1.2"/></svg></b></span></a>
@@ -525,7 +569,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <a href="#missions" data-t="nav.miss">Missions</a>
       <a href="#comment" data-t="nav.how">Comment ça marche</a>
       <div class="langsw" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-      <button class="acc" id="acc" type="button" aria-label="Se connecter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span id="acc-in" hidden></span></button>
+      <button class="acc" id="acc" type="button" aria-label="Se connecter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span class="acc-t" data-t="acc.btn">Connexion</span><span id="acc-in" hidden></span></button>
       <a class="cta" href="#devenir"><span class="l" data-t="nav.join">Devenir freelance</span><span class="s" data-t="nav.joinS">S'inscrire</span></a>
     </nav>
   </div>
@@ -859,7 +903,8 @@ Object.assign(T.fr,{
 'wa.btn':'Répondre sur WhatsApp','wa.reply':(c,f)=>`Bonjour ${c}, c'est ${f}, freelance sur Azɔ̌. J'ai bien reçu votre demande de devis.`,
 'fiche.lock':"Votre nom, votre métier et votre catégorie ont été vérifiés par l'équipe : ils ne se modifient pas ici.",'fiche.busy':"Occupé jusqu'au (vide si disponible)",
 'save':'Enregistrer','saved':'Enregistré ✓','me.h':'Mes informations','me.pass':'Mot de passe','me.newpass':'Nouveau mot de passe (8 caractères minimum)','me.passbtn':'Changer le mot de passe','me.passok':'Mot de passe changé ✓','logout':'Se déconnecter',
-'feat':'★ En vedette',
+'feat':'★ En vedette','acc.btn':'Connexion',
+'w.h':'Les talents africains, vérifiés.','w.p':'Trouvez un freelance ou proposez vos services, partout en Afrique.','w.signup':'Créer un compte','w.login':'Se connecter','w.skip':'Continuer sans compte',
 'nav.miss':'Missions','m.h':'Missions ouvertes','m.sub':'Des clients cherchent un freelance. Proposez vos services.','m.post':'Publier une mission',
 'm.empty':"Aucune mission ouverte pour l'instant. Vous avez un besoin ? Publiez-le : les freelances vérifiés vous enverront leurs offres.",
 'm.all':n=>`Voir les ${n} missions`,'m.offers':n=>n===0?'Aucune offre':n===1?'1 offre':`${n} offres`,'m.own':'Votre mission','m.sent':'Offre envoyée ✓','m.propose':'Proposer mes services',
@@ -939,7 +984,8 @@ Object.assign(T.en,{
 'wa.btn':'Reply on WhatsApp','wa.reply':(c,f)=>`Hello ${c}, this is ${f}, a freelancer on Azɔ̌. I've received your quote request.`,
 'fiche.lock':'Your name, job title and category were verified by the team, so they can’t be changed here.','fiche.busy':'Busy until (empty if available)',
 'save':'Save','saved':'Saved ✓','me.h':'My details','me.pass':'Password','me.newpass':'New password (at least 8 characters)','me.passbtn':'Change password','me.passok':'Password changed ✓','logout':'Log out',
-'feat':'★ Featured',
+'feat':'★ Featured','acc.btn':'Log in',
+'w.h':'African talent, verified.','w.p':'Find a freelancer or offer your services, anywhere in Africa.','w.signup':'Create an account','w.login':'Log in','w.skip':'Continue without an account',
 'nav.miss':'Missions','m.h':'Open missions','m.sub':'Clients are looking for freelancers. Send your offer.','m.post':'Post a mission',
 'm.empty':'No open missions yet. Need something done? Post it: verified freelancers will send you their offers.',
 'm.all':n=>`See all ${n} missions`,'m.offers':n=>n===0?'No offers yet':n===1?'1 offer':`${n} offers`,'m.own':'Your mission','m.sent':'Offer sent ✓','m.propose':'Send an offer',
@@ -1657,6 +1703,25 @@ loadMe();
 loadPay();
 backFromPay();
 loadMissions();
+/* écran d'accueil de l'appli (Android ou installée) : se connecter, créer un compte ou continuer */
+(()=>{
+  const w=$('#welcome');if(!w)return;
+  const force=/[?&]welcome(=|&|$)/.test(location.search);
+  const isApp=/AzoApp/.test(navigator.userAgent)||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(!force){
+    if(!isApp||!sbc)return;
+    if(/[?&]id=\d+/.test(location.search))return; // retour de paiement
+    try{if(sessionStorage.getItem('azo-w')==='1'||localStorage.getItem('azo-auth'))return;}catch(_){return;}
+  }
+  w.hidden=false;document.documentElement.classList.add('wopen');
+  w.addEventListener('click',e=>{
+    const b=e.target.closest('[data-w]');if(!b)return;
+    try{sessionStorage.setItem('azo-w','1');}catch(_){}
+    w.classList.add('out');document.documentElement.classList.remove('wopen');
+    setTimeout(()=>{w.hidden=true;w.classList.remove('out');},250);
+    if(b.dataset.w==='login')authView('login');else if(b.dataset.w==='signup')authView('signup');
+  });
+})();
 if(sbc)sbc.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')loadMissions();if(ev==='SIGNED_OUT'&&ME){ME=null;renderAcc();}});
 }
 </script>
