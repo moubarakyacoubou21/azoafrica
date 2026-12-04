@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{if(/AzoApp/.test(navigator.userAgent)||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||/[?&](welcome|splash)(=|&|$)/.test(location.search)){document.documentElement.classList.add('app');if(sessionStorage.getItem('azo-s')!=='1')document.documentElement.classList.add('sp-on');}}catch(e){}</script>
 <title>Azɔ̌ · Freelances d’Afrique</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#b3361b">
@@ -449,6 +450,20 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .wb .btn.ghost{background:rgb(255 255 255/.14);color:#fff;border-color:rgb(255 255 255/.35)}
 .wb .lnk{color:#fff;opacity:.9;justify-self:center;margin-top:4px;font-size:15px}
 html.wopen,html.wopen body{overflow:hidden}
+.splash{display:none}
+html.sp-on .splash{display:grid;position:fixed;inset:0;z-index:80;place-items:center;color:#fff;transition:opacity .45s ease;
+  background:radial-gradient(120% 70% at 85% 0%,rgb(244 194 13/.30),transparent 60%),radial-gradient(90% 60% at 0% 100%,rgb(10 122 69/.35),transparent 60%),var(--earth)}
+.splash.out{opacity:0;pointer-events:none}
+.sp-in{display:grid;justify-items:center;gap:16px}
+.sp-mark{width:112px;height:112px;filter:drop-shadow(0 14px 28px rgb(0 0 0/.35));animation:spPop .7s cubic-bezier(.34,1.56,.64,1) both}
+.sp-mark .arc,.sp-mark .chk{stroke-dasharray:1;stroke-dashoffset:1;animation:spDraw .55s .35s ease-out forwards}
+.sp-mark .chk{animation-duration:.35s;animation-delay:.85s}
+.splash .logo{font-size:60px;opacity:0;animation:spUp .5s .95s ease-out forwards}
+@keyframes spPop{from{transform:scale(.3) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes spDraw{to{stroke-dashoffset:0}}
+@keyframes spUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wnote{margin-top:6px;font-size:14px;color:#f8ddd4}
+@media (prefers-reduced-motion:reduce){.sp-mark,.sp-mark .arc,.sp-mark .chk,.splash .logo{animation-duration:.01s;animation-delay:0s}}
 .top .logo{flex:none;white-space:nowrap}
 @media(max-width:600px){
   .langsw{padding:0;border:0;background:none}
@@ -555,6 +570,13 @@ html.wopen,html.wopen body{overflow:hidden}
 <div class="wall" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Z"/></symbol><symbol id="mark" viewBox="0 0 32 32"><defs><linearGradient id="mkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f29a0c"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#mkg)"/><rect x="1.5" y="1.2" width="29" height="14" rx="8" fill="#fff" opacity=".2"/><path d="M10.94 15.76A6.6 6.6 0 1 1 10.94 24.24" fill="none" stroke="#1a1412" stroke-width="4.2" stroke-linecap="round"/><path d="M11.6 7l3.2 3.1 5.8-5.9" fill="none" stroke="#0a7a45" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="sp-in">
+    <svg class="sp-mark" viewBox="0 0 32 32"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f29a0c"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#spg)"/><rect x="1.5" y="1.2" width="29" height="14" rx="8" fill="#fff" opacity=".2"/><path class="arc" pathLength="1" d="M10.94 15.76A6.6 6.6 0 1 1 10.94 24.24" fill="none" stroke="#1a1412" stroke-width="4.2" stroke-linecap="round"/><path class="chk" pathLength="1" d="M11.6 7l3.2 3.1 5.8-5.9" fill="none" stroke="#0a7a45" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="logo"><span>az<b>ɔ<svg class="ck" viewBox="0 0 12 8"><path d="M1.6 4.2l3 2.6L10.4 1.2"/></svg></b></span></div>
+  </div>
+</div>
+
 <div class="welcome" id="welcome" hidden>
   <div class="wc">
     <div class="logo" aria-label="Azɔ̌"><svg aria-hidden="true"><use href="#mark"/></svg><span aria-hidden="true">az<b>ɔ<svg class="ck" viewBox="0 0 12 8"><path d="M1.6 4.2l3 2.6L10.4 1.2"/></svg></b></span></div>
@@ -563,8 +585,8 @@ html.wopen,html.wopen body{overflow:hidden}
     <div class="wb">
       <button class="btn y" type="button" data-w="signup" data-t="w.signup">Créer un compte</button>
       <button class="btn ghost" type="button" data-w="login" data-t="w.login">Se connecter</button>
-      <button class="lnk" type="button" data-w="skip" data-t="w.skip">Continuer sans compte</button>
     </div>
+    <p class="wnote" data-t="w.note">Freelance ? Créez votre compte, puis touchez « Devenir freelance ».</p>
   </div>
 </div>
 
@@ -911,7 +933,7 @@ Object.assign(T.fr,{
 'fiche.lock':"Votre nom, votre métier et votre catégorie ont été vérifiés par l'équipe : ils ne se modifient pas ici.",'fiche.busy':"Occupé jusqu'au (vide si disponible)",
 'save':'Enregistrer','saved':'Enregistré ✓','me.h':'Mes informations','me.pass':'Mot de passe','me.newpass':'Nouveau mot de passe (8 caractères minimum)','me.passbtn':'Changer le mot de passe','me.passok':'Mot de passe changé ✓','logout':'Se déconnecter',
 'feat':'★ En vedette','acc.btn':'Connexion',
-'w.h':'Les talents africains, vérifiés.','w.p':'Trouvez un freelance ou proposez vos services, partout en Afrique.','w.signup':'Créer un compte','w.login':'Se connecter','w.skip':'Continuer sans compte',
+'w.h':'Les talents africains, vérifiés.','w.p':'Trouvez un freelance ou proposez vos services, partout en Afrique.','w.signup':'Créer un compte','w.login':'Se connecter','w.note':'Freelance ? Créez votre compte, puis touchez « Devenir freelance ».',
 'nav.miss':'Missions','m.h':'Missions ouvertes','m.sub':'Des clients cherchent un freelance. Proposez vos services.','m.post':'Publier une mission',
 'm.empty':"Aucune mission ouverte pour l'instant. Vous avez un besoin ? Publiez-le : les freelances vérifiés vous enverront leurs offres.",
 'm.all':n=>`Voir les ${n} missions`,'m.offers':n=>n===0?'Aucune offre':n===1?'1 offre':`${n} offres`,'m.own':'Votre mission','m.sent':'Offre envoyée ✓','m.propose':'Proposer mes services',
@@ -992,7 +1014,7 @@ Object.assign(T.en,{
 'fiche.lock':'Your name, job title and category were verified by the team, so they can’t be changed here.','fiche.busy':'Busy until (empty if available)',
 'save':'Save','saved':'Saved ✓','me.h':'My details','me.pass':'Password','me.newpass':'New password (at least 8 characters)','me.passbtn':'Change password','me.passok':'Password changed ✓','logout':'Log out',
 'feat':'★ Featured','acc.btn':'Log in',
-'w.h':'African talent, verified.','w.p':'Find a freelancer or offer your services, anywhere in Africa.','w.signup':'Create an account','w.login':'Log in','w.skip':'Continue without an account',
+'w.h':'African talent, verified.','w.p':'Find a freelancer or offer your services, anywhere in Africa.','w.signup':'Create an account','w.login':'Log in','w.note':'Freelancer? Create your account, then tap “Become a freelancer”.',
 'nav.miss':'Missions','m.h':'Open missions','m.sub':'Clients are looking for freelancers. Send your offer.','m.post':'Post a mission',
 'm.empty':'No open missions yet. Need something done? Post it: verified freelancers will send you their offers.',
 'm.all':n=>`See all ${n} missions`,'m.offers':n=>n===0?'No offers yet':n===1?'1 offer':`${n} offers`,'m.own':'Your mission','m.sent':'Offer sent ✓','m.propose':'Send an offer',
@@ -1538,7 +1560,15 @@ dlg.addEventListener('pointerup',drop);dlg.addEventListener('pointercancel',drop
 /* session */
 let ME=null;
 const hideEl=(sel,h)=>{const el=$(sel);if(el)el.hidden=h;};
+function syncWelcome(){
+  const h=document.documentElement,w=document.getElementById('welcome');
+  if(!w||!h.classList.contains('app')||(typeof sbc!=='undefined'&&!sbc))return;
+  let saved=false;try{saved=!!localStorage.getItem('azo-auth');}catch(_){}
+  const show=!ME&&!saved;
+  w.hidden=!show;h.classList.toggle('wopen',show);
+}
 const renderAcc=()=>{
+  syncWelcome();
   const a=$('#acc'),ai=$('#acc-in');
   a.classList.toggle('in',!!ME);ai.hidden=!ME;a.querySelector('svg').style.display=ME?'none':'';
   ai.textContent=ME?ini(ME.name||ME.email||'?').toUpperCase():'';
@@ -1710,24 +1740,15 @@ loadMe();
 loadPay();
 backFromPay();
 loadMissions();
-/* écran d'accueil de l'appli (Android ou installée) : se connecter, créer un compte ou continuer */
+/* entrée de l'appli (Android ou installée) : animation du logo, puis connexion obligatoire */
 (()=>{
-  const w=$('#welcome');if(!w)return;
-  const force=/[?&]welcome(=|&|$)/.test(location.search);
-  const isApp=/AzoApp/.test(navigator.userAgent)||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-  if(!force){
-    if(!isApp||!sbc)return;
-    if(/[?&]id=\d+/.test(location.search))return; // retour de paiement
-    try{if(sessionStorage.getItem('azo-w')==='1'||localStorage.getItem('azo-auth'))return;}catch(_){return;}
-  }
-  w.hidden=false;document.documentElement.classList.add('wopen');
-  w.addEventListener('click',e=>{
-    const b=e.target.closest('[data-w]');if(!b)return;
-    try{sessionStorage.setItem('azo-w','1');}catch(_){}
-    w.classList.add('out');document.documentElement.classList.remove('wopen');
-    setTimeout(()=>{w.hidden=true;w.classList.remove('out');},250);
-    if(b.dataset.w==='login')authView('login');else if(b.dataset.w==='signup')authView('signup');
-  });
+  const h=document.documentElement,w=$('#welcome');
+  if(w)w.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;authView(b.dataset.w==='signup'?'signup':'login');});
+  syncWelcome();
+  if(h.classList.contains('sp-on'))setTimeout(()=>{
+    $('#splash').classList.add('out');try{sessionStorage.setItem('azo-s','1');}catch(_){}
+    setTimeout(()=>h.classList.remove('sp-on'),500);
+  },1750);
 })();
 if(sbc)sbc.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')loadMissions();if(ev==='SIGNED_OUT'&&ME){ME=null;renderAcc();}});
 }
