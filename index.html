@@ -486,6 +486,27 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .boost .btn{min-height:42px;padding:0 16px;font-size:15px;margin:0}
 .boost .err{margin:0}
 .biz{padding-top:0}
+.missions{padding-top:0}
+.missions .head{align-items:flex-end}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.mcard{padding:16px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line);display:grid;gap:8px;align-content:start;animation:rise .4s var(--ease) backwards;animation-delay:calc(var(--n,0) * 40ms)}
+.mt{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--soft)}
+.mcat{font-weight:700;color:var(--ink);background:var(--chip);padding:3px 10px;border-radius:999px;font-size:12px}
+.mcard>p{margin:0;font-size:15px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap}
+.mi{font-size:14px;color:var(--soft)}.mi b{color:var(--ink)}
+.mf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px}
+.mf small{color:var(--soft);font-size:13px}
+.mcard .btn{min-height:42px;padding:0 16px;font-size:15px}
+.mempty{grid-column:1/-1;padding:18px 20px;border-radius:18px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--rim)}
+.mempty p{margin:0;color:var(--soft)}
+.mmore{grid-column:1/-1;justify-self:center}
+.offers{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px}
+.offer{padding:12px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--line);display:grid;gap:4px}
+.offer p{margin:0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.offer .rh b+b{white-space:nowrap;flex:none}
+.offer .row2{margin-top:4px}
+.req h4{margin:6px 0 0;font-size:15px}
+.req .lnk{justify-self:start;margin-top:2px}
 .bizbox{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;padding:clamp(20px,3vw,32px);border-radius:26px;background:var(--earth);color:#fff;box-shadow:0 18px 40px rgb(120 30 10/.18)}
 .bizbox h2{font-size:clamp(24px,3vw,34px)}
 .bizbox p{margin:8px 0 0;color:#f8ddd4;max-width:54ch}
@@ -501,6 +522,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     <a class="logo" href="#accueil" aria-label="Azɔ̌"><svg aria-hidden="true"><use href="#mark"/></svg><span aria-hidden="true">az<b>ɔ<svg class="ck" viewBox="0 0 12 8"><path d="M1.6 4.2l3 2.6L10.4 1.2"/></svg></b></span></a>
     <nav class="links" data-ta="nav.aria">
       <a href="#talents" data-t="nav.find">Trouver un talent</a>
+      <a href="#missions" data-t="nav.miss">Missions</a>
       <a href="#comment" data-t="nav.how">Comment ça marche</a>
       <div class="langsw" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
       <button class="acc" id="acc" type="button" aria-label="Se connecter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span id="acc-in" hidden></span></button>
@@ -542,6 +564,19 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     <div class="active" id="active"></div>
     <div class="grid" id="grid"></div>
     <div class="needbar" id="needbar" hidden><p data-t="need.bar"></p><button class="btn ghost" type="button" data-need data-t="need.btn"></button></div>
+  </div>
+</section>
+
+<section class="band missions" id="missions">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 data-t="m.h">Missions ouvertes</h2>
+        <p class="count" data-t="m.sub"></p>
+      </div>
+      <button class="btn y" type="button" data-need data-t="m.post"></button>
+    </div>
+    <div class="mlist" id="mlist"></div>
   </div>
 </section>
 
@@ -654,7 +689,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     </div>
     <div>
       <h3 data-t="foot.free">Freelances</h3>
-      <ul><li><a href="#devenir" data-t="foot.create"></a></li><li><a href="#" data-acc data-t="foot.acc"></a></li></ul>
+      <ul><li><a href="#devenir" data-t="foot.create"></a></li><li><a href="#missions" data-t="m.h"></a></li><li><a href="#" data-acc data-t="foot.acc"></a></li></ul>
     </div>
     <div>
       <h3 data-t="foot.help">Aide &amp; contact</h3>
@@ -800,7 +835,7 @@ Object.assign(T.fr,{
 'a.haveacc':'Déjà un compte ? Se connecter','a.isfree':'Vous êtes freelance ? Créez votre profil','a.send':'Envoyer','a.backlogin':'‹ Retour à la connexion',
 'a.forgotp':"Indiquez l'e-mail de votre compte et votre numéro WhatsApp. Notre équipe vous envoie un nouveau mot de passe sur WhatsApp.",
 'a.helpok':'Demande reçue','a.helpokp':tel=>`Si un compte existe avec cet e-mail, vous recevrez un nouveau mot de passe sur WhatsApp au ${tel}, en général sous 24 h.`,
-'a.why.need':"Connectez-vous ou créez un compte gratuit pour décrire votre besoin.",'a.myreqs':'Voir mes demandes',
+'a.why.need':"Connectez-vous ou créez un compte gratuit pour publier une mission.",'a.myreqs':'Voir mes demandes',
 'q.login':'Créez un compte gratuit ou connectez-vous pour envoyer votre demande. Vous la suivez ensuite depuis votre espace.',
 'q.login2':'Connectez-vous pour envoyer votre demande de devis. C’est gratuit.',
 'q.self':'C’est votre fiche. Les demandes des clients arrivent dans votre espace.','q.needph':'Le travail, le délai, le lieu…',
@@ -809,10 +844,10 @@ Object.assign(T.fr,{
 'a.terms':'En créant un compte, vous acceptez nos <a href="conditions.html" target="_blank" rel="noopener">conditions d’utilisation</a>.','j.terms':'En envoyant votre dossier, vous acceptez nos <a href="conditions.html" target="_blank" rel="noopener">conditions d’utilisation</a>.','e.pass0':'Saisissez votre mot de passe.','e.login':'E-mail ou mot de passe incorrect.',
 'e.taken2':'Un compte existe déjà avec cet e-mail. Connectez-vous.','e.load':'Impossible de charger. Vérifiez votre connexion.',
 'e.loadlist':'Impossible de charger les talents. Vérifiez votre connexion internet.','e.already':'Vous avez déjà un profil freelance.','retry':'Réessayer','loading':'Chargement…',
-'need.bar':"Vous ne trouvez pas la bonne personne ? Décrivez votre besoin : l'équipe Azɔ̌ vous trouve un talent vérifié.",'need.btn':'Décrire mon besoin',
-'need.h':'Décrire mon besoin','need.sub':"L'équipe Azɔ̌ vous met en relation avec un talent vérifié",
-'need.sent':"L'équipe Azɔ̌ cherche le bon talent et vous écrit sur WhatsApp. Vous suivez votre demande dans votre espace.",
-'first.h':'Les premiers talents arrivent','first.p':"Chaque freelance est vérifié (identité et savoir-faire) avant d'apparaître ici. Décrivez déjà votre besoin : notre équipe vous trouve la bonne personne.",
+'need.bar':"Vous ne trouvez pas la bonne personne ? Publiez une mission : les freelances vérifiés vous envoient leurs offres.",'need.btn':'Publier une mission',
+'need.h':'Publier une mission','need.sub':'Les freelances vérifiés vous envoient leurs offres. Vous choisissez.',
+'need.sent':"Votre mission est en ligne. Les offres des freelances arrivent dans votre espace, onglet « Mes demandes ».",
+'first.h':'Les premiers talents arrivent','first.p':"Chaque freelance est vérifié (identité et savoir-faire) avant d'apparaître ici. Publiez déjà votre mission : les freelances vous enverront leurs offres.",
 'tab.in':'Demandes reçues','tab.fiche':'Ma fiche','tab.sent':'Mes demandes','tab.me':'Mon compte',
 'st.pending.h':'Dossier en cours de vérification','st.pending.p':'Nous vérifions votre identité et votre justificatif, en général sous 48 h. Vous serez prévenu sur WhatsApp.',
 'st.verified.h':'Profil en ligne','st.verified.p':'Les clients peuvent vous trouver et vous envoyer des demandes.','see.mine':'Voir ma fiche',
@@ -824,7 +859,21 @@ Object.assign(T.fr,{
 'wa.btn':'Répondre sur WhatsApp','wa.reply':(c,f)=>`Bonjour ${c}, c'est ${f}, freelance sur Azɔ̌. J'ai bien reçu votre demande de devis.`,
 'fiche.lock':"Votre nom, votre métier et votre catégorie ont été vérifiés par l'équipe : ils ne se modifient pas ici.",'fiche.busy':"Occupé jusqu'au (vide si disponible)",
 'save':'Enregistrer','saved':'Enregistré ✓','me.h':'Mes informations','me.pass':'Mot de passe','me.newpass':'Nouveau mot de passe (8 caractères minimum)','me.passbtn':'Changer le mot de passe','me.passok':'Mot de passe changé ✓','logout':'Se déconnecter',
-'feat':'★ En vedette','b.h':'★ Passez en tête des résultats','b.p':s=>`Votre profil apparaît en premier, avec le badge « En vedette », pendant 30 jours, pour ${s}.`,
+'feat':'★ En vedette',
+'nav.miss':'Missions','m.h':'Missions ouvertes','m.sub':'Des clients cherchent un freelance. Proposez vos services.','m.post':'Publier une mission',
+'m.empty':"Aucune mission ouverte pour l'instant. Vous avez un besoin ? Publiez-le : les freelances vérifiés vous enverront leurs offres.",
+'m.all':n=>`Voir les ${n} missions`,'m.offers':n=>n===0?'Aucune offre':n===1?'1 offre':`${n} offres`,'m.own':'Votre mission','m.sent':'Offre envoyée ✓','m.propose':'Proposer mes services',
+'m.why':'Connectez-vous pour répondre à cette mission.','m.oh':'Répondre à la mission','m.osub':'Le client choisit parmi les offres reçues',
+'m.ownp':"C'est votre mission. Vous verrez les offres dans votre espace, onglet « Mes demandes ».",'m.needfl':"Pour répondre aux missions, créez votre profil freelance. C'est gratuit.",
+'m.wait':"Votre profil est en cours de vérification. Vous pourrez répondre aux missions dès qu'il sera validé.",'m.already':'Vous avez déjà envoyé une offre pour cette mission.',
+'m.msg':'Votre message au client','m.msgph':'Présentez-vous et dites comment vous feriez le travail.','m.price':s=>`Votre prix (${s}, facultatif)`,'m.delay':'Délai (facultatif)','m.delayph':'Ex. : 1 semaine',
+'m.note':"Le client voit votre profil, votre message et votre prix. S'il vous choisit, la mission arrive dans « Demandes reçues » avec son numéro WhatsApp.",'m.send':'Envoyer mon offre',
+'e.omsg':"Écrivez un message d'au moins 10 caractères.",'m.closed':"Cette mission n'est plus ouverte.",'m.thx':'Offre envoyée ✓','m.thxp':"Si le client vous choisit, la mission apparaîtra dans votre espace, onglet « Demandes reçues ».",
+'m.place':'Lieu','m.placeph':'Ex. : Cotonou, ou « à distance »','m.pubnote':'Votre besoin, votre budget et le lieu seront visibles par les freelances. Votre nom et votre numéro restent privés.',
+'m.mine':'Ma mission','m.live':'En ligne','m.noffer':"Pas encore d'offre. Les freelances vérifiés voient votre mission et peuvent vous répondre.",
+'m.choose':'Choisir','m.confirm':n=>`Confirmer : choisir ${n}`,'m.close':'Retirer la mission','m.closeok':'Confirmer le retrait',
+'m.chosen':'Vous avez choisi ce freelance. Il ou elle vous contacte sur WhatsApp.','m.won':'Le client a choisi votre offre ✓ Contactez-le sur WhatsApp.',
+'ago.min':n=>`il y a ${n} min`,'ago.h':n=>`il y a ${n} h`,'ago.d':n=>n===1?'hier':`il y a ${n} jours`,'b.h':'★ Passez en tête des résultats','b.p':s=>`Votre profil apparaît en premier, avec le badge « En vedette », pendant 30 jours, pour ${s}.`,
 'b.pay':s=>`Payer ${s}`,'b.extend':s=>`Prolonger de 30 jours · ${s}`,'b.ask':'Demander sur WhatsApp','b.wa':(n,s)=>`Bonjour, je suis ${n}, freelance sur Azɔ̌. Je veux mettre mon profil en avant pendant 30 jours (${s}).`,
 'b.on':d=>`★ Profil en vedette jusqu'au ${d}`,'b.onp':'Vous apparaissez en premier dans les résultats.',
 'b.ret.ok':'Profil mis en avant ✓','b.ret.okp':d=>`Votre profil apparaît en premier jusqu'au ${d}.`,'b.ret.kop':"Le paiement n'a pas été validé. Vous pouvez réessayer depuis votre espace.",
@@ -866,7 +915,7 @@ Object.assign(T.en,{
 'a.haveacc':'Already have an account? Log in','a.isfree':'Freelancer? Create your profile','a.send':'Send','a.backlogin':'‹ Back to log in',
 'a.forgotp':'Enter your account email and your WhatsApp number. Our team will send you a new password on WhatsApp.',
 'a.helpok':'Request received','a.helpokp':tel=>`If an account exists with this email, you'll get a new password on WhatsApp at ${tel}, usually within 24 hours.`,
-'a.why.need':'Log in or create a free account to describe what you need.','a.myreqs':'See my requests',
+'a.why.need':'Log in or create a free account to post a mission.','a.myreqs':'See my requests',
 'q.login':"Create a free account or log in to send your request. You can then track it from your account.",
 'q.login2':"Log in to send your quote request. It's free.",
 'q.self':"This is your profile. Client requests arrive in your account.",'q.needph':'The work, the timeframe, the place…',
@@ -875,10 +924,10 @@ Object.assign(T.en,{
 'a.terms':'By creating an account, you accept our <a href="conditions.html" target="_blank" rel="noopener">terms of use</a> (in French).','j.terms':'By sending your application, you accept our <a href="conditions.html" target="_blank" rel="noopener">terms of use</a> (in French).','e.pass0':'Enter your password.','e.login':'Wrong email or password.',
 'e.taken2':'An account already exists with this email. Please log in.','e.load':"Couldn't load. Check your connection.",
 'e.loadlist':"Couldn't load the freelancers. Check your internet connection.",'e.already':'You already have a freelancer profile.','retry':'Try again','loading':'Loading…',
-'need.bar':"Can't find the right person? Describe what you need: the Azɔ̌ team will find you a verified freelancer.",'need.btn':'Describe what I need',
-'need.h':'Describe what I need','need.sub':'The Azɔ̌ team connects you with a verified freelancer',
-'need.sent':'The Azɔ̌ team looks for the right freelancer and messages you on WhatsApp. You can track your request in your account.',
-'first.h':'The first freelancers are on their way','first.p':'Every freelancer is verified (ID and skills) before appearing here. Describe what you need now: our team will find the right person.',
+'need.bar':"Can't find the right person? Post a mission: verified freelancers send you their offers.",'need.btn':'Post a mission',
+'need.h':'Post a mission','need.sub':'Verified freelancers send you their offers. You choose.',
+'need.sent':'Your mission is live. Freelancers\' offers will arrive in your account, under “My requests”.',
+'first.h':'The first freelancers are on their way','first.p':'Every freelancer is verified (ID and skills) before appearing here. Post your mission now: freelancers will send you their offers.',
 'tab.in':'Requests received','tab.fiche':'My profile','tab.sent':'My requests','tab.me':'Account',
 'st.pending.h':'Application under review','st.pending.p':"We're checking your ID and proof of skill, usually within 48 hours. We'll let you know on WhatsApp.",
 'st.verified.h':'Profile live','st.verified.p':'Clients can find you and send you requests.','see.mine':'See my profile',
@@ -890,7 +939,21 @@ Object.assign(T.en,{
 'wa.btn':'Reply on WhatsApp','wa.reply':(c,f)=>`Hello ${c}, this is ${f}, a freelancer on Azɔ̌. I've received your quote request.`,
 'fiche.lock':'Your name, job title and category were verified by the team, so they can’t be changed here.','fiche.busy':'Busy until (empty if available)',
 'save':'Save','saved':'Saved ✓','me.h':'My details','me.pass':'Password','me.newpass':'New password (at least 8 characters)','me.passbtn':'Change password','me.passok':'Password changed ✓','logout':'Log out',
-'feat':'★ Featured','b.h':'★ Get to the top of the results','b.p':s=>`Your profile shows first, with the “Featured” badge, for 30 days, for just ${s}.`,
+'feat':'★ Featured',
+'nav.miss':'Missions','m.h':'Open missions','m.sub':'Clients are looking for freelancers. Send your offer.','m.post':'Post a mission',
+'m.empty':'No open missions yet. Need something done? Post it: verified freelancers will send you their offers.',
+'m.all':n=>`See all ${n} missions`,'m.offers':n=>n===0?'No offers yet':n===1?'1 offer':`${n} offers`,'m.own':'Your mission','m.sent':'Offer sent ✓','m.propose':'Send an offer',
+'m.why':'Log in to answer this mission.','m.oh':'Answer this mission','m.osub':'The client picks from the offers received',
+'m.ownp':'This is your mission. You will see the offers in your account, under “My requests”.','m.needfl':'To answer missions, create your freelancer profile. It is free.',
+'m.wait':'Your profile is being verified. You can answer missions as soon as it is approved.','m.already':'You have already sent an offer for this mission.',
+'m.msg':'Your message to the client','m.msgph':'Introduce yourself and explain how you would do the job.','m.price':s=>`Your price (${s}, optional)`,'m.delay':'Timeframe (optional)','m.delayph':'E.g. 1 week',
+'m.note':'The client sees your profile, your message and your price. If they choose you, the mission arrives in “Requests received” with their WhatsApp number.','m.send':'Send my offer',
+'e.omsg':'Write a message of at least 10 characters.','m.closed':'This mission is no longer open.','m.thx':'Offer sent ✓','m.thxp':'If the client chooses you, the mission will appear in your account, under “Requests received”.',
+'m.place':'Location','m.placeph':'E.g. Cotonou, or “remote”','m.pubnote':'Your need, budget and location will be visible to freelancers. Your name and number stay private.',
+'m.mine':'My mission','m.live':'Live','m.noffer':'No offers yet. Verified freelancers can see your mission and answer it.',
+'m.choose':'Choose','m.confirm':n=>`Confirm: choose ${n}`,'m.close':'Remove the mission','m.closeok':'Confirm removal',
+'m.chosen':'You chose this freelancer. They will contact you on WhatsApp.','m.won':'The client chose your offer ✓ Contact them on WhatsApp.',
+'ago.min':n=>`${n} min ago`,'ago.h':n=>`${n} h ago`,'ago.d':n=>n===1?'yesterday':`${n} days ago`,'b.h':'★ Get to the top of the results','b.p':s=>`Your profile shows first, with the “Featured” badge, for 30 days, for just ${s}.`,
 'b.pay':s=>`Pay ${s}`,'b.extend':s=>`Extend by 30 days · ${s}`,'b.ask':'Ask on WhatsApp','b.wa':(n,s)=>`Hello, I'm ${n}, a freelancer on Azɔ̌. I'd like to feature my profile for 30 days (${s}).`,
 'b.on':d=>`★ Featured until ${d}`,'b.onp':'Your profile shows first in the results.',
 'b.ret.ok':'Profile featured ✓','b.ret.okp':d=>`Your profile shows first until ${d}.`,'b.ret.kop':"The payment wasn't approved. You can try again from your account.",
@@ -1041,7 +1104,7 @@ const dayL=d=>{const x=new Date(d).toLocaleDateString(lang==='en'?'en-GB':'fr-FR
 const isFeat=d=>!!(d&&new Date(d)>new Date());
 const ORDER_COLS='orders(id,reference,title,delay,amount,fee,fl_fee,payout,total,status,provider_tx_id,payout_at)';
 const orderOf=x=>(x.orders||[]).find(o=>o.status!=='cancelled')||null;
-const errNear=(el,msg)=>{const box=el.closest('.ob,.req,.boost');if(!box)return;let p=box.querySelector(':scope>.err');if(!p){p=document.createElement('p');p.className='err';box.append(p);}p.textContent=msg;};
+const errNear=(el,msg)=>{const box=el.closest('.offer,.ob,.req,.boost');if(!box)return;let p=box.querySelector(':scope>.err');if(!p){p=document.createElement('p');p.className='err';box.append(p);}p.textContent=msg;};
 const orderClient=x=>{
   const o=orderOf(x);if(!o||!x.freelancer_id)return '';
   const f=(x.freelancers?.display_name||'').split(' ')[0]||t('the.free');
@@ -1120,6 +1183,7 @@ const sendReq=async(form,row,okText)=>{
   const btn=form.querySelector('button[type=submit]');busy(btn,true);err.textContent='';
   const {error}=await sbc.from('quote_requests').insert({...row,...r,client_id:ME.id});
   if(error){busy(btn,false);err.textContent=/too_many/.test(error.message||'')?t('q.many'):t('q.err');return;}
+  if(row.is_public)loadMissions();
   if(!ME.tel){ME.tel=r.client_whatsapp;sbc.from('profiles').update({whatsapp:r.client_whatsapp}).eq('id',ME.id).then(()=>{});}
   const ok=thanks(form.parentElement,t('q.thx',r.client_name.split(' ')[0]),okText);
   const w=document.createElement('div');w.style.marginTop='14px';
@@ -1142,17 +1206,71 @@ ${quoteBox(p,first)}</div>
   showDlg();
 };
 
-/* demande libre à l'équipe */
+/* missions publiques */
+let MISS=[],MISS_ALL=false;
+const agoL=d=>{const s=Math.max(60,(Date.now()-new Date(d))/1000);return s<3600?t('ago.min',Math.round(s/60)):s<86400?t('ago.h',Math.round(s/3600)):t('ago.d',Math.max(1,Math.round(s/86400)));};
+const minfo=m=>[m.budget_amount?`${t('budget')} <b>${esc(money(m.budget_amount,CUR[m.currency]?m.currency:'XOF'))}</b>`:'',m.timing?esc(m.timing):'',m.place?esc(m.place):''].filter(Boolean).join(' · ');
+const loadMissions=async()=>{if(sbc){try{const {data,error}=await sbc.rpc('list_missions');if(!error)MISS=data||[];}catch(_){}}renderMissions();};
+const mcard=(m,n)=>`<article class="mcard" style="--n:${Math.min(n,8)}"><div class="mt"><span class="mcat">${esc(catL(m.category_id))}</span><span>${esc(agoL(m.created_at))}</span></div><p>${esc(m.need)}</p>${minfo(m)?`<div class="mi">${minfo(m)}</div>`:''}<div class="mf"><small>${esc(t('m.offers',m.offers))}</small>${m.own?`<span class="chip">${t('m.own')}</span>`:m.mine?`<span class="chip s-answered">${t('m.sent')}</span>`:`<button class="btn y" type="button" data-offer="${esc(m.id)}">${t('m.propose')}</button>`}</div></article>`;
+const renderMissions=()=>{
+  const box=$('#mlist');if(!box)return;
+  if(!MISS.length){box.innerHTML=`<div class="mempty"><p>${t('m.empty')}</p></div>`;return;}
+  const list=MISS_ALL?MISS:MISS.slice(0,4);
+  box.innerHTML=list.map(mcard).join('')+(MISS.length>4&&!MISS_ALL?`<button class="btn ghost mmore" type="button" data-mall>${esc(t('m.all',MISS.length))}</button>`:'');
+};
+const offerView=id=>{
+  const m=MISS.find(x=>x.id===id);if(!m){loadMissions();return;}
+  if(!ME){after=()=>offerView(id);authView('login','m.why');return;}
+  const sum=`<div class="req"><div class="rh"><b>${esc(catL(m.category_id))}</b><small>${esc(agoL(m.created_at))}</small></div><p>${esc(m.need)}</p>${minfo(m)?`<small>${minfo(m)}</small>`:''}</div>`;
+  let body;
+  if(m.own)body=`${sum}<p class="muted">${t('m.ownp')}</p>`;
+  else if(!ME.fl)body=`${sum}<p class="muted">${t('m.needfl')}</p><a class="btn y" href="#devenir" data-close>${t('nav.join')}</a>`;
+  else if(ME.fl.status!=='verified')body=`${sum}<p class="muted">${t('m.wait')}</p>`;
+  else if(m.mine)body=`${sum}<p class="muted">${t('m.already')}</p>`;
+  else body=`${sum}<form id="oform" novalidate><div class="fields"><label class="full">${t('m.msg')}<textarea id="o-msg" maxlength="800" placeholder="${esc(t('m.msgph'))}"></textarea></label><label>${esc(t('m.price',CUR[m.currency]?CUR[m.currency].s:'FCFA'))}<input id="o-amt" inputmode="numeric"></label><label>${t('m.delay')}<input id="o-delay" maxlength="60" placeholder="${esc(t('m.delayph'))}"></label></div><p class="ob-n">${t('m.note')}</p><p class="err" role="alert"></p><button class="btn y" type="submit">${t('m.send')}</button></form>`;
+  setView(`${head(t('m.oh'),t('m.osub'))}<div class="db">${body}</div>`);
+  const fm=$('#oform');
+  if(fm)fm.addEventListener('submit',async e=>{
+    e.preventDefault();const er=fm.querySelector('.err');const msg=$('#o-msg').value.trim();
+    if(msg.length<10){er.textContent=t('e.omsg');shakeIt(fm);return;}
+    const btn=fm.querySelector('button[type=submit]');busy(btn,true);er.textContent='';
+    const {error}=await sbc.from('mission_offers').insert({quote_id:m.id,freelancer_id:ME.id,message:msg,amount:Number(digits($('#o-amt').value))||null,delay:$('#o-delay').value.trim()||null});
+    if(error){busy(btn,false);const x=error.message||'';er.textContent=error.code==='23505'?t('m.already'):/mission_closed|own_mission/.test(x)?t('m.closed'):/too_many/.test(x)?t('q.many'):t('q.err');return;}
+    m.mine=true;m.offers++;renderMissions();
+    thanks(fm.parentElement,t('m.thx'),t('m.thxp'));
+  });
+  CUR_OPEN={kind:'offer',id};
+  showDlg();
+};
+const missionItem=x=>{
+  const cur=CUR[x.currency]?x.currency:'XOF';
+  const offers=(x.mission_offers||[]).filter(o=>o.status==='sent').sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+  const live=x.status==='new'||x.status==='seen';
+  return `<li class="req"><div class="rh"><b>${t('m.mine')} · ${esc(catL(x.category_id))}</b>${live?`<span class="chip s-new">${t('m.live')}</span>`:chip(x.status,'sg.')}</div><small>${esc(dateL(x.created_at))}${x.timing?' · '+esc(x.timing):''}${x.place?' · '+esc(x.place):''}</small><p>${esc(x.need)}</p>${live?(offers.length?`<h4>${esc(t('m.offers',offers.length))}</h4><ul class="offers">${offers.map(o=>offerItem(o,cur)).join('')}</ul>`:`<p class="ob-n">${t('m.noffer')}</p>`)+`<button class="lnk" type="button" data-closem="${esc(x.id)}">${t('m.close')}</button>`:''}</li>`;
+};
+const offerItem=(o,cur)=>{
+  const f=o.freelancers||{};const k=LISTP.findIndex(z=>z.id===o.freelancer_id);const first=(f.display_name||'').split(' ')[0];
+  const meta=[f.title,f.city,f.reviews_count?`★ ${dec(Number(f.rating)||0)} (${f.reviews_count})`:'',f.id_verified?t('idver'):'',o.delay].filter(Boolean).map(esc).join(' · ');
+  return `<li class="offer"><div class="rh"><b>${esc(f.display_name||'—')}</b>${o.amount?`<b>${esc(money(o.amount,cur))}</b>`:''}</div>${meta?`<small>${meta}</small>`:''}<p>${esc(o.message)}</p><div class="row2 l">${k>=0?`<button class="btn ghost" type="button" data-open="${k}">${t('view')}</button>`:''}<button class="btn y" type="button" data-accept="${esc(o.id)}" data-name="${esc(first)}">${t('m.choose')}</button></div></li>`;
+};
+const missionRpc=async(b,fn,args,armText)=>{
+  if(!b.dataset.armed){b.dataset.armed='1';b.textContent=armText;return;}
+  busy(b,true);const {error}=await sbc.rpc(fn,args);
+  if(error){busy(b,false);errNear(b,t(/offer_closed|not_allowed/.test(error.message||'')?'m.closed':'e.load'));return;}
+  loadMissions();accBody();
+};
+
+/* publier une mission (ou recrutement accompagné pour les entreprises) */
 const needView=biz=>{
   biz=biz===true;
   if(!ME){after=()=>needView(biz);authView('login',biz?'a.why.biz':'a.why.need');return;}
   const cur=(CO[ME.country]||{}).cur||'XOF';
-  setView(`${head(t(biz?'biz.h2':'need.h'),t(biz?'biz.sub':'need.sub'))}<div class="db"><form id="nform" novalidate><div class="fields">${biz?`<label class="full">${t('biz.co')}<input id="n-co" maxlength="120" autocomplete="organization"></label>`:''}<label class="full">${t('f.cat')}<select id="n-cat">${opt('',t('choose'),!st.cat)}${CATS.map(c=>opt(c.id,catL(c.id),c.id===st.cat)).join('')}</select></label></div>${reqFields(CUR[cur].s,0)}${biz?`<p class="ob-n">${t('biz.fee')}</p>`:''}<p class="err" role="alert"></p><button class="btn y" type="submit">${t('q.send')}</button></form></div>`);
+  setView(`${head(t(biz?'biz.h2':'need.h'),t(biz?'biz.sub':'need.sub'))}<div class="db"><form id="nform" novalidate><div class="fields">${biz?`<label class="full">${t('biz.co')}<input id="n-co" maxlength="120" autocomplete="organization"></label>`:''}<label class="full">${t('f.cat')}<select id="n-cat">${opt('',t('choose'),!st.cat)}${CATS.map(c=>opt(c.id,catL(c.id),c.id===st.cat)).join('')}</select></label></div>${reqFields(CUR[cur].s,0)}${biz?`<p class="ob-n">${t('biz.fee')}</p>`:`<div class="fields"><label class="full">${t('m.place')}<input id="n-place" maxlength="80" placeholder="${esc(t('m.placeph'))}"></label></div><p class="ob-n">${t('m.pubnote')}</p>`}<p class="err" role="alert"></p><button class="btn y" type="submit">${t('q.send')}</button></form></div>`);
   const fm=$('#nform');
   fm.addEventListener('submit',e=>{e.preventDefault();const er=fm.querySelector('.err');const co=biz?$('#n-co').value.trim():'';
     if(biz&&co.length<2){er.textContent=t('e.co');shakeIt(fm);return;}
     if(!$('#n-cat').value){er.textContent=t('e.cat');shakeIt(fm);return;}
-    sendReq(fm,{category_id:$('#n-cat').value,currency:cur,...(biz?{company:co}:{})},t(biz?'biz.sent':'need.sent'));});
+    sendReq(fm,{category_id:$('#n-cat').value,currency:cur,...(biz?{company:co}:{is_public:true,place:$('#n-place').value.trim()||null})},t(biz?'biz.sent':'need.sent'));});
   CUR_OPEN={kind:'need'};
   showDlg();
 };
@@ -1229,12 +1347,13 @@ const chip=(s,pre)=>`<span class="chip s-${esc(s)}">${t(pre+s)}</span>`;
 const inItem=x=>{
   const msg=t('wa.reply',(x.client_name||'').split(' ')[0],(ME.fl.display_name||ME.name).split(' ')[0]);
   const bud=x.budget_amount?` · ${t('budget')} ${money(x.budget_amount,CUR[x.currency]?x.currency:'XOF')}`:'';
-  return `<li class="req"><div class="rh"><b>${esc(x.client_name)}</b>${chip(x.status,'si.')}</div><small>${esc(dateL(x.created_at))}${x.timing?' · '+esc(x.timing):''}${esc(bud)}</small><p>${esc(x.need)}</p><a class="btn y" href="${esc(waLink(x.client_whatsapp,msg))}" target="_blank" rel="noopener" data-answer="${esc(x.id)}">${t('wa.btn')}</a>${orderFree(x)}</li>`;
+  return `<li class="req"><div class="rh"><b>${esc(x.client_name)}</b>${chip(x.status,'si.')}</div><small>${esc(dateL(x.created_at))}${x.timing?' · '+esc(x.timing):''}${esc(bud)}${x.place?' · '+esc(x.place):''}</small>${x.is_public?`<p class="ob-n">${t('m.won')}</p>`:''}<p>${esc(x.need)}</p><a class="btn y" href="${esc(waLink(x.client_whatsapp,msg))}" target="_blank" rel="noopener" data-answer="${esc(x.id)}">${t('wa.btn')}</a>${orderFree(x)}</li>`;
 };
 const sentItem=x=>{
   const gen=!x.freelancer_id;
+  if(gen&&x.is_public)return missionItem(x);
   const who=gen?`${x.company?`${t('biz.tag')} · ${esc(x.company)}`:t('team')} · ${esc(catL(x.category_id))}`:esc(x.freelancers?.display_name||'—');
-  return `<li class="req"><div class="rh"><b>${who}</b>${chip(x.status,gen?'sg.':'s.')}</div><small>${esc(dateL(x.created_at))}${x.timing?' · '+esc(x.timing):''}</small><p>${esc(x.need)}</p>${orderClient(x)}</li>`;
+  return `<li class="req"><div class="rh"><b>${who}</b>${chip(x.status,gen?'sg.':'s.')}</div><small>${esc(dateL(x.created_at))}${x.timing?' · '+esc(x.timing):''}</small><p>${esc(x.need)}</p>${x.is_public&&!gen?`<p class="ob-n">${t('m.chosen')}</p>`:''}${orderClient(x)}</li>`;
 };
 const accBody=async()=>{
   const box=$('#accbody');if(!box||!ME)return;
@@ -1243,8 +1362,8 @@ const accBody=async()=>{
   const tab=accTab;
   box.innerHTML=`<p class="muted">${t('loading')}</p>`;
   const q=tab==='in'
-    ?sbc.from('quote_requests').select('id,client_id,client_name,client_whatsapp,need,budget_amount,currency,timing,status,created_at,'+ORDER_COLS).eq('freelancer_id',ME.id)
-    :sbc.from('quote_requests').select('id,need,timing,status,created_at,category_id,company,freelancer_id,freelancers(display_name),'+ORDER_COLS).eq('client_id',ME.id);
+    ?sbc.from('quote_requests').select('id,client_id,client_name,client_whatsapp,need,budget_amount,currency,timing,status,created_at,is_public,place,'+ORDER_COLS).eq('freelancer_id',ME.id)
+    :sbc.from('quote_requests').select('id,need,timing,status,created_at,category_id,company,currency,is_public,place,freelancer_id,freelancers(display_name),mission_offers(id,message,amount,delay,status,created_at,freelancer_id,freelancers(display_name,title,city,rating,reviews_count,id_verified)),'+ORDER_COLS).eq('client_id',ME.id);
   const {data,error}=await q.order('created_at',{ascending:false}).limit(100);
   if(accTab!==tab||!$('#accbody'))return;
   if(error){box.innerHTML=`<p class="err">${t('e.load')}</p>`;return;}
@@ -1320,6 +1439,8 @@ $('#grid').addEventListener('click',e=>{
 });
 document.addEventListener('click',e=>{
   if(dlg.contains(e.target))return;
+  const o=e.target.closest('[data-offer]');if(o){offerView(o.dataset.offer);return;}
+  if(e.target.closest('[data-mall]')){MISS_ALL=true;renderMissions();return;}
   const a=e.target.closest('[data-acc],[data-need],[data-biz]');if(!a)return;
   e.preventDefault();
   if(a.hasAttribute('data-biz'))needView(true);else if(a.hasAttribute('data-need'))needView();else if(ME)accountView(a.dataset.acc);else authView('login');
@@ -1338,6 +1459,9 @@ dlg.addEventListener('click',e=>{
   if((b=x.closest('[data-answer]'))){const id=b.dataset.answer;sbc.from('quote_requests').update({status:'answered'}).eq('id',id).then(({error})=>{if(!error){const c=b.closest('.req')?.querySelector('.chip');if(c){c.className='chip s-answered';c.textContent=t('si.answered');}}});return;}
   if((b=x.closest('[data-pay]'))){payGo(b);return;}
   if((b=x.closest('[data-boost]'))){boostGo(b);return;}
+  if((b=x.closest('[data-accept]'))){missionRpc(b,'accept_offer',{p_offer:b.dataset.accept},t('m.confirm',b.dataset.name||''));return;}
+  if((b=x.closest('[data-closem]'))){missionRpc(b,'close_mission',{p_quote:b.dataset.closem},t('m.closeok'));return;}
+  if((b=x.closest('[data-open]'))){open(Number(b.dataset.open));return;}
   if((b=x.closest('[data-cancel]'))){orderRpc(b,'cancel_order',b.dataset.cancel);return;}
   if((b=x.closest('[data-release]'))){orderRpc(b,'release_order',b.dataset.release);return;}
   if((b=x.closest('[data-delivered]'))){orderRpc(b,'mark_delivered',b.dataset.delivered);return;}
@@ -1479,6 +1603,7 @@ const apply=()=>{
   document.querySelectorAll('[data-ta]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.ta));});
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
   document.querySelectorAll('.tile').forEach(x=>{x.querySelector('span').textContent=catL(x.dataset.c);});
+  if(typeof renderMissions==='function')renderMissions();
   $('#pop').innerHTML=`<span>${t('pop')}</span>`+t('popq').map(q=>`<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('');
   keepVal('country',opt('',t('s.all'))+[...new Set(LISTP.map(p=>p.country))].sort(byName).map(c=>opt(c,cn(c))).join(''));
   keepVal('j-country',[...ALL].sort(byName).map(c=>opt(c,cn(c))).join('')+opt('other',t('other')));
@@ -1531,7 +1656,8 @@ loadLive();
 loadMe();
 loadPay();
 backFromPay();
-if(sbc)sbc.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&ME){ME=null;renderAcc();}});
+loadMissions();
+if(sbc)sbc.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')loadMissions();if(ev==='SIGNED_OUT'&&ME){ME=null;renderAcc();}});
 }
 </script>
 </body>
