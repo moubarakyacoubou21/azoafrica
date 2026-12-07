@@ -134,7 +134,7 @@ const CUR={XOF:'FCFA',XAF:'FCFA',GHS:'GH₵',NGN:'₦',KES:'KSh',GNF:'GNF',CDF:'
 const money=(n,c)=>`${Number(n||0).toLocaleString('fr-FR')} ${CUR[c]||c||''}`;
 const date=d=>new Date(d).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const wa=(tel,text)=>`https://wa.me/${digits(tel)}${text?'?text='+encodeURIComponent(text):''}`;
-let me=null,tab='pending',rows=[],quotes=[],helps=[],orders=[],boosts=[],boostPrice=3000;const newPw={};
+let me=null,tab='pending',rows=[],quotes=[],helps=[],orders=[],boosts=[],claims=[],bclaims=[],boostPrice=3000;const newPw={};
 const isFeat=d=>!!(d&&new Date(d)>new Date());
 const day=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}).replace(/^1 /,'1er ');
 
@@ -150,16 +150,18 @@ async function boot(){
 }
 async function load(){
   $('#list').innerHTML='<div class="empty">Chargement…</div>';
-  const [f,q,h,o,b,s]=await Promise.all([
+  const [f,q,h,o,b,s,c,bc]=await Promise.all([
     sbc.from('freelancers').select('*,profiles(whatsapp),freelancer_private(payout_method,payout_number),verification_documents(id,kind,doc_type,storage_path,status),portfolio_items(storage_path,position)').order('created_at',{ascending:false}),
     sbc.from('quote_requests').select('*,freelancers(display_name,profiles(whatsapp)),mission_offers(count)').order('created_at',{ascending:false}).limit(200),
     sbc.from('support_requests').select('id,email,whatsapp,user_id,status,created_at').order('created_at',{ascending:false}).limit(200),
     sbc.from('orders').select('*,freelancers(display_name,profiles(whatsapp),freelancer_private(payout_method,payout_number)),client:profiles!orders_client_id_fkey(full_name,whatsapp)').in('status',['held','in_progress','delivered','released','refunded']).order('created_at',{ascending:false}).limit(200),
     sbc.from('boosts').select('id,reference,amount,days,provider,paid_at,freelancers(display_name)').eq('status','paid').order('paid_at',{ascending:false}).limit(200),
-    sbc.from('app_settings').select('value').eq('key','boost_price').maybeSingle()
+    sbc.from('app_settings').select('value').eq('key','boost_price').maybeSingle(),
+    sbc.from('orders').select('*,freelancers(display_name,profiles(whatsapp)),client:profiles!orders_client_id_fkey(full_name,whatsapp)').eq('status','pending_payment').not('pay_claimed_at','is',null).order('pay_claimed_at',{ascending:true}).limit(100),
+    sbc.from('boosts').select('id,reference,amount,days,pay_ref,pay_claimed_at,freelancers(display_name,profiles(whatsapp))').eq('status','pending_payment').not('pay_claimed_at','is',null).order('pay_claimed_at',{ascending:true}).limit(100)
   ]);
-  if(f.error||q.error||h.error||o.error||b.error){$('#list').innerHTML='<div class="empty">Impossible de charger les données. Réessayez.</div>';return;}
-  rows=f.data;quotes=q.data;helps=h.data;orders=o.data;boosts=b.data;if(Number(s.data?.value)>=100)boostPrice=Number(s.data.value);
+  if(f.error||q.error||h.error||o.error||b.error||c.error||bc.error){$('#list').innerHTML='<div class="empty">Impossible de charger les données. Réessayez.</div>';return;}
+  rows=f.data;quotes=q.data;helps=h.data;orders=o.data;boosts=b.data;claims=c.data;bclaims=bc.data;if(Number(s.data?.value)>=100)boostPrice=Number(s.data.value);
   const paths=rows.flatMap(r=>(r.verification_documents||[]).map(d=>d.storage_path));
   const signed={};
   if(paths.length){const {data}=await sbc.storage.from('verification').createSignedUrls(paths,3600);(data||[]).forEach(x=>{if(x.signedUrl)signed[x.path]=x.signedUrl;});}
@@ -167,7 +169,7 @@ async function load(){
   counts();render();
 }
 function counts(){
-  const n={pending:rows.filter(r=>r.status==='pending').length,verified:rows.filter(r=>r.status==='verified').length,other:rows.filter(r=>r.status==='rejected'||r.status==='suspended').length,quotes:quotes.filter(x=>x.status==='new').length,help:helps.filter(x=>x.status==='new').length,pay:orders.filter(x=>x.status==='delivered'||(x.status==='released'&&!x.payout_at)).length};
+  const n={pending:rows.filter(r=>r.status==='pending').length,verified:rows.filter(r=>r.status==='verified').length,other:rows.filter(r=>r.status==='rejected'||r.status==='suspended').length,quotes:quotes.filter(x=>x.status==='new').length,help:helps.filter(x=>x.status==='new').length,pay:claims.length+bclaims.length+orders.filter(x=>x.status==='delivered'||(x.status==='released'&&!x.payout_at)).length};
   const lab={pending:'À vérifier',verified:'Validés',other:'Refusés et suspendus',quotes:'Demandes de devis',help:'Mots de passe',pay:'Paiements'};
   document.querySelectorAll('[data-tab]').forEach(b=>{b.textContent=`${lab[b.dataset.tab]} (${n[b.dataset.tab]})`;b.setAttribute('aria-pressed',String(b.dataset.tab===tab));});
 }
@@ -220,31 +222,44 @@ function ocard(o){
   if(o.status==='released'&&!o.payout_at)acts=`<button class="btn ok" type="button" data-act="payout" data-id="${o.id}">Marquer comme reversé</button>`;
   if(o.status==='delivered')acts=`<button class="btn ok" type="button" data-act="release" data-id="${o.id}">Libérer le paiement</button>`;
   if(['held','in_progress','delivered'].includes(o.status))acts+=`<button class="btn ko" type="button" data-act="refund" data-id="${o.id}">Marquer comme remboursé</button>`;
-  const note=o.status==='released'&&!o.payout_at?"Envoyez ce montant au freelance depuis votre tableau de bord FedaPay ou par Mobile Money, puis marquez-le comme reversé.":o.status==='refunded'?'Faites le remboursement depuis votre tableau de bord FedaPay, rubrique Remboursements.':o.status==='delivered'?"Le client doit confirmer. S'il ne répond pas après quelques jours, vous pouvez libérer le paiement.":"L'argent reste sur votre compte FedaPay jusqu'à la confirmation du client.";
+  const mm=o.provider==='momo_manual';
+  const note=o.status==='released'&&!o.payout_at?(mm?"Envoyez ce montant au freelance par Mobile Money, puis marquez-le comme reversé.":"Envoyez ce montant au freelance depuis votre tableau de bord FedaPay ou par Mobile Money, puis marquez-le comme reversé."):o.status==='refunded'?(mm?"Renvoyez l'argent au client par Mobile Money.":'Faites le remboursement depuis votre tableau de bord FedaPay, rubrique Remboursements.'):o.status==='delivered'?"Le client doit confirmer. S'il ne répond pas après quelques jours, vous pouvez libérer le paiement.":(mm?"L'argent est sur votre Mobile Money. Gardez-le de côté : il revient au freelance après la confirmation du client.":"L'argent reste sur votre compte FedaPay jusqu'à la confirmation du client.");
   return `<article class="card">
 <div><h3>${esc(o.reference)} · ${esc(o.title||'')} <span class="pill">${esc(st)}</span></h3><div class="meta"><span>Payé le ${esc(date(o.paid_at||o.created_at))}</span><span>Client : ${esc(c.full_name||'—')}${c.whatsapp?` · <a class="wa" href="${esc(wa(c.whatsapp))}" target="_blank" rel="noopener">${esc(c.whatsapp)}</a>`:''}</span><span>Freelance : ${esc(f.display_name||'—')}${ftel?` · <a class="wa" href="${esc(wa(ftel))}" target="_blank" rel="noopener">${esc(ftel)}</a>`:''}</span></div></div>
 <div class="grid"><div><span>Payé par le client</span>${esc(money(o.total,o.currency))}</div><div><span>Votre commission (frais client + part freelance)</span>${esc(money(Number(o.fee)+Number(o.fl_fee||0),o.currency))}</div><div><span>À reverser au freelance</span><b>${esc(money(o.payout??o.amount,o.currency))}</b></div><div><span>Mobile Money du freelance</span>${pv&&pv.payout_number?esc((pv.payout_method||'')+' '+pv.payout_number):'<em>Non renseigné : demandez-le-lui sur WhatsApp</em>'}</div></div>
 ${acts?`<div class="acts">${acts}</div>`:''}<p class="muted" style="margin:0">${note}</p></article>`;
 }
+function ccard(o){
+  const f=o.freelancers||{};const c=o.client||{};
+  return `<article class="card"><div><h3>À vérifier : ${esc(money(o.total,o.currency))} reçus ? <span class="pill">Paiement déclaré</span></h3><div class="meta"><span>Référence du SMS : <b>${esc(o.pay_ref||'—')}</b></span><span>Déclaré le ${esc(date(o.pay_claimed_at))}</span><span>Client : ${esc(c.full_name||'—')}${c.whatsapp?` · <a class="wa" href="${esc(wa(c.whatsapp))}" target="_blank" rel="noopener">${esc(c.whatsapp)}</a>`:''}</span><span>${esc(o.reference)} · ${esc(o.title||'')} · Freelance : ${esc(f.display_name||'—')}</span></div></div>
+<div class="acts"><button class="btn ok" type="button" data-act="pay-ok" data-id="${o.id}">Argent reçu ✓</button><button class="btn ko" type="button" data-act="pay-ko" data-id="${o.id}">Pas reçu</button></div>
+<p class="muted" style="margin:0">Vérifiez dans vos SMS Mobile Money que vous avez bien reçu ${esc(money(o.total,o.currency))} avec cette référence. « Argent reçu » prévient le freelance qu'il peut commencer.</p></article>`;
+}
+function bccard(x){
+  const f=x.freelancers||{};const tel=f.profiles?.whatsapp||'';
+  return `<article class="card"><div><h3>À vérifier : ${esc(money(x.amount,'XOF'))} reçus ? <span class="pill">Mise en avant</span></h3><div class="meta"><span>Référence du SMS : <b>${esc(x.pay_ref||'—')}</b></span><span>Déclaré le ${esc(date(x.pay_claimed_at))}</span><span>Freelance : ${esc(f.display_name||'—')}${tel?` · <a class="wa" href="${esc(wa(tel))}" target="_blank" rel="noopener">${esc(tel)}</a>`:''}</span></div></div>
+<div class="acts"><button class="btn ok" type="button" data-act="boost-ok" data-id="${x.id}">Argent reçu ✓</button><button class="btn ko" type="button" data-act="boost-ko" data-id="${x.id}">Pas reçu</button></div>
+<p class="muted" style="margin:0">« Argent reçu » met le profil en avant pendant ${esc(x.days)} jours.</p></article>`;
+}
 function paySummary(){
   const done=orders.filter(o=>o.status==='released');
   const com=done.reduce((a,o)=>a+Number(o.fee)+Number(o.fl_fee||0),0);
   const bst=boosts.reduce((a,x)=>a+Number(x.amount),0);
-  const fed=Math.round(done.reduce((a,o)=>a+Number(o.total),0)*0.018+boosts.filter(x=>x.provider==='fedapay').reduce((a,x)=>a+Number(x.amount),0)*0.018);
+  const fed=Math.round(done.filter(o=>o.provider==='fedapay').reduce((a,o)=>a+Number(o.total),0)*0.018+boosts.filter(x=>x.provider==='fedapay').reduce((a,x)=>a+Number(x.amount),0)*0.018);
   return `<article class="card"><h3>Vos gains</h3>
-<div class="sum"><div><span>Commissions (missions terminées)</span><b>${esc(money(com,'XOF'))}</b></div><div><span>Mises en avant</span><b>${esc(money(bst,'XOF'))}</b></div><div><span>Total, moins frais FedaPay estimés (${esc(money(fed,'XOF'))})</span><b>${esc(money(com+bst-fed,'XOF'))}</b></div></div>
+<div class="sum"><div><span>Commissions (missions terminées)</span><b>${esc(money(com,'XOF'))}</b></div><div><span>Mises en avant</span><b>${esc(money(bst,'XOF'))}</b></div><div><span>${fed?`Total, moins frais FedaPay estimés (${esc(money(fed,'XOF'))})`:'Total'}</span><b>${esc(money(com+bst-fed,'XOF'))}</b></div></div>
 <form class="row" id="f-price"><label>Prix de la mise en avant (30 jours, FCFA)<input id="b-price" inputmode="numeric" value="${esc(boostPrice)}"></label><button class="btn ghost" type="submit">Enregistrer</button></form>
-<p class="muted" style="margin:0">Sur chaque mission payée en ligne : 7 % payés par le client + 7 % retenus sur le montant du freelance. FedaPay prend environ 1,8 % du montant payé.</p></article>`;
+<p class="muted" style="margin:0">Sur chaque mission : 10 % payés par le client + 10 % retenus sur le montant du freelance. Les clients paient sur votre Mobile Money ; plus tard, FedaPay (environ 1,8 % de frais).</p></article>`;
 }
 function bcard(x){
-  return `<div class="mini"><b>${esc(x.reference)}</b><span>Mise en avant ${esc(x.days)} jours · ${esc(x.freelancers?.display_name||'—')}</span><span>${esc(money(x.amount,'XOF'))}</span><span>${esc(x.provider==='fedapay'?'Payé via FedaPay':'Payé en direct')} · ${esc(date(x.paid_at))}</span></div>`;
+  return `<div class="mini"><b>${esc(x.reference)}</b><span>Mise en avant ${esc(x.days)} jours · ${esc(x.freelancers?.display_name||'—')}</span><span>${esc(money(x.amount,'XOF'))}</span><span>${esc(x.provider==='fedapay'?'Payé via FedaPay':x.provider==='momo_manual'?'Payé par Mobile Money':'Payé en direct')} · ${esc(date(x.paid_at))}</span></div>`;
 }
 function render(){
   counts();
   let html='';
   if(tab==='quotes')html=quotes.map(qcard).join('');
   else if(tab==='help')html=helps.map(hcard).join('');
-  else if(tab==='pay')html=paySummary()+orders.map(ocard).join('')+boosts.map(bcard).join('');
+  else if(tab==='pay')html=claims.map(ccard).join('')+bclaims.map(bccard).join('')+paySummary()+orders.map(ocard).join('')+boosts.map(bcard).join('');
   else{const st=tab==='other'?['rejected','suspended']:[tab];html=rows.filter(r=>st.includes(r.status)).map(fcard).join('');}
   $('#list').innerHTML=html||'<div class="empty">Rien pour le moment.</div>';
 }
@@ -268,6 +283,10 @@ async function act(kind,id,btn){
   else if(kind==='quote-done'){res=await sbc.from('quote_requests').update({status:'answered'}).eq('id',id);}
   else if(kind==='release'){res=await sbc.from('orders').update({status:'released',released_at:now}).eq('id',id);}
   else if(kind==='payout'){res=await sbc.from('orders').update({payout_at:now}).eq('id',id);}
+  else if(kind==='pay-ok'){res=await sbc.from('orders').update({status:'held',paid_at:now}).eq('id',id).eq('status','pending_payment');}
+  else if(kind==='pay-ko'){res=await sbc.from('orders').update({pay_claimed_at:null}).eq('id',id).eq('status','pending_payment');}
+  else if(kind==='boost-ok'){res=await sbc.from('boosts').update({status:'paid'}).eq('id',id).eq('status','pending_payment');}
+  else if(kind==='boost-ko'){res=await sbc.from('boosts').update({pay_claimed_at:null}).eq('id',id).eq('status','pending_payment');}
   else if(kind==='refund'){res=await sbc.from('orders').update({status:'refunded'}).eq('id',id);}
   else if(kind==='help-done'){res=await sbc.from('support_requests').update({status:'done',handled_at:now}).eq('id',id);}
   else if(kind==='reset'){
@@ -280,10 +299,10 @@ async function act(kind,id,btn){
     }catch(_){btn.disabled=false;flash('La création du mot de passe a échoué, vérifiez votre connexion.');return;}
   }
   if(res&&res.error){btn.disabled=false;flash("L'action a échoué : "+res.error.message);return;}
-  flash({approve:'Profil validé : il est maintenant visible sur le site.',reject:'Dossier refusé.',suspend:'Profil suspendu.',restore:'Profil remis en vérification.','quote-done':'Demande marquée comme traitée.','help-done':'Demande marquée comme traitée.',release:'Paiement libéré : à reverser au freelance.',payout:'Marqué comme reversé.',refund:'Marqué comme remboursé.',boost:'Profil mis en avant pour 30 jours.',unboost:'Mise en avant retirée.',reset:'Nouveau mot de passe créé : envoyez-le sur WhatsApp.'}[kind]);
+  flash({approve:'Profil validé : il est maintenant visible sur le site.',reject:'Dossier refusé.',suspend:'Profil suspendu.',restore:'Profil remis en vérification.','quote-done':'Demande marquée comme traitée.','help-done':'Demande marquée comme traitée.',release:'Paiement libéré : à reverser au freelance.',payout:'Marqué comme reversé.',refund:'Marqué comme remboursé.',boost:'Profil mis en avant pour 30 jours.','pay-ok':'Paiement confirmé : le freelance peut commencer.','pay-ko':'Le client verra que le paiement n\'a pas été trouvé.','boost-ok':'Paiement confirmé : profil mis en avant.','boost-ko':'Le freelance verra que le paiement n\'a pas été trouvé.',unboost:'Mise en avant retirée.',reset:'Nouveau mot de passe créé : envoyez-le sur WhatsApp.'}[kind]);
   await load();
 }
-$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const Q={unboost:'Retirer la mise en avant de ce profil ?',reject:'Refuser ce dossier ?',suspend:'Suspendre ce profil ?',refund:'Marquer ce paiement comme remboursé ? Le remboursement lui-même se fait dans FedaPay.',payout:'Confirmer que le freelance a bien reçu son argent ?',release:'Libérer ce paiement sans la confirmation du client ?'};if(Q[b.dataset.act]&&!window.confirm(Q[b.dataset.act]))return;act(b.dataset.act,b.dataset.id,b);});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const Q={unboost:'Retirer la mise en avant de ce profil ?',reject:'Refuser ce dossier ?',suspend:'Suspendre ce profil ?',refund:'Marquer ce paiement comme remboursé ? Le remboursement lui-même se fait à part (Mobile Money ou FedaPay).',payout:'Confirmer que le freelance a bien reçu son argent ?',release:'Libérer ce paiement sans la confirmation du client ?','pay-ok':'Vous avez bien reçu cet argent sur votre Mobile Money ?','boost-ok':'Vous avez bien reçu cet argent sur votre Mobile Money ?','pay-ko':'Signaler que ce paiement n\'a pas été trouvé ?','boost-ko':'Signaler que ce paiement n\'a pas été trouvé ?'};if(Q[b.dataset.act]&&!window.confirm(Q[b.dataset.act]))return;act(b.dataset.act,b.dataset.id,b);});
 $('#list').addEventListener('submit',async e=>{
   if(e.target.id!=='f-price')return;e.preventDefault();
   const n=Number(digits($('#b-price').value));const b=e.target.querySelector('button');

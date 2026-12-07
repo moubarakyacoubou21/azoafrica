@@ -566,6 +566,17 @@ html.sp-on .splash{display:grid;position:fixed;inset:0;z-index:80;place-items:ce
 .boost b{font-size:16px}.boost p{margin:0;color:var(--soft);font-size:14px}
 .boost .btn{min-height:42px;padding:0 16px;font-size:15px;margin:0}
 .boost .err{margin:0}
+.momo{display:grid;gap:10px;padding:12px;border-radius:12px;background:var(--card);border:1px dashed color-mix(in srgb,#e0a800 70%,transparent)}
+.momo ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px;line-height:1.45}
+.momo li small{display:block;color:var(--soft);font-size:12.5px}
+.mm-num{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mm-num b{font-size:17px;letter-spacing:.01em;white-space:nowrap}
+.mm-copy{border:0;border-radius:999px;padding:4px 12px;font:inherit;font-size:12.5px;font-weight:700;background:var(--chip);color:inherit;cursor:pointer}
+.mm-form{display:flex;gap:8px;flex-wrap:wrap}
+.mm-form input:not([type=radio]){flex:1 1 170px;width:auto;min-width:0;height:44px}
+.mm-form .btn{min-height:44px;padding:0 16px;font-size:15px;margin:0}
+.mm-wait{margin:0!important;font-size:14px!important;font-weight:600;color:var(--ink)!important}
+.mm-ko{margin:0!important;font-size:13.5px!important;color:#c0392b!important}
 .biz{padding-top:0}
 .missions{padding-top:0}
 .missions .head{align-items:flex-end}
@@ -905,14 +916,23 @@ en:{
 'q.h':f=>`Ask ${f} for a free quote`,'q.name':'Your name','q.need':'What you need','q.ex':x=>`E.g. ${x}`,'q.budget':c=>`Budget (${c})`,'q.when':'When?','when':['As soon as possible','This week','This month','No rush'],'q.send':'Send my request','q.thx':n=>`Thanks ${n}!`,'q.demo':(f,tel)=>`Demo: on the live site, ${f} would get your request and reply on WhatsApp at ${tel}.`,
 }};
 Object.assign(T.fr,{
-'the.free':'le freelance','o.prop':f=>`Proposition de ${f}`,'o.delayl':'Délai','o.amount':'Prestation','o.fee':'Frais de service (7 %)','o.total':'Total à payer',
+'mm.send':s=>`Envoyez <b>${s}</b> par Mobile Money au`,'mm.copy':'Copier','mm.copied':'Copié ✓',
+'mm.ref':'Entrez ci-dessous la référence (ID de transaction) reçue par SMS.','mm.refph':'Référence du SMS','mm.refl':'Référence de la transaction',
+'mm.done':"J'ai payé",'mm.e.ref':'Entrez la référence reçue par SMS (4 caractères au moins).',
+'mm.wait':r=>`⏳ Paiement envoyé (réf. ${r}). Azɔ̌ vérifie et confirme sous quelques heures.`,
+'mm.ko':r=>`Paiement non trouvé avec la référence ${r}. Vérifiez-la et renvoyez-la, ou écrivez-nous sur WhatsApp.`,
+'mm.safe':"Azɔ̌ garde l'argent jusqu'à ce que vous confirmiez la fin du travail, puis paie le freelance.",
+'mm.flwait':"Le client a envoyé le paiement. Azɔ̌ vérifie : attendez « Le client a payé ✓ » avant de commencer.",
+'mm.bwait':r=>`⏳ Paiement envoyé (réf. ${r}). Votre profil sera mis en avant dès que nous l'aurons vérifié.`,
+
+'the.free':'le freelance','o.prop':f=>`Proposition de ${f}`,'o.delayl':'Délai','o.amount':'Prestation','o.fee':'Frais de service (10 %)','o.total':'Total à payer',
 'o.pay':s=>`Payer ${s}`,'o.decline':'Refuser','o.safe':"Paiement sécurisé par FedaPay (Mobile Money ou carte). Azɔ̌ garde l'argent jusqu'à ce que vous confirmiez la fin du travail.",'o.test':'Mode test : aucun vrai paiement.',
 'o.paid':s=>`Payé : ${s} ✓`,'o.heldc':"Azɔ̌ garde l'argent jusqu'à la fin du travail. Le freelance voit votre paiement et peut commencer.",
 'o.deliv':f=>`${f} a terminé le travail`,'o.delivp':"Si tout est bon, confirmez : le freelance sera alors payé. En cas de souci, écrivez-nous avant de confirmer.",
 'o.release':'Confirmer, tout est bon','o.problem':'Signaler un problème','o.issue':r=>`Bonjour, j'ai un problème avec la commande ${r} sur Azɔ̌.`,
 'o.done':'Terminé ✓ Merci d’avoir utilisé Azɔ̌ !','o.refunded':'Paiement remboursé','o.payerr':"Le paiement n'a pas pu démarrer. Réessayez dans un instant.",
 'o.propose':'Proposer un prix','o.what':'Travail proposé','o.whatph':'Ex. : site vitrine de 5 pages','o.price':'Votre prix','o.delayph':'Ex. : 2 semaines',
-'o.calc':(tot,you)=>`Le client paiera ${tot} (7 % de frais de service compris). Vous recevrez ${you} (commission Azɔ̌ de 7 % déduite).`,'o.sendprop':'Envoyer la proposition','o.back':'Annuler',
+'o.calc':(tot,you)=>`Le client paiera ${tot} (10 % de frais de service compris). Vous recevrez ${you} (commission Azɔ̌ de 10 % déduite).`,'o.sendprop':'Envoyer la proposition','o.back':'Annuler',
 'o.e.what':'Décrivez le travail proposé.','o.e.amount':'Indiquez votre prix (100 FCFA minimum).','o.toohigh':'Le total ne peut pas dépasser 300 000 FCFA pour le moment.',
 'o.sent':s=>`Proposition envoyée : ${s}`,'o.waitpay':'En attente du paiement du client. Prévenez-le sur WhatsApp : votre proposition l’attend dans son espace Azɔ̌.','o.cancel':'Annuler la proposition',
 'o.clientpaid':'Le client a payé ✓','o.start':'Vous pouvez commencer le travail.','o.youget':'Vous recevrez','o.markdone':"J'ai terminé le travail",'o.waitconf':'En attente de la confirmation du client',
@@ -986,14 +1006,23 @@ Object.assign(T.fr,{
 'j.asme':e=>`Connecté avec ${e} : votre profil freelance sera lié à ce compte.`,'j.already':'Vous avez déjà un profil freelance. Suivez votre dossier et vos demandes dans votre espace.','ok.follow':'Suivre mon dossier'
 });
 Object.assign(T.en,{
-'the.free':'the freelancer','o.prop':f=>`Offer from ${f}`,'o.delayl':'Timeframe','o.amount':'Service','o.fee':'Service fee (7%)','o.total':'Total to pay',
+'mm.send':s=>`Send <b>${s}</b> by mobile money to`,'mm.copy':'Copy','mm.copied':'Copied ✓',
+'mm.ref':'Enter below the reference (transaction ID) you received by text message.','mm.refph':'Reference from the text','mm.refl':'Transaction reference',
+'mm.done':"I've paid",'mm.e.ref':'Enter the reference from the text message (at least 4 characters).',
+'mm.wait':r=>`⏳ Payment sent (ref. ${r}). Azɔ̌ is checking and will confirm within a few hours.`,
+'mm.ko':r=>`We couldn't find a payment with reference ${r}. Check it and send it again, or message us on WhatsApp.`,
+'mm.safe':'Azɔ̌ holds the money until you confirm the work is done, then pays the freelancer.',
+'mm.flwait':'The client has sent the payment. Azɔ̌ is checking: wait for "The client has paid ✓" before starting.',
+'mm.bwait':r=>`⏳ Payment sent (ref. ${r}). Your profile will be featured as soon as we've checked it.`,
+
+'the.free':'the freelancer','o.prop':f=>`Offer from ${f}`,'o.delayl':'Timeframe','o.amount':'Service','o.fee':'Service fee (10%)','o.total':'Total to pay',
 'o.pay':s=>`Pay ${s}`,'o.decline':'Decline','o.safe':'Secure payment by FedaPay (mobile money or card). Azɔ̌ holds the money until you confirm the work is done.','o.test':'Test mode: no real payment.',
 'o.paid':s=>`Paid: ${s} ✓`,'o.heldc':'Azɔ̌ holds the money until the work is done. The freelancer sees your payment and can start.',
 'o.deliv':f=>`${f} has finished the work`,'o.delivp':'If everything is fine, confirm: the freelancer then gets paid. If something is wrong, contact us before confirming.',
 'o.release':"Confirm, all good",'o.problem':'Report a problem','o.issue':r=>`Hello, I have a problem with order ${r} on Azɔ̌.`,
 'o.done':'Done ✓ Thank you for using Azɔ̌!','o.refunded':'Payment refunded','o.payerr':"The payment couldn't start. Please try again in a moment.",
 'o.propose':'Send a price','o.what':'Proposed work','o.whatph':'E.g. 5-page website','o.price':'Your price','o.delayph':'E.g. 2 weeks',
-'o.calc':(tot,you)=>`The client will pay ${tot} (7% service fee included). You will receive ${you} (after Azɔ̌'s 7% commission).`,'o.sendprop':'Send the offer','o.back':'Cancel',
+'o.calc':(tot,you)=>`The client will pay ${tot} (10% service fee included). You will receive ${you} (after Azɔ̌'s 10% commission).`,'o.sendprop':'Send the offer','o.back':'Cancel',
 'o.e.what':'Describe the proposed work.','o.e.amount':'Enter your price (100 FCFA minimum).','o.toohigh':'The total cannot exceed 300,000 FCFA for now.',
 'o.sent':s=>`Offer sent: ${s}`,'o.waitpay':'Waiting for the client to pay. Let them know on WhatsApp that your offer is waiting in their Azɔ̌ account.','o.cancel':'Cancel the offer',
 'o.clientpaid':'The client has paid ✓','o.start':'You can start the work.','o.youget':'You will receive','o.markdone':"I've finished the work",'o.waitconf':'Waiting for the client to confirm',
@@ -1192,25 +1221,33 @@ const api=async(action,data,token)=>{
   }catch(_){return {error:'net'};}
 };
 let CUR_OPEN=null,after=null,accTab='';
-/* paiements (FedaPay) : cachés au public tant que le mode n'est pas « live » ; en test, visibles avec ?paytest */
+/* paiements : « manual » = Mobile Money sur le numéro d'Azɔ̌ (vérifié à la main) ; « live » = FedaPay ; en test FedaPay, visibles avec ?paytest */
 let PAY='off';
+let MM={num:'+229 01 56 27 34 14',name:'Moubarak YACOUBOU',op:'MTN MoMo'};
 const SUPPORT='+2290156273414';
 const payTest=(()=>{try{if(/[?&]paytest(=|&|$)/.test(location.search))localStorage.setItem('azo-paytest','1');return localStorage.getItem('azo-paytest')==='1';}catch(_){return false;}})();
-const payOn=()=>PAY==='live'||(PAY==='sandbox'&&(payTest||!!(ME&&ME.admin)));
-const loadPay=async()=>{if(!sbc)return;try{const {data}=await sbc.from('app_settings').select('key,value').in('key',['payments','boost_price']);for(const r of data||[]){if(r.key==='payments')PAY=r.value||'off';if(r.key==='boost_price'&&Number(r.value)>=100)BOOST=Number(r.value);}}catch(_){}};
+const payOn=()=>PAY==='live'||PAY==='manual'||(PAY==='sandbox'&&(payTest||!!(ME&&ME.admin)));
+const loadPay=async()=>{if(!sbc)return;try{const {data}=await sbc.from('app_settings').select('key,value').in('key',['payments','boost_price','momo_number','momo_name','momo_op']);for(const r of data||[]){if(r.key==='payments')PAY=r.value||'off';if(r.key==='momo_number'&&r.value)MM.num=r.value;if(r.key==='momo_name'&&r.value)MM.name=r.value;if(r.key==='momo_op'&&r.value)MM.op=r.value;if(r.key==='boost_price'&&Number(r.value)>=100)BOOST=Number(r.value);}}catch(_){}};
 const MOMO=['MTN MoMo','Moov Money','Celtiis Cash','Orange Money','Wave','Free Money','T-Money','Autre'];
 const XO=n=>money(Number(n)||0,'XOF');
-const FEE=0.07; /* 7 % payés par le client + 7 % retenus sur le montant du freelance */
+const FEE=0.10; /* 10 % payés par le client + 10 % retenus sur le montant du freelance */
 let BOOST=3000;
 const netOf=o=>Number(o.payout??(o.amount-(o.fl_fee||0)));
 const dayL=d=>{const x=new Date(d).toLocaleDateString(lang==='en'?'en-GB':'fr-FR',{day:'numeric',month:'long'});return lang==='fr'?x.replace(/^1 /,'1er '):x;};
 const isFeat=d=>!!(d&&new Date(d)>new Date());
-const ORDER_COLS='orders(id,reference,title,delay,amount,fee,fl_fee,payout,total,status,provider_tx_id,payout_at)';
+const ORDER_COLS='orders(id,reference,title,delay,amount,fee,fl_fee,payout,total,status,provider_tx_id,payout_at,pay_ref,pay_claimed_at)';
 const orderOf=x=>(x.orders||[]).find(o=>o.status!=='cancelled')||null;
 const errNear=(el,msg)=>{const box=el.closest('.offer,.ob,.req,.boost');if(!box)return;let p=box.querySelector(':scope>.err');if(!p){p=document.createElement('p');p.className='err';box.append(p);}p.textContent=msg;};
+const mmLocal=n=>{const d=digits(n);return d.length===13&&d.startsWith('229')?d.slice(3):d;};
+const momoHow=(amount,attr)=>`<div class="momo"><ol><li>${t('mm.send',esc(XO(amount)))} <span class="mm-num"><b>${esc(MM.num)}</b><button class="mm-copy" type="button" data-copy="${esc(mmLocal(MM.num))}">${t('mm.copy')}</button></span><small>${esc(MM.op)} · ${esc(MM.name)}</small></li><li>${t('mm.ref')}</li></ol><form class="mm-form" ${attr} novalidate><input name="ref" maxlength="60" autocomplete="off" autocapitalize="characters" placeholder="${t('mm.refph')}" aria-label="${t('mm.refl')}"><button class="btn y" type="submit">${t('mm.done')}</button></form></div>`;
 const orderClient=x=>{
   const o=orderOf(x);if(!o||!x.freelancer_id)return '';
   const f=(x.freelancers?.display_name||'').split(' ')[0]||t('the.free');
+  if(o.status==='pending_payment'&&PAY==='manual'){
+    const top=`<b class="ob-h">${esc(t('o.prop',f))}</b><p>${esc(o.title||'')}${o.delay?` · ${esc(t('o.delayl'))} : ${esc(o.delay)}`:''}</p><div class="ob-sum"><span>${t('o.amount')}</span><b>${XO(o.amount)}</b><span>${t('o.fee')}</span><b>${XO(o.fee)}</b><span>${t('o.total')}</span><b class="big">${XO(o.total)}</b></div>`;
+    if(o.pay_claimed_at)return `<div class="ob">${top}<p class="mm-wait">${esc(t('mm.wait',o.pay_ref||''))}</p></div>`;
+    return `<div class="ob">${top}${o.pay_ref?`<p class="mm-ko">${esc(t('mm.ko',o.pay_ref))}</p>`:''}${momoHow(o.total,`data-claim="${esc(o.id)}"`)}<div class="row2 l"><button class="btn ghost" type="button" data-cancel="${esc(o.id)}">${t('o.decline')}</button></div><small class="ob-n">${t('mm.safe')}</small></div>`;
+  }
   if(o.status==='pending_payment')return `<div class="ob"><b class="ob-h">${esc(t('o.prop',f))}</b><p>${esc(o.title||'')}${o.delay?` · ${esc(t('o.delayl'))} : ${esc(o.delay)}`:''}</p><div class="ob-sum"><span>${t('o.amount')}</span><b>${XO(o.amount)}</b><span>${t('o.fee')}</span><b>${XO(o.fee)}</b><span>${t('o.total')}</span><b class="big">${XO(o.total)}</b></div><div class="row2 l"><button class="btn y" type="button" data-pay="${esc(o.id)}">${esc(t('o.pay',XO(o.total)))}</button>${o.provider_tx_id?'':`<button class="btn ghost" type="button" data-cancel="${esc(o.id)}">${t('o.decline')}</button>`}</div><small class="ob-n">${t('o.safe')}${PAY==='sandbox'?' '+t('o.test'):''}</small></div>`;
   if(o.status==='held'||o.status==='in_progress')return `<div class="ob good"><b class="ob-h">${esc(t('o.paid',XO(o.total)))}</b><p>${t('o.heldc')}</p></div>`;
   if(o.status==='delivered')return `<div class="ob"><b class="ob-h">${esc(t('o.deliv',f))}</b><p>${t('o.delivp')}</p><div class="row2 l"><button class="btn y" type="button" data-release="${esc(o.id)}">${t('o.release')}</button><a class="btn ghost" href="${esc(waLink(SUPPORT,t('o.issue',o.reference)))}" target="_blank" rel="noopener">${t('o.problem')}</a></div></div>`;
@@ -1221,7 +1258,7 @@ const orderClient=x=>{
 const orderFree=x=>{
   const o=orderOf(x);
   if(!o)return payOn()&&x.client_id&&ME.fl&&ME.fl.currency==='XOF'?`<div class="ob-prop"><button class="btn ghost" type="button" data-propose="${esc(x.id)}">${t('o.propose')}</button></div>`:'';
-  if(o.status==='pending_payment')return `<div class="ob"><b class="ob-h">${esc(t('o.sent',XO(o.amount)))}</b><p>${esc(o.title||'')}${o.delay?' · '+esc(o.delay):''}</p><small class="ob-n">${t('o.waitpay')}</small>${o.provider_tx_id?'':`<div class="row2 l"><button class="btn ghost" type="button" data-cancel="${esc(o.id)}">${t('o.cancel')}</button></div>`}</div>`;
+  if(o.status==='pending_payment')return `<div class="ob"><b class="ob-h">${esc(t('o.sent',XO(o.amount)))}</b><p>${esc(o.title||'')}${o.delay?' · '+esc(o.delay):''}</p><small class="ob-n">${t(o.pay_claimed_at?'mm.flwait':'o.waitpay')}</small>${o.provider_tx_id||o.pay_claimed_at?'':`<div class="row2 l"><button class="btn ghost" type="button" data-cancel="${esc(o.id)}">${t('o.cancel')}</button></div>`}</div>`;
   if(o.status==='held'||o.status==='in_progress')return `<div class="ob good"><b class="ob-h">${t('o.clientpaid')}</b><p>${t('o.start')} ${t('o.youget')} <b>${XO(netOf(o))}</b>.</p><div class="row2 l"><button class="btn y" type="button" data-delivered="${esc(o.id)}">${t('o.markdone')}</button></div></div>`;
   if(o.status==='delivered')return `<div class="ob"><b class="ob-h">${t('o.waitconf')}</b><p>${t('o.youget')} <b>${XO(netOf(o))}</b>.</p></div>`;
   if(o.status==='released')return `<div class="ob good"><b class="ob-h">${esc(o.payout_at?t('o.paidout',XO(netOf(o))):t('o.payout',XO(netOf(o))))}</b>${!o.payout_at&&!(ME.payout&&ME.payout.number)?`<p>${t('o.addmomo')}</p>`:''}</div>`;
@@ -1241,9 +1278,21 @@ const proposeGo=async f=>{
   sbc.from('quote_requests').update({status:'answered'}).eq('id',f.dataset.qid).then(()=>{});
   accBody();
 };
+const claimGo=async f=>{
+  const b=f.querySelector('button[type=submit]'),ref=(f.elements.ref.value||'').trim();
+  if(ref.length<4){errNear(b,t('mm.e.ref'));f.elements.ref.focus();return;}
+  busy(b,true);
+  const {error}=f.dataset.claim?await sbc.rpc('claim_payment',{p_order:f.dataset.claim,p_ref:ref}):await sbc.rpc('claim_boost',{p_ref:ref});
+  if(error){busy(b,false);errNear(b,t('e.send'));return;}
+  if(f.dataset.claim){accBody();return;}
+  await loadMe();accountView(accTab);
+};
+const copyTxt=(v,b)=>{const done=()=>{const o=b.textContent;b.textContent=t('mm.copied');setTimeout(()=>{b.textContent=o;},1600);};
+  const old=()=>{try{const ta=document.createElement('textarea');ta.value=v;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done();}catch(_){}};
+  try{navigator.clipboard.writeText(v).then(done,old);}catch(_){old();}};
 const orderRpc=async(b,fn,id)=>{busy(b,true);const {error}=await sbc.rpc(fn,{p_order:id});if(error){busy(b,false);errNear(b,t('e.send'));return;}accBody();};
 const payGo=async b=>{busy(b,true);const out=await api('pay-start',{order_id:b.dataset.pay},await token());if(out.paid){accBody();return;}if(!out.url){busy(b,false);errNear(b,t('o.payerr'));return;}location.href=out.url;};
-const boostGo=async b=>{busy(b,true);const out=await api('boost-start',{},await token());if(out.paid){if(ME&&ME.fl)ME.fl.featured_until=out.until;loadLive();accountView(accTab);return;}if(!out.url){busy(b,false);errNear(b,t('o.payerr'));return;}location.href=out.url;};
+const boostGo=async b=>{if(PAY==='manual'){const box=b.closest('.boost'),r=box&&box.querySelector('.row2');if(r){r.outerHTML=momoHow(BOOST,'data-claimb');const i=box.querySelector('.mm-form input');if(i)i.focus();}return;}busy(b,true);const out=await api('boost-start',{},await token());if(out.paid){if(ME&&ME.fl)ME.fl.featured_until=out.until;loadLive();accountView(accTab);return;}if(!out.url){busy(b,false);errNear(b,t('o.payerr'));return;}location.href=out.url;};
 const backFromPay=async()=>{
   let q;try{q=new URLSearchParams(location.search);}catch(_){return;}
   const tx=q.get('id');if(!tx||!q.has('status')||!/^\d{1,20}$/.test(tx))return;
@@ -1433,8 +1482,10 @@ const statusHTML=()=>{
 const boostHTML=()=>{
   const f=ME.fl;if(!f||f.status!=='verified')return '';
   const on=isFeat(f.featured_until);
+  const bp=ME.bpend;
+  if(PAY==='manual'&&bp&&bp.pay_claimed_at)return `<div class="boost"><b>${esc(on?t('b.on',dayL(f.featured_until)):t('b.h'))}</b><p class="mm-wait">${esc(t('mm.bwait',bp.pay_ref||''))}</p></div>`;
   const act=payOn()?`<button class="btn y" type="button" data-boost>${esc(t(on?'b.extend':'b.pay',XO(BOOST)))}</button>`:`<a class="btn y" href="${esc(waLink(SUPPORT,t('b.wa',f.display_name||ME.name,XO(BOOST))))}" target="_blank" rel="noopener">${t('b.ask')}</a>`;
-  return `<div class="boost"><b>${esc(on?t('b.on',dayL(f.featured_until)):t('b.h'))}</b><p>${esc(on?t('b.onp'):t('b.p',XO(BOOST)))}</p><div class="row2 l">${act}</div>${payOn()&&PAY==='sandbox'?`<small class="ob-n">${t('o.test')}</small>`:''}</div>`;
+  return `<div class="boost"><b>${esc(on?t('b.on',dayL(f.featured_until)):t('b.h'))}</b><p>${esc(on?t('b.onp'):t('b.p',XO(BOOST)))}</p>${PAY==='manual'&&bp&&bp.pay_ref?`<p class="mm-ko">${esc(t('mm.ko',bp.pay_ref))}</p>`:''}<div class="row2 l">${act}</div>${payOn()&&PAY==='sandbox'?`<small class="ob-n">${t('o.test')}</small>`:''}</div>`;
 };
 const accountView=tabSel=>{
   if(!ME){authView('login');return;}
@@ -1560,6 +1611,7 @@ dlg.addEventListener('click',e=>{
   if((b=x.closest('[data-auth]'))){if(!after&&CUR_OPEN&&CUR_OPEN.kind==='profile'){const i=CUR_OPEN.i;after=()=>open(i);}authView(b.dataset.auth,CUR_OPEN&&CUR_OPEN.kind==='profile'?'q.login2':'');return;}
   if((b=x.closest('[data-tab]'))){accTab=b.dataset.tab;dlg.querySelectorAll('.acctabs button').forEach(z=>z.setAttribute('aria-pressed',String(z===b)));accBody();return;}
   if((b=x.closest('[data-answer]'))){const id=b.dataset.answer;sbc.from('quote_requests').update({status:'answered'}).eq('id',id).then(({error})=>{if(!error){const c=b.closest('.req')?.querySelector('.chip');if(c){c.className='chip s-answered';c.textContent=t('si.answered');}}});return;}
+  if((b=x.closest('[data-copy]'))){copyTxt(b.dataset.copy,b);return;}
   if((b=x.closest('[data-pay]'))){payGo(b);return;}
   if((b=x.closest('[data-boost]'))){boostGo(b);return;}
   if((b=x.closest('[data-accept]'))){missionRpc(b,'accept_offer',{p_offer:b.dataset.accept},t('m.confirm',b.dataset.name||''));return;}
@@ -1576,7 +1628,7 @@ dlg.addEventListener('click',e=>{
   if(x.closest('[data-logout]')){logout();return;}
   if(x.closest('[data-close]')){shut();}
 });
-dlg.addEventListener('submit',e=>{const f=e.target.closest('.pform');if(!f)return;e.preventDefault();proposeGo(f);});
+dlg.addEventListener('submit',e=>{const m=e.target.closest('.mm-form');if(m){e.preventDefault();claimGo(m);return;}const f=e.target.closest('.pform');if(!f)return;e.preventDefault();proposeGo(f);});
 dlg.addEventListener('input',e=>{const f=e.target.closest('.pform');if(!f||e.target.name!=='amount')return;const a=Number(digits(e.target.value))||0;f.querySelector('[data-calc]').textContent=a?t('o.calc',XO(a+Math.round(a*FEE)),XO(a-Math.round(a*FEE))):'';});
 dlg.addEventListener('keydown',e=>{if(e.target.id==='gal'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();galGo(e.key==='ArrowLeft'?-1:1);}});
 let y0=null,dy=0;
@@ -1614,11 +1666,12 @@ const loadMe=async()=>{
     const {data:{session}}=await sbc.auth.getSession();
     if(!session){ME=null;renderAcc();return;}
     const uid=session.user.id;
-    const [pr,fl,pv]=await Promise.all([
+    const [pr,fl,pv,bq]=await Promise.all([
       sbc.from('profiles').select('full_name,whatsapp,country,is_admin').eq('id',uid).maybeSingle(),
       sbc.from('freelancers').select('id,status,display_name,title,category_id,bio,price_amount,price_unit,currency,skills,city,country,available_from,featured_until').eq('id',uid).maybeSingle(),
-      sbc.from('freelancer_private').select('payout_method,payout_number').eq('freelancer_id',uid).maybeSingle()]);
-    ME={id:uid,email:session.user.email||'',name:pr.data?.full_name||'',tel:pr.data?.whatsapp||'',country:pr.data?.country||'',admin:!!pr.data?.is_admin,fl:fl.data||null,payout:pv.data?{method:pv.data.payout_method,number:pv.data.payout_number}:null};
+      sbc.from('freelancer_private').select('payout_method,payout_number').eq('freelancer_id',uid).maybeSingle(),
+      sbc.from('boosts').select('pay_ref,pay_claimed_at').eq('freelancer_id',uid).eq('status','pending_payment').eq('provider','momo_manual').order('created_at',{ascending:false}).limit(1)]);
+    ME={id:uid,email:session.user.email||'',name:pr.data?.full_name||'',tel:pr.data?.whatsapp||'',country:pr.data?.country||'',admin:!!pr.data?.is_admin,fl:fl.data||null,payout:pv.data?{method:pv.data.payout_method,number:pv.data.payout_number}:null,bpend:(bq&&bq.data&&bq.data[0])||null};
   }catch(_){ME=null;}
   renderAcc();
 };

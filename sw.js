@@ -2,7 +2,7 @@
 // Pages : réseau d'abord, sans cache du navigateur (dernière version tout de suite), copie locale si hors ligne.
 // Fichiers fixes (bibliothèque, icônes) : copie locale d'abord.
 // Les appels à la base de données (Supabase) ne passent jamais par le cache.
-const V = 'azo-v16';
+const V = 'azo-v17';
 const SHELL = ['./', './index.html', './admin.html', './supabase.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
