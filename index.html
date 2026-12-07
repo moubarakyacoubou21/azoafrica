@@ -464,31 +464,34 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .wb .lnk{color:#fff;opacity:.9;justify-self:center;margin-top:4px;font-size:15px}
 html.wopen,html.wopen body{overflow:hidden}
 .splash{display:none}
-html.sp-on .splash{display:grid;position:fixed;inset:0;z-index:80;place-items:center;color:#fff;background:#b3361b;overflow:hidden;transition:opacity .45s ease}
-.sp-glow{position:absolute;inset:0;opacity:0;background:radial-gradient(120% 70% at 85% 0%,rgb(244 194 13/.32),transparent 60%),radial-gradient(90% 60% at 0% 100%,rgb(10 122 69/.38),transparent 60%);animation:spFade 1s .5s ease-out forwards}
-.splash.out{opacity:0;pointer-events:none}
-.sp-in{position:relative;display:flex;align-items:center;transition:transform .45s cubic-bezier(.4,0,.2,1)}
-.splash.out .sp-in{transform:scale(1.08)}
-.sp-m{position:relative;flex:none;width:96px;height:96px}
-.sp-sh{width:100%;height:100%;filter:drop-shadow(0 12px 24px rgb(0 0 0/.3))}
-.sp-mark{display:block;width:100%;height:100%;animation:spSpin 1s .15s both}
-.sp-mark .gl{opacity:0;transform:skewX(-20deg);animation:spGlint .6s 1.15s ease-in-out}
-.sp-ring{position:absolute;inset:0;border-radius:28%;border:3px solid #ffe066;opacity:0;animation:spRing .8s .82s cubic-bezier(.2,.7,.3,1) forwards}
-.sp-ring.r2{animation-delay:.98s;border-color:rgb(255 255 255/.7)}
-.splash .sp-word{display:block;width:0;margin-right:-.6em;font-size:56px;clip-path:inset(-60% 0 -60% 0);animation:spWord .7s 1s cubic-bezier(.2,.8,.2,1) forwards}
-.sp-word>span{display:inline-block;white-space:nowrap;padding:0 .6em 0 14px;opacity:.2;transform:translateX(-22px);animation:spWordIn .7s 1s cubic-bezier(.2,.8,.2,1) forwards}
-.splash .ck path{stroke-dasharray:1;stroke-dashoffset:1;animation:spDraw .35s 1.4s ease-out forwards}
-.splash .logo svg.sp-star{position:absolute;right:-.5em;top:-.5em;width:.4em;height:.4em;fill:#ffe066;filter:none;transform:scale(0);animation:spStar .8s 1.55s ease-out forwards}
-@keyframes spSpin{0%{transform:none;animation-timing-function:cubic-bezier(.4,0,.6,1)}20%{transform:scale(.82) rotate(-14deg);animation-timing-function:cubic-bezier(.3,0,.2,1)}72%{transform:scale(1.1) rotate(368deg);animation-timing-function:ease-in-out}100%{transform:rotate(360deg)}}
-@keyframes spRing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+html.sp-on .splash{display:grid;position:fixed;inset:0;z-index:80;place-items:center;color:#fff;background:#b3361b}
+.splash::after{content:"";position:absolute;left:0;right:0;top:100%;height:20px;background:repeating-linear-gradient(90deg,#f4c20d 0 22px,#0a7a45 22px 44px,#1a1412 44px 66px,#f4ede7 66px 88px);box-shadow:0 8px 22px rgb(0 0 0/.35)}
+.splash.out{transform:translateY(calc(-100% - 24px));transition:transform .65s cubic-bezier(.7,0,.25,1);pointer-events:none}
+.sp-in{display:grid;justify-items:center;gap:22px}
+.sp-m{position:relative;width:96px;height:96px;filter:drop-shadow(0 12px 24px rgb(0 0 0/.3))}
+.sp-quilt{position:absolute;inset:0;animation:spSnap .3s 1s ease-in-out}
+.sp-pt{position:absolute;width:46px;height:46px;animation:spPtIn .7s var(--d) cubic-bezier(.2,.9,.3,1.12) both,spOut .2s 1.5s linear forwards}
+.sp-pt::before{content:"";position:absolute;inset:5px;border:1.6px dashed rgb(255 255 255/.75);border-radius:inherit}
+.sp-pt.w::before{border-color:rgb(26 20 18/.45)}
+.sp-pt i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;background:var(--m);border-radius:var(--mr,50%);transform:rotate(45deg)}
+.sp-mark{position:relative;display:block;width:96px;height:96px;overflow:visible;clip-path:circle(0% at 50% 50%);animation:spReveal .5s 1.12s cubic-bezier(.3,0,.2,1) forwards}
+.sp-mark .sew{stroke-dasharray:1 2;stroke-dashoffset:1;animation:spDraw .6s 1.4s linear forwards}
+.sp-mark .arc{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;animation:spDraw .42s 1.6s cubic-bezier(.4,0,.2,1) forwards}
+.sp-mark .chk{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;transform-box:fill-box;transform-origin:30% 70%;animation:spDraw .22s 1.98s ease-out forwards,spPop .35s 2.18s ease-out}
+.sp-mark .gl{opacity:0;transform:skewX(-20deg);animation:spGlint .6s 2.2s ease-in-out}
+.splash .sp-word{font-size:56px;gap:0}
+.sp-l{display:inline-block;opacity:0;animation:spDrop .55s var(--d) cubic-bezier(.3,1.55,.5,1) forwards}
+.splash .ck path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;animation:spDraw .25s 2.5s ease-out forwards}
+@keyframes spSnap{50%{transform:scale(.88)}}
+@keyframes spPtIn{from{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.7);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
+@keyframes spOut{to{opacity:0}}
+@keyframes spReveal{to{clip-path:circle(75% at 50% 50%)}}
+@keyframes spDraw{from{opacity:1;stroke-dashoffset:1}to{opacity:1;stroke-dashoffset:0}}
+@keyframes spPop{45%{transform:scale(1.3)}}
 @keyframes spGlint{0%{opacity:.55;transform:skewX(-20deg)}100%{opacity:.55;transform:translateX(56px) skewX(-20deg)}}
-@keyframes spWord{to{width:var(--ww,2.7em)}}
-@keyframes spWordIn{to{opacity:1;transform:none}}
-@keyframes spDraw{to{stroke-dashoffset:0}}
-@keyframes spStar{0%{transform:scale(0) rotate(-90deg)}45%{transform:scale(1.2) rotate(10deg)}100%{transform:scale(0) rotate(60deg)}}
-@keyframes spFade{to{opacity:1}}
+@keyframes spDrop{from{opacity:0;transform:translateY(-30px) rotate(-14deg)}to{opacity:1;transform:none}}
 .wnote{margin-top:6px;font-size:14px;color:#f8ddd4}
-@media (prefers-reduced-motion:reduce){.sp-mark,.sp-mark .gl,.sp-ring,.sp-glow,.splash .sp-word,.sp-word>span,.splash .ck path,.splash .logo svg.sp-star{animation-duration:.01s;animation-delay:0s}}
+@media (prefers-reduced-motion:reduce){.sp-pt,.sp-quilt,.sp-mark,.sp-mark .sew,.sp-mark .arc,.sp-mark .chk,.sp-mark .gl,.sp-l,.splash .ck path{animation-duration:.01s;animation-delay:0s}}
 .top .logo{flex:none;white-space:nowrap}
 @media(max-width:600px){
   .langsw{padding:0;border:0;background:none}
@@ -596,13 +599,11 @@ html.sp-on .splash{display:grid;position:fixed;inset:0;z-index:80;place-items:ce
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Z"/></symbol><symbol id="mark" viewBox="0 0 32 32"><defs><linearGradient id="mkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f29a0c"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#mkg)"/><rect x="1.5" y="1.2" width="29" height="14" rx="8" fill="#fff" opacity=".2"/><path d="M10.94 15.76A6.6 6.6 0 1 1 10.94 24.24" fill="none" stroke="#1a1412" stroke-width="4.2" stroke-linecap="round"/><path d="M11.6 7l3.2 3.1 5.8-5.9" fill="none" stroke="#0a7a45" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
 <div class="splash" id="splash" aria-hidden="true">
-  <i class="sp-glow"></i>
   <div class="sp-in">
-    <div class="sp-m"><i class="sp-ring"></i><i class="sp-ring r2"></i><div class="sp-sh"><svg class="sp-mark" viewBox="0 0 32 32"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f29a0c"/></linearGradient><clipPath id="spc"><rect width="32" height="32" rx="9"/></clipPath></defs><rect width="32" height="32" rx="9" fill="url(#spg)"/><rect x="1.5" y="1.2" width="29" height="14" rx="8" fill="#fff" opacity=".2"/><path d="M10.94 15.76A6.6 6.6 0 1 1 10.94 24.24" fill="none" stroke="#1a1412" stroke-width="4.2" stroke-linecap="round"/><path d="M11.6 7l3.2 3.1 5.8-5.9" fill="none" stroke="#0a7a45" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#spc)"><rect class="gl" x="-7" y="-8" width="6" height="48" fill="#fff"/></g></svg></div></div>
-    <div class="logo sp-word"><span>az<b>ɔ<svg class="ck" viewBox="0 0 12 8"><path pathLength="1" d="M1.6 4.2l3 2.6L10.4 1.2"/></svg><svg class="sp-star" viewBox="0 0 24 24"><path d="M12 0c.9 6.6 4.5 10.6 12 12-7.5 1.4-11.1 5.4-12 12-.9-6.6-4.5-10.6-12-12 7.5-1.4 11.1-5.4 12-12Z"/></svg></b></span></div>
+    <div class="sp-m"><div class="sp-quilt"><div class="sp-pt" style="left:0;top:0;background:#f4c20d;border-radius:26px 4px 4px 4px;--x:-240px;--y:-470px;--r:-140deg;--d:.10s"><i style="--m:#1a1412"></i></div><div class="sp-pt" style="left:50px;top:0;background:#0a7a45;border-radius:4px 26px 4px 4px;--x:250px;--y:-430px;--r:150deg;--d:.20s"><i style="--m:#f4ede7;--mr:2px"></i></div><div class="sp-pt" style="left:0;top:50px;background:#1a1412;border-radius:4px 4px 4px 26px;--x:-230px;--y:450px;--r:120deg;--d:.30s"><i style="--m:#f4c20d;--mr:2px"></i></div><div class="sp-pt w" style="left:50px;top:50px;background:#f4ede7;border-radius:4px 4px 26px 4px;--x:240px;--y:470px;--r:-150deg;--d:.40s"><i style="--m:#b3361b"></i></div></div><svg class="sp-mark" viewBox="0 0 32 32"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f29a0c"/></linearGradient><clipPath id="spc"><rect width="32" height="32" rx="9"/></clipPath><mask id="spm" maskUnits="userSpaceOnUse" x="-2" y="-2" width="36" height="36"><rect class="sew" x="2.6" y="2.6" width="26.8" height="26.8" rx="6.6" fill="none" stroke="#fff" stroke-width="2.4" pathLength="1"/></mask></defs><rect width="32" height="32" rx="9" fill="url(#spg)"/><rect x="1.5" y="1.2" width="29" height="14" rx="8" fill="#fff" opacity=".2"/><rect x="2.6" y="2.6" width="26.8" height="26.8" rx="6.6" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width=".7" stroke-dasharray="1.4 1.1" mask="url(#spm)"/><path class="arc" pathLength="1" d="M10.94 15.76A6.6 6.6 0 1 1 10.94 24.24" fill="none" stroke="#1a1412" stroke-width="4.2" stroke-linecap="round"/><path class="chk" pathLength="1" d="M11.6 7l3.2 3.1 5.8-5.9" fill="none" stroke="#0a7a45" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#spc)"><rect class="gl" x="-7" y="-8" width="6" height="48" fill="#fff"/></g></svg></div>
+    <div class="logo sp-word"><span class="sp-l" style="--d:2.05s">a</span><span class="sp-l" style="--d:2.14s">z</span><b class="sp-l" style="--d:2.23s">ɔ<svg class="ck" viewBox="0 0 12 8"><path pathLength="1" d="M1.6 4.2l3 2.6L10.4 1.2"/></svg></b></div>
   </div>
 </div>
-<script>(function(){var w=document.querySelector('.sp-word'),s=w&&w.firstElementChild;if(!s)return;function m(){if(s.offsetWidth)w.style.setProperty('--ww',s.offsetWidth+'px')}m();try{document.fonts.ready.then(m)}catch(e){}w.addEventListener('animationend',function(e){if(e.animationName==='spWord'){w.style.animation='none';w.style.width='auto'}})})()</script>
 
 <div class="welcome" id="welcome" hidden>
   <div class="wc">
@@ -1774,8 +1775,8 @@ loadMissions();
   syncWelcome();
   if(h.classList.contains('sp-on'))setTimeout(()=>{
     $('#splash').classList.add('out');try{sessionStorage.setItem('azo-s','1');}catch(_){}
-    setTimeout(()=>h.classList.remove('sp-on'),500);
-  },2050);
+    setTimeout(()=>h.classList.remove('sp-on'),700);
+  },2750);
 })();
 if(sbc)sbc.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')loadMissions();if(ev==='SIGNED_OUT'&&ME){ME=null;renderAcc();}});
 }
