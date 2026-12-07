@@ -158,7 +158,7 @@ async function load(){
     sbc.from('boosts').select('id,reference,amount,days,provider,paid_at,freelancers(display_name)').eq('status','paid').order('paid_at',{ascending:false}).limit(200),
     sbc.from('app_settings').select('value').eq('key','boost_price').maybeSingle(),
     sbc.from('orders').select('*,freelancers(display_name,profiles(whatsapp)),client:profiles!orders_client_id_fkey(full_name,whatsapp)').eq('status','pending_payment').not('pay_claimed_at','is',null).order('pay_claimed_at',{ascending:true}).limit(100),
-    sbc.from('boosts').select('id,reference,amount,days,pay_ref,pay_claimed_at,freelancers(display_name,profiles(whatsapp))').eq('status','pending_payment').not('pay_claimed_at','is',null).order('pay_claimed_at',{ascending:true}).limit(100)
+    sbc.from('boosts').select('id,reference,amount,days,pay_ref,pay_claimed_at,payment_method,freelancers(display_name,profiles(whatsapp))').eq('status','pending_payment').not('pay_claimed_at','is',null).order('pay_claimed_at',{ascending:true}).limit(100)
   ]);
   if(f.error||q.error||h.error||o.error||b.error||c.error||bc.error){$('#list').innerHTML='<div class="empty">Impossible de charger les données. Réessayez.</div>';return;}
   rows=f.data;quotes=q.data;helps=h.data;orders=o.data;boosts=b.data;claims=c.data;bclaims=bc.data;if(Number(s.data?.value)>=100)boostPrice=Number(s.data.value);
@@ -229,15 +229,17 @@ function ocard(o){
 <div class="grid"><div><span>Payé par le client</span>${esc(money(o.total,o.currency))}</div><div><span>Votre commission (frais client + part freelance)</span>${esc(money(Number(o.fee)+Number(o.fl_fee||0),o.currency))}</div><div><span>À reverser au freelance</span><b>${esc(money(o.payout??o.amount,o.currency))}</b></div><div><span>Mobile Money du freelance</span>${pv&&pv.payout_number?esc((pv.payout_method||'')+' '+pv.payout_number):'<em>Non renseigné : demandez-le-lui sur WhatsApp</em>'}</div></div>
 ${acts?`<div class="acts">${acts}</div>`:''}<p class="muted" style="margin:0">${note}</p></article>`;
 }
+const OPN={mtn:'MTN MoMo',moov:'Moov Money',celtiis:'Celtiis Cash'};
+const opOf=m=>OPN[String(m||'').split(':')[1]]||'Mobile Money';
 function ccard(o){
   const f=o.freelancers||{};const c=o.client||{};
-  return `<article class="card"><div><h3>À vérifier : ${esc(money(o.total,o.currency))} reçus ? <span class="pill">Paiement déclaré</span></h3><div class="meta"><span>Référence du SMS : <b>${esc(o.pay_ref||'—')}</b></span><span>Déclaré le ${esc(date(o.pay_claimed_at))}</span><span>Client : ${esc(c.full_name||'—')}${c.whatsapp?` · <a class="wa" href="${esc(wa(c.whatsapp))}" target="_blank" rel="noopener">${esc(c.whatsapp)}</a>`:''}</span><span>${esc(o.reference)} · ${esc(o.title||'')} · Freelance : ${esc(f.display_name||'—')}</span></div></div>
+  return `<article class="card"><div><h3>À vérifier : ${esc(money(o.total,o.currency))} reçus ? <span class="pill">Paiement déclaré</span></h3><div class="meta"><span>Référence du SMS : <b>${esc(o.pay_ref||'—')}</b></span><span>Réseau : ${esc(opOf(o.payment_method))}</span><span>Déclaré le ${esc(date(o.pay_claimed_at))}</span><span>Client : ${esc(c.full_name||'—')}${c.whatsapp?` · <a class="wa" href="${esc(wa(c.whatsapp))}" target="_blank" rel="noopener">${esc(c.whatsapp)}</a>`:''}</span><span>${esc(o.reference)} · ${esc(o.title||'')} · Freelance : ${esc(f.display_name||'—')}</span></div></div>
 <div class="acts"><button class="btn ok" type="button" data-act="pay-ok" data-id="${o.id}">Argent reçu ✓</button><button class="btn ko" type="button" data-act="pay-ko" data-id="${o.id}">Pas reçu</button></div>
-<p class="muted" style="margin:0">Vérifiez dans vos SMS Mobile Money que vous avez bien reçu ${esc(money(o.total,o.currency))} avec cette référence. « Argent reçu » prévient le freelance qu'il peut commencer.</p></article>`;
+<p class="muted" style="margin:0">Vérifiez dans vos SMS ${esc(opOf(o.payment_method))} que vous avez bien reçu ${esc(money(o.total,o.currency))} avec cette référence. « Argent reçu » prévient le freelance qu'il peut commencer.</p></article>`;
 }
 function bccard(x){
   const f=x.freelancers||{};const tel=f.profiles?.whatsapp||'';
-  return `<article class="card"><div><h3>À vérifier : ${esc(money(x.amount,'XOF'))} reçus ? <span class="pill">Mise en avant</span></h3><div class="meta"><span>Référence du SMS : <b>${esc(x.pay_ref||'—')}</b></span><span>Déclaré le ${esc(date(x.pay_claimed_at))}</span><span>Freelance : ${esc(f.display_name||'—')}${tel?` · <a class="wa" href="${esc(wa(tel))}" target="_blank" rel="noopener">${esc(tel)}</a>`:''}</span></div></div>
+  return `<article class="card"><div><h3>À vérifier : ${esc(money(x.amount,'XOF'))} reçus ? <span class="pill">Mise en avant</span></h3><div class="meta"><span>Référence du SMS : <b>${esc(x.pay_ref||'—')}</b></span><span>Réseau : ${esc(opOf(x.payment_method))}</span><span>Déclaré le ${esc(date(x.pay_claimed_at))}</span><span>Freelance : ${esc(f.display_name||'—')}${tel?` · <a class="wa" href="${esc(wa(tel))}" target="_blank" rel="noopener">${esc(tel)}</a>`:''}</span></div></div>
 <div class="acts"><button class="btn ok" type="button" data-act="boost-ok" data-id="${x.id}">Argent reçu ✓</button><button class="btn ko" type="button" data-act="boost-ko" data-id="${x.id}">Pas reçu</button></div>
 <p class="muted" style="margin:0">« Argent reçu » met le profil en avant pendant ${esc(x.days)} jours.</p></article>`;
 }
@@ -249,7 +251,7 @@ function paySummary(){
   return `<article class="card"><h3>Vos gains</h3>
 <div class="sum"><div><span>Commissions (missions terminées)</span><b>${esc(money(com,'XOF'))}</b></div><div><span>Mises en avant</span><b>${esc(money(bst,'XOF'))}</b></div><div><span>${fed?`Total, moins frais FedaPay estimés (${esc(money(fed,'XOF'))})`:'Total'}</span><b>${esc(money(com+bst-fed,'XOF'))}</b></div></div>
 <form class="row" id="f-price"><label>Prix de la mise en avant (30 jours, FCFA)<input id="b-price" inputmode="numeric" value="${esc(boostPrice)}"></label><button class="btn ghost" type="submit">Enregistrer</button></form>
-<p class="muted" style="margin:0">Sur chaque mission : 10 % payés par le client + 10 % retenus sur le montant du freelance. Les clients paient sur votre Mobile Money ; plus tard, FedaPay (environ 1,8 % de frais).</p></article>`;
+<p class="muted" style="margin:0">Sur chaque mission : 5 % payés par le client + 10 % retenus sur le montant du freelance. Les clients paient sur votre Mobile Money ; plus tard, FedaPay (environ 1,8 % de frais).</p></article>`;
 }
 function bcard(x){
   return `<div class="mini"><b>${esc(x.reference)}</b><span>Mise en avant ${esc(x.days)} jours · ${esc(x.freelancers?.display_name||'—')}</span><span>${esc(money(x.amount,'XOF'))}</span><span>${esc(x.provider==='fedapay'?'Payé via FedaPay':x.provider==='momo_manual'?'Payé par Mobile Money':'Payé en direct')} · ${esc(date(x.paid_at))}</span></div>`;
