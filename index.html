@@ -30,21 +30,23 @@
 <meta name="description" content="Azɔ̌ : trouvez des freelances vérifiés partout en Afrique. Find verified African freelancers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@115,800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@800&text=%C9%94%CC%8C%C6%86%C9%9B%E1%BA%B8%E1%BA%B9%E1%BB%8C%E1%BB%8D%CC%80%CC%81%C3%A0%C3%A1&display=swap">
 <style>
 /* VOICE occasion: a whole marketplace website, warm and confident, made in Benin, with iPhone-like motion
    IDEA an Abomey appliqué hanging: flat cut-cloth figures stitched onto coloured squares, handled like an iOS app
    PICTURE a patchwork of nine appliqué tiles, one per trade, which pops in and doubles as the category filter
    COLOUR terre-de-barre red ground, flag green and yellow, black and white cloth, indigo; white below
-   TYPE Archivo expanded 800 for titles, Archivo for text, Noto Sans for ɔ̌
+   TYPE Poppins for titles and text, Archivo expanded 800 for the azɔ̌ wordmark only, Noto Sans for ɔ̌
    LAYOUT laptop: title, search, then a nine-tile band full width; phone: 3x3 patchwork, profiles open as bottom sheets */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#15110f);--ink:light-dark(#1a1412,#f4ede7);--soft:light-dark(#62544d,#bcafa7);--card:light-dark(#fff,#1f1915);--line:light-dark(#e9e0d9,#3a302b);--chip:light-dark(rgb(120 80 60/.09),rgb(255 255 255/.08));--glass:light-dark(rgb(255 255 255/.58),rgb(34 27 23/.58));--rim:light-dark(rgb(255 255 255/.85),rgb(255 255 255/.1));--blur:blur(22px) saturate(170%);--on:light-dark(#fff,#4a3d37);--earth:light-dark(#b3361b,#4a160b);--earth2:light-dark(#8c2711,#2a0b05);--leaf:light-dark(#0a7a45,#0b3a25);--foot:light-dark(#1a1412,#0c0908);--yellow:#f4c20d;--black:#1a1412;--spring:cubic-bezier(.2,.9,.3,1.25);--ease:cubic-bezier(.2,.8,.2,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.logo{font-family:Archivo,"Noto Sans",system-ui,sans-serif;font-stretch:115%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,"Noto Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em;line-height:1.12;margin:0;text-wrap:balance}
+.logo{font-family:Archivo,"Noto Sans",system-ui,sans-serif;font-stretch:115%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
 a{color:inherit}
 .band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
@@ -105,7 +107,7 @@ h2{font-size:clamp(28px,3.6vw,42px)}
 .card{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--rim);box-shadow:0 10px 30px rgb(60 30 10/.07);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;animation:rise .5s var(--ease) backwards;animation-delay:calc(var(--n) * 45ms);transition:transform .3s var(--ease),box-shadow .3s}
 .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgb(60 30 10/.14)}
 .who{display:flex;gap:12px;align-items:center}
-.av{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;font-stretch:115%}
+.av{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:19px}
 .name{font-weight:800;font-size:17px;line-height:1.25}
 .job{color:var(--soft);font-size:15px}
 .ver{display:inline-block;font-size:13px;font-weight:700;color:#0a7a45;white-space:nowrap}
@@ -349,7 +351,7 @@ label.opt,label.chk{display:flex;gap:12px;align-items:flex-start;font-size:15px;
 @keyframes beat{50%{transform:translateY(-2px) scaleY(.97)}}
 @keyframes note{0%{opacity:0;transform:translateY(8px)}20%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
 .greet{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 12px;min-height:1.2em;animation:rise .7s var(--ease) backwards}
-.greet .word{display:inline-block;font-family:Archivo,"Noto Sans",system-ui,sans-serif;font-stretch:115%;font-weight:800;letter-spacing:-.02em;font-size:clamp(26px,3.4vw,38px);line-height:1.1;color:var(--yellow)}
+.greet .word{display:inline-block;font-family:Poppins,"Noto Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em;font-size:clamp(26px,3.4vw,38px);line-height:1.1;color:var(--yellow)}
 .greet .word.in{animation:wordin .55s var(--spring)}
 .greet .lang{font-size:14px;color:#fde8df}
 @keyframes wordin{from{opacity:0;transform:translateY(.5em) rotate(-3deg)}}
@@ -513,6 +515,7 @@ html.sp-on .splash{display:grid;position:fixed;inset:0;z-index:80;place-items:ce
 @media(max-width:860px){.links a:not(.cta){display:none}}
 @media(max-width:340px){.top .logo>span{display:none}}
 @media(max-width:400px){.acc:not(.in) svg{display:none}.acc:not(.in){padding:0 12px}.top .logo{font-size:24px;gap:8px}}
+@media(max-width:380px){.top .wrap{gap:8px}.links{gap:3px}.top .links a,.top .links button{font-size:13.5px}.acc:not(.in){padding:0 10px}.top .cta{padding-inline:12px}.langsw button{min-width:34px}.top .logo{font-size:22px;gap:6px}.top .logo>svg{width:28px;height:28px}}
 .needbar{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;padding:16px 18px;border-radius:18px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--rim)}
 .needbar p{margin:0;font-weight:600;flex:1 1 280px}
 .empty.first{padding:40px 22px}
@@ -928,14 +931,14 @@ Object.assign(T.fr,{
 'mm.flwait':"Le client a envoyé le paiement. Azɔ̌ vérifie : attendez « Le client a payé ✓ » avant de commencer.",
 'mm.bwait':r=>`⏳ Paiement envoyé (réf. ${r}). Votre profil sera mis en avant dès que nous l'aurons vérifié.`,
 
-'the.free':'le freelance','o.prop':f=>`Proposition de ${f}`,'o.delayl':'Délai','o.amount':'Prestation','o.fee':'Frais de service (5 %)','o.total':'Total à payer',
+'the.free':'le freelance','o.prop':f=>`Proposition de ${f}`,'o.delayl':'Délai','o.amount':'Prestation','o.fee':'Frais de service (5 %)','o.total':'Total à payer',
 'o.pay':s=>`Payer ${s}`,'o.decline':'Refuser','o.safe':"Paiement sécurisé par FedaPay (Mobile Money ou carte). Azɔ̌ garde l'argent jusqu'à ce que vous confirmiez la fin du travail.",'o.test':'Mode test : aucun vrai paiement.',
 'o.paid':s=>`Payé : ${s} ✓`,'o.heldc':"Azɔ̌ garde l'argent jusqu'à la fin du travail. Le freelance voit votre paiement et peut commencer.",
 'o.deliv':f=>`${f} a terminé le travail`,'o.delivp':"Si tout est bon, confirmez : le freelance sera alors payé. En cas de souci, écrivez-nous avant de confirmer.",
 'o.release':'Confirmer, tout est bon','o.problem':'Signaler un problème','o.issue':r=>`Bonjour, j'ai un problème avec la commande ${r} sur Azɔ̌.`,
 'o.done':'Terminé ✓ Merci d’avoir utilisé Azɔ̌ !','o.refunded':'Paiement remboursé','o.payerr':"Le paiement n'a pas pu démarrer. Réessayez dans un instant.",
 'o.propose':'Proposer un prix','o.what':'Travail proposé','o.whatph':'Ex. : site vitrine de 5 pages','o.price':'Votre prix','o.delayph':'Ex. : 2 semaines',
-'o.calc':(tot,you)=>`Le client paiera ${tot} (5 % de frais de service compris). Vous recevrez ${you} (commission Azɔ̌ de 10 % déduite).`,'o.sendprop':'Envoyer la proposition','o.back':'Annuler',
+'o.calc':(tot,you)=>`Le client paiera ${tot} (5 % de frais de service compris). Vous recevrez ${you} (commission Azɔ̌ de 10 % déduite).`,'o.sendprop':'Envoyer la proposition','o.back':'Annuler',
 'o.e.what':'Décrivez le travail proposé.','o.e.amount':'Indiquez votre prix (100 FCFA minimum).','o.toohigh':'Le total ne peut pas dépasser 300 000 FCFA pour le moment.',
 'o.sent':s=>`Proposition envoyée : ${s}`,'o.waitpay':'En attente du paiement du client. Prévenez-le sur WhatsApp : votre proposition l’attend dans son espace Azɔ̌.','o.cancel':'Annuler la proposition',
 'o.clientpaid':'Le client a payé ✓','o.start':'Vous pouvez commencer le travail.','o.youget':'Vous recevrez','o.markdone':"J'ai terminé le travail",'o.waitconf':'En attente de la confirmation du client',

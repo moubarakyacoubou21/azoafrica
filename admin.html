@@ -15,7 +15,8 @@
 <title>Azɔ̌ Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@115,800&display=swap">
 <style>
 /* VOICE work: a calm back office for checking freelancers, same brand as the site
    IDEA the site's red header and frieze over a plain, dense review queue
@@ -26,15 +27,15 @@
 :root{color-scheme:light dark;--bg:light-dark(#f7f4f1,#15110f);--ink:light-dark(#1a1412,#f4ede7);--soft:light-dark(#62544d,#bcafa7);--card:light-dark(#fff,#1f1915);--line:light-dark(#e9e0d9,#3a302b);--chip:light-dark(rgb(120 80 60/.09),rgb(255 255 255/.08));--earth:light-dark(#b3361b,#4a160b);--ok:#0a7a45;--ko:#c8361d;--y:#f4c20d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif}
 .top{background:var(--earth);color:#fff;padding:0 max(4vw,16px)}
 .top .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:115%;font-size:22px;color:#fff;text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:115%;font-size:22px;color:#fff;text-decoration:none}
 .logo svg{width:30px;height:30px}
 .top .sp{margin-left:auto}
 .wrap{max-width:1080px;margin:0 auto}
 main{padding:24px max(4vw,16px) 60px}
-h1{font-size:clamp(26px,4vw,34px);font-stretch:115%;letter-spacing:-.02em;margin:0 0 6px;line-height:1.1}
+h1{font-size:clamp(26px,4vw,34px);font-weight:700;letter-spacing:-.015em;margin:0 0 6px;line-height:1.1}
 .muted{color:var(--soft);margin:0}
 .btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;background:var(--ink);color:var(--bg);white-space:nowrap}
 .btn.ok{background:var(--ok);color:#fff}.btn.ko{background:transparent;color:var(--ko);border:1.5px solid var(--ko)}.btn.ghost{background:var(--chip);color:var(--ink)}.btn.light{background:rgb(255 255 255/.18);color:#fff}
@@ -70,7 +71,7 @@ label{display:grid;gap:6px;font-weight:600;font-size:14px}
 .top{padding-top:env(safe-area-inset-top,0px)}
 .pill.y{background:var(--y);color:#1a1412}
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px}
-.sum div span{display:block;color:var(--soft);font-size:13px}.sum b{font-size:22px;font-stretch:115%}
+.sum div span{display:block;color:var(--soft);font-size:13px}.sum b{font-size:22px;font-weight:700}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.row label{flex:0 1 220px}
 .mini{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 0;border-top:1px solid var(--line)}
 @media(max-width:600px){.sum{grid-template-columns:minmax(0,1fr)}}
