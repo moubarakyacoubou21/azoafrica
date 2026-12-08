@@ -609,6 +609,56 @@ html.sp-on .splash{display:grid;position:fixed;inset:0;z-index:80;place-items:ce
 .bizbox h2{font-size:clamp(24px,3vw,34px)}
 .bizbox p{margin:8px 0 0;color:#f8ddd4;max-width:54ch}
 .bizbox .btn{flex:none}
+
+/* ---------- localisation ---------- */
+.locbtn{display:inline-flex;align-items:center;gap:6px;margin:14px auto 0;border:1px solid rgb(255 255 255/.4);background:rgb(255 255 255/.14);color:#fff;border-radius:999px;padding:7px 12px 7px 10px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.locbtn svg{width:18px;height:18px;flex:none}
+.locbtn .chev{width:16px;height:16px;opacity:.85}
+.remb{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:#e8f1ff;color:#1d4e9e;font-size:12px;font-weight:600}
+.far{padding:14px;border-radius:14px;background:var(--chip);display:grid;gap:10px}
+.far p{margin:0}
+.chk{display:flex!important;align-items:flex-start;gap:10px;flex-direction:row!important}
+.chk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#0a7a45}
+/* ---------- accueil allégé ---------- */
+.hero .wrap{text-align:center}
+.hero .greet{justify-content:center}
+.hero h1{margin-inline:auto;max-width:16ch}
+.hero .lead{margin-inline:auto}
+.search{max-width:700px;margin-inline:auto;text-align:left}
+.pop{display:none!important}
+.search select{display:none!important}
+.search{grid-template-columns:minmax(0,1fr) auto}
+.search input{grid-column:auto}
+.search .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.search .sic{width:20px;height:20px;flex:none}
+.tsel,.morebtn,.joinopen{display:none}
+.morebtn{align-items:center;justify-content:center;gap:6px;margin:14px auto 0;border:1px solid rgb(255 255 255/.45);background:rgb(255 255 255/.12);color:#fff;border-radius:999px;padding:9px 18px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.morebtn.dark{border-color:var(--line);background:var(--card);color:var(--ink);margin-top:18px}
+@media(max-width:600px){
+  .greet{margin-bottom:8px}
+  .greet .word{font-size:22px}
+  .hero h1{font-size:29px;line-height:1.15}
+  .hero .lead{font-size:15.5px;margin:10px auto 18px;text-wrap:balance}
+  .search{grid-template-columns:minmax(0,1fr) auto}
+  .search input{grid-column:auto}
+  .search select{display:none}
+  .search .btn{padding:0 18px;min-width:56px}
+  .search .btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .patch{margin-top:22px;padding-bottom:0}
+  .patch:not(.all) .tile:nth-child(n+9){display:none}
+  .morebtn{display:flex}
+  #morecats{margin:14px auto 26px}
+  #moretal[hidden]{display:none}
+  #grid:not(.all)>.card:nth-child(n+5){display:none}
+  h2{font-size:24px}
+  .how .steps{gap:10px;margin-top:16px}
+  .how .step{display:flex;align-items:center;gap:14px;text-align:left}
+  .how .step svg{width:46px;height:46px;flex:none;margin:0}
+  .how .step h3{font-size:16px;margin:0}
+  .how .step p{display:none}
+  .join:not(.open) #joinbox{display:none}
+  .join:not(.open) .joinopen{display:inline-flex;margin-top:18px}
+}
 </style>
 </head>
 <body>
@@ -654,15 +704,17 @@ html.sp-on .splash{display:grid;position:fixed;inset:0;z-index:80;place-items:ce
   <i class="glow g1" aria-hidden="true"></i><i class="glow g2" aria-hidden="true"></i><i class="glow g3" aria-hidden="true"></i>
   <div class="wrap">
     <div class="greet" aria-hidden="true"><span class="word" id="hello">Akwaaba</span><span class="lang" id="hello-lang"></span></div>
-    <h1 data-t="hero.h1">Les talents de l'Afrique, prêts à travailler pour vous</h1>
+    <h1 data-t="hero.h1">Les talents africains, vérifiés.</h1>
     <p class="lead" data-t="hero.lead"></p>
     <form class="search" id="search" role="search">
       <input id="q" type="search" data-tp="s.ph" data-ta="s.aria" autocomplete="off">
       <select id="country" data-ta="s.country"></select>
-      <button class="btn" type="submit" data-t="s.btn">Rechercher</button>
+      <button class="btn" type="submit"><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span data-t="s.btn">Rechercher</span></button>
     </form>
     <div class="pop" id="pop"></div>
+    <button class="locbtn" id="locbtn" type="button" data-ta="loc.aria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.6 7-12.2A7 7 0 0 0 5 9.8C5 15.4 12 22 12 22Z" fill="currentColor"/><circle cx="12" cy="9.8" r="2.6" fill="#b3361b"/></svg><span id="loctxt"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="patch" id="patch" data-ta="cats"></div>
+    <button class="morebtn" id="morecats" type="button" data-t="cats.more">Toutes les catégories</button>
   </div>
 </section>
 
@@ -672,6 +724,7 @@ html.sp-on .splash{display:grid;position:fixed;inset:0;z-index:80;place-items:ce
       <div>
         <h2 data-t="res.h">Talents disponibles</h2>
         <p class="count" id="count" aria-live="polite"></p>
+        <select class="tsel" id="country2" data-ta="s.country"></select>
       </div>
       <div class="seg" id="sort" role="group" data-ta="sort.aria">
         <button type="button" data-s="note" aria-pressed="true" data-t="sort.note">Mieux notés</button>
@@ -681,6 +734,7 @@ html.sp-on .splash{display:grid;position:fixed;inset:0;z-index:80;place-items:ce
     </div>
     <div class="active" id="active"></div>
     <div class="grid" id="grid"></div>
+    <button class="morebtn dark" id="moretal" type="button" hidden></button>
     <div class="needbar" id="needbar" hidden><p data-t="need.bar"></p><button class="btn ghost" type="button" data-need data-t="need.btn"></button></div>
   </div>
 </section>
@@ -745,6 +799,7 @@ html.sp-on .splash{display:grid;position:fixed;inset:0;z-index:80;place-items:ce
         <li data-t="perk3"></li>
         <li data-t="perk4"></li>
       </ul>
+      <button class="btn y joinopen" type="button" id="joinopen" data-t="panel.h">Créer mon profil</button>
     </div>
     <div class="panel" id="joinbox">
       <h3 data-t="panel.h">Créer mon profil</h3>
@@ -847,10 +902,13 @@ fr:{
 'e.email':'Indiquez un e-mail valide.','e.pass':'Choisissez un mot de passe de 8 caractères minimum.','e.bio':'Présentez-vous en quelques phrases (20 caractères minimum).','e.taken':'Un compte existe déjà avec cet e-mail.','e.send':"L'envoi a échoué. Vérifiez votre connexion et réessayez.",'e.file':"Un fichier n'a pas pu être lu. Utilisez une photo JPG ou PNG, ou un PDF de moins de 4 Mo.",'sending':'Envoi en cours…',
 'ok.p2':"Nous vérifions votre dossier sous 48 h. Ensuite, votre profil apparaîtra sur Azɔ̌ et nous vous préviendrons sur WhatsApp.",'newp':'Nouveau','q.ask':'Demander un devis','q.sent':f=>`Votre demande est envoyée. ${f} vous répondra sur WhatsApp.`,'q.err':"L'envoi a échoué, réessayez.",'r.email':'E-mail',
 'u.day':'jour','u.hour':'heure','u.project':'projet','u.month':'mois','u.piece':'pièce',
-'nav.aria':'Menu principal','nav.find':'Trouver un talent','nav.how':'Comment ça marche','nav.join':'Devenir freelance','nav.joinS':"S'inscrire",
-'hero.h1':"Les talents de l'Afrique, prêts à travailler pour vous",
+'nav.aria':'Menu principal','nav.find':'Trouver un talent','nav.how':'Comment ça marche','nav.join':'Devenir freelance','nav.joinS':"S'inscrire",'cats.more':'Toutes les catégories','loc.h':'Où êtes-vous ?','loc.sub':"Nous vous montrons d'abord les freelances de votre pays, et ceux de votre ville en premier.",'loc.country':'Pays','loc.city':'Ville (facultatif)','loc.cityph':'Ex. : Cotonou','loc.all':'Tous les pays','loc.ok':'Valider','loc.pick':'Choisir mon pays','loc.aria':'Changer de pays',
+'rem.b':'À distance','far':(n,c,k)=>`${n} travaille sur place, à ${c} (${k}). Pour ce service, choisissez un freelance de votre pays.`,'far.btn':'Voir les freelances près de chez moi',
+'f.remote':"J'accepte des clients d'autres pays (travail à distance)",'m.country':'Pays de la mission',
+'cats.less':'Moins de catégories','t.all':n=>`Voir les ${n} talents`,
+'hero.h1':"Les talents africains, vérifiés.",
 'hero.lead':'Développeurs à Cotonou, graphistes à Abidjan, photographes à Accra, comptables à Douala… Trouvez un freelance vérifié partout en Afrique, et payez en Mobile Money ou par carte.',
-'s.ph':'Ex. : logo, site web, tenue en wax','s.aria':'Métier ou compétence','s.country':'Pays','s.all':'Tous les pays','s.btn':'Rechercher',
+'s.ph':'Que cherchez-vous ?','s.aria':'Métier ou compétence','s.country':'Pays','s.all':'Tous les pays','s.btn':'Rechercher',
 'pop':'Populaire'+NB+':','popq':['Site web','Logo','Tenue de mariage','Comptable','Traduction'],'cats':'Catégories',
 'res.h':'Talents disponibles','sort.aria':'Trier','sort.note':'Mieux notés','sort.avis':"Plus d'avis",'sort.prix':'Prix',
 'count':n=>n?`${n} talent${n>1?'s':''} trouvé${n>1?'s':''}`:'Aucun talent trouvé',
@@ -887,10 +945,13 @@ en:{
 'e.email':'Enter a valid email.','e.pass':'Choose a password of at least 8 characters.','e.bio':'Introduce yourself in a few sentences (at least 20 characters).','e.taken':'An account already exists with this email.','e.send':'Sending failed. Check your connection and try again.','e.file':'A file could not be read. Use a JPG or PNG photo, or a PDF under 4 MB.','sending':'Sending…',
 'ok.p2':"We check your application within 48 hours. Then your profile goes live on Azɔ̌ and we'll let you know on WhatsApp.",'newp':'New','q.ask':'Ask for a quote','q.sent':f=>`Your request has been sent. ${f} will reply on WhatsApp.`,'q.err':'Sending failed, please try again.','r.email':'Email',
 'u.day':'day','u.hour':'hour','u.project':'project','u.month':'month','u.piece':'piece',
-'nav.aria':'Main menu','nav.find':'Find talent','nav.how':'How it works','nav.join':'Become a freelancer','nav.joinS':'Join',
-'hero.h1':"Africa's talent, ready to work for you",
+'nav.aria':'Main menu','nav.find':'Find talent','nav.how':'How it works','nav.join':'Become a freelancer','nav.joinS':'Join','cats.more':'All categories','loc.h':'Where are you?','loc.sub':'We show freelancers from your country first, starting with your city.','loc.country':'Country','loc.city':'City (optional)','loc.cityph':'E.g. Cotonou','loc.all':'All countries','loc.ok':'Done','loc.pick':'Choose my country','loc.aria':'Change country',
+'rem.b':'Remote','far':(n,c,k)=>`${n} works on site, in ${c} (${k}). For this service, choose a freelancer in your country.`,'far.btn':'See freelancers near me',
+'f.remote':'I accept clients from other countries (remote work)','m.country':'Mission country',
+'cats.less':'Fewer categories','t.all':n=>`See all ${n} talents`,
+'hero.h1':"Verified African talent.",
 'hero.lead':'Developers in Cotonou, designers in Abidjan, photographers in Accra, accountants in Douala… Find a verified freelancer anywhere in Africa, and pay with mobile money or card.',
-'s.ph':'E.g. logo, website, wax outfit','s.aria':'Skill or job','s.country':'Country','s.all':'All countries','s.btn':'Search',
+'s.ph':'What do you need?','s.aria':'Skill or job','s.country':'Country','s.all':'All countries','s.btn':'Search',
 'pop':'Popular:','popq':['Website','Logo','Wedding outfit','Accountant','Translation'],'cats':'Categories',
 'res.h':'Available talent','sort.aria':'Sort','sort.note':'Top rated','sort.avis':'Most reviews','sort.prix':'Price',
 'count':n=>n?`${n} freelancer${n>1?'s':''} found`:'No freelancer found',
@@ -1135,6 +1196,14 @@ const money=(n,c)=>`${fmt(n)} ${CUR[c].s}`;
 const CO={'Bénin':{cur:'XOF',pay:['MTN MoMo','Moov Money','Celtiis Cash']},'Burkina Faso':{cur:'XOF',pay:['Orange Money','Moov Money']},'Cameroun':{cur:'XAF',pay:['MTN MoMo','Orange Money']},"Côte d'Ivoire":{cur:'XOF',pay:['Orange Money','MTN MoMo','Moov Money','Wave']},'Ghana':{cur:'GHS',pay:['MTN MoMo','Telecel Cash']},'Kenya':{cur:'KES',pay:['M-Pesa','Airtel Money']},'Nigeria':{cur:'NGN',pay:['bank','OPay']},'Sénégal':{cur:'XOF',pay:['Wave','Orange Money']},'Togo':{cur:'XOF',pay:['Moov Money','Mixx by Yas']},'Gabon':{cur:'XAF',pay:['Airtel Money','Moov Money']},'Guinée':{cur:'GNF',pay:['Orange Money','MTN MoMo']},'Mali':{cur:'XOF',pay:['Orange Money','Moov Money']},'Niger':{cur:'XOF',pay:['Airtel Money','Moov Money']},'RD Congo':{cur:'CDF',pay:['M-Pesa','Orange Money','Airtel Money']},'Rwanda':{cur:'RWF',pay:['MTN MoMo','Airtel Money']}};
 const byName=(a,b)=>cn(a).localeCompare(cn(b),lang);
 const ALL=Object.keys(CO);
+/* localisation : services sur place = même pays ; à distance = partout */
+const REMOTE=['web','design','marketing','textes','compta'];
+const TZC={'Africa/Porto-Novo':'Bénin','Africa/Ouagadougou':'Burkina Faso','Africa/Douala':'Cameroun','Africa/Accra':'Ghana','Africa/Nairobi':'Kenya','Africa/Lagos':'Nigeria','Africa/Dakar':'Sénégal','Africa/Lome':'Togo','Africa/Libreville':'Gabon','Africa/Conakry':'Guinée','Africa/Bamako':'Mali','Africa/Niamey':'Niger','Africa/Kinshasa':'RD Congo','Africa/Lubumbashi':'RD Congo','Africa/Kigali':'Rwanda','Africa/Abidjan':"Côte d'Ivoire"};
+let LOC=(()=>{try{const x=JSON.parse(localStorage.getItem('azo-loc')||'null');if(x&&typeof x==='object')return {country:CO[x.country]?x.country:'',city:String(x.city||'').slice(0,60),set:true};}catch(_){}
+  let g='';try{g=TZC[Intl.DateTimeFormat().resolvedOptions().timeZone]||'';}catch(_){}return {country:g,city:'',set:false};})();
+const saveLoc=()=>{try{localStorage.setItem('azo-loc',JSON.stringify({country:LOC.country,city:LOC.city}));}catch(_){}};
+const isRem=p=>p.rem;
+const locTxt=()=>LOC.country?(LOC.city?`${LOC.city}, ${cn(LOC.country)}`:cn(LOC.country)):t('loc.pick');
 const AV=[[R,'#fff'],[G,'#fff'],[I,'#fff'],[Y,K],[K,Y]];
 
 /* ---------- base de données (Supabase) ---------- */
@@ -1147,7 +1216,7 @@ const expLabel=k=>{const i=Number(String(k||'').slice(1));return (t('exp')[i])||
 const fromDb=(r,i)=>{
   const pics=(r.portfolio_items||[]).slice().sort((a,b)=>a.position-b.position).map(x=>sbc.storage.from('portfolio').getPublicUrl(x.storage_path).data.publicUrl);
   const base={job:r.title,bio:r.bio||'',skills:r.skills||[],work:[],ex:'',proof:r.proof_label||''};
-  return {i,real:true,id:r.id,n:r.display_name,c:r.category_id,city:r.city,country:r.country,price:Number(r.price_amount)||0,rate:r.rating==null?0:Number(r.rating),rev:r.reviews_count||0,ok:!!r.id_verified,lang:r.languages||[],pics,exp:r.experience,sc:[],cur:CUR[r.currency]?r.currency:'XOF',freeFrom:r.available_from&&r.available_from>new Date().toISOString().slice(0,10)?r.available_from:'',feat:isFeat(r.featured_until),fr:{...base,unit:unitL(r.price_unit,'fr'),days:''},en:{...base,unit:unitL(r.price_unit,'en'),days:''}};
+  return {i,real:true,id:r.id,n:r.display_name,c:r.category_id,city:r.city,country:r.country,price:Number(r.price_amount)||0,rate:r.rating==null?0:Number(r.rating),rev:r.reviews_count||0,ok:!!r.id_verified,lang:r.languages||[],pics,exp:r.experience,sc:[],cur:CUR[r.currency]?r.currency:'XOF',freeFrom:r.available_from&&r.available_from>new Date().toISOString().slice(0,10)?r.available_from:'',feat:isFeat(r.featured_until),rem:r.remote==null?REMOTE.includes(r.category_id):!!r.remote,fr:{...base,unit:unitL(r.price_unit,'fr'),days:''},en:{...base,unit:unitL(r.price_unit,'en'),days:''}};
 };
 const L=p=>p[lang];
 const freeTxt=p=>p.freeFrom?t('freefrom',new Date(p.freeFrom+'T12:00:00').toLocaleDateString(lang==='en'?'en-GB':'fr-FR',{day:'numeric',month:'short'})):t('avail');
@@ -1165,16 +1234,18 @@ const opt=(v,l,sel)=>`<option value="${esc(v)}"${sel?' selected':''}>${esc(l)}</
 const pin='<svg class="i" aria-hidden="true"><use href="#pin"/></svg>';
 const card=(p,n)=>{const [b,f]=AV[p.i%AV.length];const d=L(p);return `<article class="card${p.feat?' feat':''}" style="--n:${Math.min(n,8)}">${p.feat?`<span class="featb">${t('feat')}</span>`:''}
 <div class="who"><div class="av" style="background:${b};color:${f}" aria-hidden="true">${esc(ini(p.n))}</div><div><div class="name">${esc(p.n)} ${p.ok?`<span class="ver">${t('ver')}</span>`:''}</div><div class="job">${esc(d.job)}</div></div></div>
-<div class="meta"><span>${pin}${esc(p.city)}, ${esc(cn(p.country))}</span>${p.rev?`<span class="star">${dec(p.rate)} <small>(${p.rev} ${t('reviews')})</small></span>`:`<span class="newb">${t('newp')}</span>`}<span class="${p.freeFrom?'off':'on'}">${esc(freeTxt(p))}</span></div>
+<div class="meta"><span>${pin}${esc(p.city)}, ${esc(cn(p.country))}</span>${LOC.country&&p.country!==LOC.country&&p.rem?`<span class="remb">${t('rem.b')}</span>`:''}${p.rev?`<span class="star">${dec(p.rate)} <small>(${p.rev} ${t('reviews')})</small></span>`:`<span class="newb">${t('newp')}</span>`}<span class="${p.freeFrom?'off':'on'}">${esc(freeTxt(p))}</span></div>
 <div class="tags">${d.skills.slice(0,3).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
 <div class="foot"><div><div class="from">${t('from')}</div><div class="price">${money(p.price,p.cur)} <small>/ ${esc(d.unit)}</small></div></div><button class="btn" type="button" data-p="${p.i}">${t('view')}</button></div></article>`;};
 const hay=p=>norm([p.n,p.city,p.country,cn(p.country),CAT[p.c].label,CATEN[p.c],p.fr.job,p.en.job,p.fr.bio,p.en.bio,...p.fr.skills,...p.en.skills].join(' '));
 const list=()=>{
   const words=norm(st.q.trim()).split(/\s+/).filter(Boolean);
-  const r=LISTP.filter(p=>(!st.cat||p.c===st.cat)&&(!st.country||p.country===st.country)&&(!words.length||(h=>words.every(w=>h.includes(w)))(hay(p))));
+  const LC=LOC.country,LT=norm(LOC.city||'');
+  const r=LISTP.filter(p=>(!st.cat||p.c===st.cat)&&(!st.country||p.country===st.country)&&(!LC||p.country===LC||p.rem)&&(!words.length||(h=>words.every(w=>h.includes(w)))(hay(p))));
   const eur=p=>p.price/CUR[p.cur].e;
+  const near=p=>!LC?0:p.country!==LC?0:(LT&&norm(p.city||'')===LT?2:1);
   const by={note:(a,b)=>b.rate-a.rate||b.rev-a.rev,avis:(a,b)=>b.rev-a.rev,prix:(a,b)=>eur(a)-eur(b)};
-  return r.sort((a,b)=>(b.feat-a.feat)||by[st.sort](a,b));
+  return r.sort((a,b)=>(near(b)-near(a))||(b.feat-a.feat)||by[st.sort](a,b));
 };
 const render=()=>{
   const r=list();const state=!loaded?'load':loadErr?'err':!LISTP.length?'first':'ok';
@@ -1186,6 +1257,9 @@ const render=()=>{
     :state==='err'?`<div class="empty"><p>${t('e.loadlist')}</p><button class="btn" type="button" data-retry>${t('retry')}</button></div>`
     :state==='first'?`<div class="empty first"><h3>${t('first.h')}</h3><p>${t('first.p')}</p><div class="row2"><button class="btn y" type="button" data-need>${t('need.btn')}</button><a class="btn ghost" href="#devenir">${t('nav.join')}</a></div></div>`
     :r.length?r.map(card).join(''):`<div class="empty"><p>${t('empty')}</p><div class="row2"><button class="btn" type="button" data-reset>${t('empty.btn')}</button><button class="btn y" type="button" data-need>${t('need.btn')}</button></div></div>`;}
+  const mt=$('#moretal');if(mt){const more=state==='ok'&&r.length>4&&!$('#grid').classList.contains('all');mt.hidden=!more;if(more)mt.textContent=t('t.all',r.length);}
+  const c2=$('#country2');if(c2&&c2.value!==st.country)c2.value=st.country;
+  const lt=$('#loctxt');if(lt)lt.textContent=locTxt();
   const chips=[];
   if(st.cat)chips.push(`<button type="button" data-clear="cat">${esc(catL(st.cat))} ×</button>`);
   if(st.country)chips.push(`<button type="button" data-clear="country">${esc(cn(st.country))} ×</button>`);
@@ -1200,6 +1274,19 @@ $('#patch').innerHTML=CATS.map((c,n)=>`<button class="tile" type="button" data-c
 $('#search').addEventListener('submit',e=>{e.preventDefault();st.q=$('#q').value;st.country=$('#country').value;render();toResults();});
 $('#q').addEventListener('input',e=>{st.q=e.target.value;render();});
 $('#country').addEventListener('change',e=>{st.country=e.target.value;render();});
+$('#country2').addEventListener('change',e=>{st.country=e.target.value;$('#country').value=st.country;render();});
+const locView=()=>{
+  setView(`${head(t('loc.h'),t('loc.sub'))}<div class="db"><form id="lform" novalidate><div class="fields"><label class="full">${t('loc.country')}<select id="l-country">${opt('',t('loc.all'),!LOC.country)}${[...ALL].sort(byName).map(c=>opt(c,cn(c),c===LOC.country)).join('')}</select></label><label class="full">${t('loc.city')}<input id="l-city" maxlength="60" autocomplete="address-level2" value="${esc(LOC.city||'')}" placeholder="${esc(t('loc.cityph'))}"></label></div><button class="btn y" type="submit">${t('loc.ok')}</button></form></div>`);
+  $('#lform').addEventListener('submit',e=>{e.preventDefault();LOC={country:$('#l-country').value,city:$('#l-city').value.trim(),set:true};saveLoc();shut();shown='';render();renderMissions();});
+  showDlg();
+};
+$('#locbtn').addEventListener('click',locView);
+$('#morecats').addEventListener('click',e=>{const on=$('#patch').classList.toggle('all');e.currentTarget.textContent=t(on?'cats.less':'cats.more');});
+$('#moretal').addEventListener('click',()=>{$('#grid').classList.add('all');render();});
+const openJoin=()=>{$('#devenir').classList.add('open');};
+$('#joinopen').addEventListener('click',()=>{openJoin();const f=$('#j-name');if(f&&!f.closest('[hidden]'))f.focus({preventScroll:true});$('#joinbox').scrollIntoView({behavior:still()?'auto':'smooth',block:'start'});});
+document.addEventListener('click',e=>{if(e.target.closest('a[href="#devenir"]'))openJoin();});
+if(location.hash==='#devenir')openJoin();
 $('#sort').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;st.sort=b.dataset.s;render();});
 $('#pop').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;st.q=b.dataset.q;$('#q').value=st.q;render();toResults();});
 $('#patch').addEventListener('click',e=>{const x=e.target.closest('.tile');if(!x)return;st.cat=st.cat===x.dataset.c?'':x.dataset.c;render();if(st.cat)setTimeout(toResults,still()?0:350);});
@@ -1338,7 +1425,7 @@ const quoteBox=(p,first)=>{
   return `<div class="quote" id="qbox"><h4>${esc(t('q.h',first))}</h4><form id="qform" novalidate>${reqFields(CUR[p.cur].s,p.price*3)}<p class="err" role="alert"></p><button class="btn y" type="submit">${t('q.send')}</button></form></div>`;
 };
 const readReq=()=>{
-  const r={client_name:$('#q-name').value.trim(),client_whatsapp:$('#q-tel').value.trim(),need:$('#q-need').value.trim(),budget_amount:Number(digits($('#q-budget').value))||null,timing:$('#q-when').value};
+  const r={client_name:$('#q-name').value.trim(),client_whatsapp:$('#q-tel').value.trim(),need:$('#q-need').value.trim(),budget_amount:Number(digits($('#q-budget').value))||null,timing:$('#q-when').value,country:LOC.country||(ME&&ME.country)||null};
   if(r.client_name.length<2)return [null,t('e.name')];
   if(digits(r.client_whatsapp).length<8)return [null,t('e.tel')];
   if(r.need.length<5)return [null,t('e.need')];
@@ -1365,8 +1452,9 @@ ${galHTML(p)}
 ${factsHTML(p,d)}
 <div><h4>${t('checks')}</h4><ul class="checks"><li class="${p.ok?'y':'n'}">${p.ok?t('c.idok'):t('c.idwait')}</li><li class="${d.proof?'y':'n'}">${d.proof?esc(d.proof):t('c.proofwait')}</li></ul></div>
 ${d.skills.length?`<div><h4>${t('skills')}</h4><div class="tags">${d.skills.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div>`:''}
-${quoteBox(p,first)}</div>
+${LOC.country&&p.country!==LOC.country&&!p.rem&&!mine?`<div class="far"><p>${esc(t('far',first,p.city,cn(p.country)))}</p><button class="btn y" type="button" data-near="${esc(p.c)}">${t('far.btn')}</button></div>`:quoteBox(p,first)}</div>
 <div class="paybar"><div><div class="from">${t('from')}</div><div class="price">${money(p.price,p.cur)} <small>/ ${esc(d.unit)}</small></div></div>${mine?'':`<div class="acts"><button class="btn y" type="button" data-go>${t('q.ask')}</button></div>`}</div>`);
+  if(dlg.querySelector('.far'))dlg.querySelector('.paybar .acts')?.remove();
   const fm=$('#qform');
   if(fm)fm.addEventListener('submit',e=>{e.preventDefault();sendReq(fm,{freelancer_id:p.id,currency:p.cur},t('q.sent',first));});
   CUR_OPEN={kind:'profile',i};
@@ -1376,14 +1464,18 @@ ${quoteBox(p,first)}</div>
 /* missions publiques */
 let MISS=[],MISS_ALL=false;
 const agoL=d=>{const s=Math.max(60,(Date.now()-new Date(d))/1000);return s<3600?t('ago.min',Math.round(s/60)):s<86400?t('ago.h',Math.round(s/3600)):t('ago.d',Math.max(1,Math.round(s/86400)));};
-const minfo=m=>[m.budget_amount?`${t('budget')} <b>${esc(money(m.budget_amount,CUR[m.currency]?m.currency:'XOF'))}</b>`:'',m.timing?esc(m.timing):'',m.place?esc(m.place):''].filter(Boolean).join(' · ');
+const minfo=m=>[m.budget_amount?`${t('budget')} <b>${esc(money(m.budget_amount,CUR[m.currency]?m.currency:'XOF'))}</b>`:'',m.timing?esc(m.timing):'',(m.place||m.country)?esc([m.place,m.country&&cn(m.country)].filter(Boolean).join(', ')):''].filter(Boolean).join(' · ');
 const loadMissions=async()=>{if(sbc){try{const {data,error}=await sbc.rpc('list_missions');if(!error)MISS=data||[];}catch(_){}}renderMissions();};
 const mcard=(m,n)=>`<article class="mcard" style="--n:${Math.min(n,8)}"><div class="mt"><span class="mcat">${esc(catL(m.category_id))}</span><span>${esc(agoL(m.created_at))}</span></div><p>${esc(m.need)}</p>${minfo(m)?`<div class="mi">${minfo(m)}</div>`:''}<div class="mf"><small>${esc(t('m.offers',m.offers))}</small>${m.own?`<span class="chip">${t('m.own')}</span>`:m.mine?`<span class="chip s-answered">${t('m.sent')}</span>`:`<button class="btn y" type="button" data-offer="${esc(m.id)}">${t('m.propose')}</button>`}</div></article>`;
 const renderMissions=()=>{
   const box=$('#mlist');if(!box)return;
   if(!MISS.length){box.innerHTML=`<div class="mempty"><p>${t('m.empty')}</p></div>`;return;}
-  const list=MISS_ALL?MISS:MISS.slice(0,4);
-  box.innerHTML=list.map(mcard).join('')+(MISS.length>4&&!MISS_ALL?`<button class="btn ghost mmore" type="button" data-mall>${esc(t('m.all',MISS.length))}</button>`:'');
+  const lim=matchMedia('(max-width:600px)').matches?2:4;
+  const VC=(ME&&ME.fl&&ME.fl.country)||LOC.country;
+  const SEE=MISS.filter(m=>!VC||!m.country||m.country===VC||m.own||REMOTE.includes(m.category_id));
+  if(!SEE.length){box.innerHTML=`<div class="mempty"><p>${t('m.empty')}</p></div>`;return;}
+  const list=MISS_ALL?SEE:SEE.slice(0,lim);
+  box.innerHTML=list.map(mcard).join('')+(SEE.length>lim&&!MISS_ALL?`<button class="btn ghost mmore" type="button" data-mall>${esc(t('m.all',SEE.length))}</button>`:'');
 };
 const offerView=id=>{
   const m=MISS.find(x=>x.id===id);if(!m){loadMissions();return;}
@@ -1432,12 +1524,12 @@ const needView=biz=>{
   biz=biz===true;
   if(!ME){after=()=>needView(biz);authView('login',biz?'a.why.biz':'a.why.need');return;}
   const cur=(CO[ME.country]||{}).cur||'XOF';
-  setView(`${head(t(biz?'biz.h2':'need.h'),t(biz?'biz.sub':'need.sub'))}<div class="db"><form id="nform" novalidate><div class="fields">${biz?`<label class="full">${t('biz.co')}<input id="n-co" maxlength="120" autocomplete="organization"></label>`:''}<label class="full">${t('f.cat')}<select id="n-cat">${opt('',t('choose'),!st.cat)}${CATS.map(c=>opt(c.id,catL(c.id),c.id===st.cat)).join('')}</select></label></div>${reqFields(CUR[cur].s,0)}${biz?`<p class="ob-n">${t('biz.fee')}</p>`:`<div class="fields"><label class="full">${t('m.place')}<input id="n-place" maxlength="80" placeholder="${esc(t('m.placeph'))}"></label></div><p class="ob-n">${t('m.pubnote')}</p>`}<p class="err" role="alert"></p><button class="btn y" type="submit">${t('q.send')}</button></form></div>`);
+  setView(`${head(t(biz?'biz.h2':'need.h'),t(biz?'biz.sub':'need.sub'))}<div class="db"><form id="nform" novalidate><div class="fields">${biz?`<label class="full">${t('biz.co')}<input id="n-co" maxlength="120" autocomplete="organization"></label>`:''}<label class="full">${t('f.cat')}<select id="n-cat">${opt('',t('choose'),!st.cat)}${CATS.map(c=>opt(c.id,catL(c.id),c.id===st.cat)).join('')}</select></label></div>${reqFields(CUR[cur].s,0)}${biz?`<p class="ob-n">${t('biz.fee')}</p>`:`<div class="fields"><label>${t('m.country')}<select id="n-country">${[...ALL].sort(byName).map(c=>opt(c,cn(c),c===(LOC.country||(ME&&ME.country)||'Bénin'))).join('')}</select></label><label>${t('m.place')}<input id="n-place" maxlength="80" value="${esc(LOC.city||'')}" placeholder="${esc(t('m.placeph'))}"></label></div><p class="ob-n">${t('m.pubnote')}</p>`}<p class="err" role="alert"></p><button class="btn y" type="submit">${t('q.send')}</button></form></div>`);
   const fm=$('#nform');
   fm.addEventListener('submit',e=>{e.preventDefault();const er=fm.querySelector('.err');const co=biz?$('#n-co').value.trim():'';
     if(biz&&co.length<2){er.textContent=t('e.co');shakeIt(fm);return;}
     if(!$('#n-cat').value){er.textContent=t('e.cat');shakeIt(fm);return;}
-    sendReq(fm,{category_id:$('#n-cat').value,currency:cur,...(biz?{company:co}:{is_public:true,place:$('#n-place').value.trim()||null})},t(biz?'biz.sent':'need.sent'));});
+    sendReq(fm,{category_id:$('#n-cat').value,currency:cur,...(biz?{company:co}:{is_public:true,place:$('#n-place').value.trim()||null,country:$('#n-country').value||null})},t(biz?'biz.sent':'need.sent'));});
   CUR_OPEN={kind:'need'};
   showDlg();
 };
@@ -1543,14 +1635,14 @@ const accBody=async()=>{
 };
 const ficheHTML=()=>{
   const f=ME.fl;const until=f.available_from&&f.available_from>today()?f.available_from:'';
-  return `<form id="fform" novalidate><p class="muted" style="margin-bottom:16px">${t('fiche.lock')}</p><div class="fields"><label class="full">${t('f.bio')}<textarea id="e-bio" maxlength="1500">${esc(f.bio||'')}</textarea></label><label class="full"><span>${t('f.price')} (${esc(CUR[f.currency]?CUR[f.currency].s:f.currency)})</span><span class="pr"><input id="e-price" inputmode="numeric" value="${esc(f.price_amount??'')}"><select id="e-unit" aria-label="${t('f.unit')}">${UNITS.map(u=>opt(u,unitL(u,lang),u===f.price_unit)).join('')}</select></span></label><label class="full">${t('f.skills')}<input id="e-skills" value="${esc((f.skills||[]).join(', '))}" placeholder="${t('f.skillsph')}"></label><label>${t('f.city')}<input id="e-city" value="${esc(f.city||'')}"></label><label>${t('fiche.busy')}<input id="e-busy" type="date" value="${esc(until)}" min="${today()}"></label></div>${payOn()?`<h4 style="margin:20px 0 4px">${t('momo.h')}</h4><p class="muted" style="margin:0 0 10px">${t('momo.p')}</p><div class="fields"><label>${t('momo.op')}<select id="e-op">${MOMO.map(m=>opt(m,m,m===(ME.payout&&ME.payout.method))).join('')}</select></label><label>${t('momo.num')}<input id="e-momo" type="tel" value="${esc((ME.payout&&ME.payout.number)||'')}" placeholder="${t('f.telph')}"></label></div>`:''}<p class="err" role="alert"></p><p class="okmsg" role="status"></p><button class="btn y" type="submit">${t('save')}</button></form>`;
+  return `<form id="fform" novalidate><p class="muted" style="margin-bottom:16px">${t('fiche.lock')}</p><div class="fields"><label class="full">${t('f.bio')}<textarea id="e-bio" maxlength="1500">${esc(f.bio||'')}</textarea></label><label class="full"><span>${t('f.price')} (${esc(CUR[f.currency]?CUR[f.currency].s:f.currency)})</span><span class="pr"><input id="e-price" inputmode="numeric" value="${esc(f.price_amount??'')}"><select id="e-unit" aria-label="${t('f.unit')}">${UNITS.map(u=>opt(u,unitL(u,lang),u===f.price_unit)).join('')}</select></span></label><label class="full">${t('f.skills')}<input id="e-skills" value="${esc((f.skills||[]).join(', '))}" placeholder="${t('f.skillsph')}"></label><label>${t('f.city')}<input id="e-city" value="${esc(f.city||'')}"></label><label>${t('fiche.busy')}<input id="e-busy" type="date" value="${esc(until)}" min="${today()}"></label><label class="full chk"><input id="e-remote" type="checkbox"${(f.remote??REMOTE.includes(f.category_id))?' checked':''}> <span>${t('f.remote')}</span></label></div>${payOn()?`<h4 style="margin:20px 0 4px">${t('momo.h')}</h4><p class="muted" style="margin:0 0 10px">${t('momo.p')}</p><div class="fields"><label>${t('momo.op')}<select id="e-op">${MOMO.map(m=>opt(m,m,m===(ME.payout&&ME.payout.method))).join('')}</select></label><label>${t('momo.num')}<input id="e-momo" type="tel" value="${esc((ME.payout&&ME.payout.number)||'')}" placeholder="${t('f.telph')}"></label></div>`:''}<p class="err" role="alert"></p><p class="okmsg" role="status"></p><button class="btn y" type="submit">${t('save')}</button></form>`;
 };
 const bindFiche=()=>{
   const fm=$('#fform');
   fm.addEventListener('submit',async e=>{
     e.preventDefault();
     const err=fm.querySelector('.err'),ok=fm.querySelector('.okmsg');err.textContent='';ok.textContent='';
-    const row={bio:$('#e-bio').value.trim(),price_amount:Number(digits($('#e-price').value)),price_unit:$('#e-unit').value,skills:$('#e-skills').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12),city:$('#e-city').value.trim(),available_from:$('#e-busy').value||null};
+    const row={bio:$('#e-bio').value.trim(),price_amount:Number(digits($('#e-price').value)),price_unit:$('#e-unit').value,skills:$('#e-skills').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12),city:$('#e-city').value.trim(),available_from:$('#e-busy').value||null,remote:$('#e-remote').checked};
     if(row.bio.length<20){err.textContent=t('e.bio');return;}
     if(!(row.price_amount>0)){err.textContent=t('e.price');return;}
     if(!row.city){err.textContent=t('e.city');return;}
@@ -1626,6 +1718,7 @@ dlg.addEventListener('click',e=>{
   if((b=x.closest('[data-auth]'))){if(!after&&CUR_OPEN&&CUR_OPEN.kind==='profile'){const i=CUR_OPEN.i;after=()=>open(i);}authView(b.dataset.auth,CUR_OPEN&&CUR_OPEN.kind==='profile'?'q.login2':'');return;}
   if((b=x.closest('[data-tab]'))){accTab=b.dataset.tab;dlg.querySelectorAll('.acctabs button').forEach(z=>z.setAttribute('aria-pressed',String(z===b)));accBody();return;}
   if((b=x.closest('[data-answer]'))){const id=b.dataset.answer;sbc.from('quote_requests').update({status:'answered'}).eq('id',id).then(({error})=>{if(!error){const c=b.closest('.req')?.querySelector('.chip');if(c){c.className='chip s-answered';c.textContent=t('si.answered');}}});return;}
+  if((b=x.closest('[data-near]'))){st.cat=b.dataset.near;st.q='';$('#q').value='';shut();shown='';render();toResults();return;}
   if((b=x.closest('[data-copy]'))){copyTxt(b.dataset.copy,b);return;}
   if((b=x.closest('[data-mmop]'))){mmPick(b);return;}
   if((b=x.closest('[data-pay]'))){payGo(b);return;}
@@ -1785,7 +1878,7 @@ const apply=()=>{
   document.querySelectorAll('.tile').forEach(x=>{x.querySelector('span').textContent=catL(x.dataset.c);});
   if(typeof renderMissions==='function')renderMissions();
   $('#pop').innerHTML=`<span>${t('pop')}</span>`+t('popq').map(q=>`<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('');
-  keepVal('country',opt('',t('s.all'))+[...new Set(LISTP.map(p=>p.country))].sort(byName).map(c=>opt(c,cn(c))).join(''));
+  keepVal('country',opt('',t('s.all'))+[...new Set(LISTP.map(p=>p.country))].sort(byName).map(c=>opt(c,cn(c))).join(''));keepVal('country2',opt('',t('s.all'))+[...new Set(LISTP.map(p=>p.country))].sort(byName).map(c=>opt(c,cn(c))).join(''));
   keepVal('j-country',[...ALL].sort(byName).map(c=>opt(c,cn(c))).join('')+opt('other',t('other')));
   keepVal('j-cat',CATS.map(c=>opt(c.id,catL(c.id))).join(''));
   keepVal('j-idtype',['cni','pass','drive','other'].map(k=>opt(k,t('id.'+k))).join(''));
@@ -1801,11 +1894,11 @@ const apply=()=>{
   shown='';render();
 };
 document.querySelector('.langsw').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;try{localStorage.setItem('azo-lang',lang);}catch(_){}apply();});
-const refreshList=()=>{keepVal('country',opt('',t('s.all'))+[...new Set(LISTP.map(p=>p.country))].sort(byName).map(c=>opt(c,cn(c))).join(''));shown='';render();};
+const refreshList=()=>{keepVal('country',opt('',t('s.all'))+[...new Set(LISTP.map(p=>p.country))].sort(byName).map(c=>opt(c,cn(c))).join(''));keepVal('country2',opt('',t('s.all'))+[...new Set(LISTP.map(p=>p.country))].sort(byName).map(c=>opt(c,cn(c))).join(''));shown='';render();};
 const loadLive=async()=>{
   try{
     if(!sbc)throw new Error('offline');
-    const {data,error}=await sbc.from('freelancers').select('id,display_name,country,city,category_id,title,experience,bio,skills,languages,price_amount,currency,price_unit,id_verified,proof_label,rating,reviews_count,available_from,featured_until,portfolio_items(storage_path,position)').eq('status','verified').order('created_at',{ascending:false}).limit(300);
+    const {data,error}=await sbc.from('freelancers').select('id,display_name,country,city,category_id,remote,title,experience,bio,skills,languages,price_amount,currency,price_unit,id_verified,proof_label,rating,reviews_count,available_from,featured_until,portfolio_items(storage_path,position)').eq('status','verified').order('created_at',{ascending:false}).limit(300);
     if(error)throw error;
     LISTP=data.map(fromDb);loadErr=false;
   }catch(_){loadErr=true;}
