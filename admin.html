@@ -208,9 +208,10 @@ ${gen&&x.is_public?'<p class="muted" style="margin:0">Mission publique : les fre
 const SITE=new URL('./',location.href).href;
 function hcard(x){
   const pw=newPw[x.id];
-  const msg=pw?`Bonjour, voici votre nouveau mot de passe Azɔ̌ : ${pw}\nConnectez-vous sur ${SITE} avec votre e-mail ${x.email}, puis changez-le dans Mon espace > Mon compte.`:'';
+  const tel=/@tel\.azoafrica\.app$/.test(x.email||'');
+  const msg=pw?`Bonjour, voici votre nouveau mot de passe Azɔ̌ : ${pw}\nConnectez-vous sur ${SITE} avec ${tel?'votre numéro '+x.whatsapp:'votre e-mail '+x.email}, puis changez-le dans Mon espace > Mon compte.`:'';
   return `<article class="card">
-<div><h3>${esc(x.email)} <span class="pill">${x.status==='new'?'À traiter':'Traitée'}</span></h3><div class="meta"><span>${esc(date(x.created_at))}</span><span>WhatsApp : <a class="wa" href="${esc(wa(x.whatsapp))}" target="_blank" rel="noopener">${esc(x.whatsapp)}</a></span><span>${x.user_id?'Compte trouvé':'Aucun compte avec cet e-mail'}</span></div></div>
+<div><h3>${esc(tel?'Compte par numéro : '+x.whatsapp:x.email)} <span class="pill">${x.status==='new'?'À traiter':'Traitée'}</span></h3><div class="meta"><span>${esc(date(x.created_at))}</span><span>WhatsApp : <a class="wa" href="${esc(wa(x.whatsapp))}" target="_blank" rel="noopener">${esc(x.whatsapp)}</a></span><span>${x.user_id?'Compte trouvé':'Aucun compte avec cet e-mail'}</span></div></div>
 ${pw?`<div class="grid"><div><span>Nouveau mot de passe</span><b style="font-size:20px;letter-spacing:.04em">${esc(pw)}</b></div></div><div class="acts"><a class="btn ok" href="${esc(wa(x.whatsapp,msg))}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Envoyer sur WhatsApp</a></div>`
 :x.status==='new'?`<div class="acts">${x.user_id?`<button class="btn ok" type="button" data-act="reset" data-id="${x.id}">Créer un nouveau mot de passe</button>`:''}<button class="btn ghost" type="button" data-act="help-done" data-id="${x.id}">Marquer comme traitée</button></div>`:''}
 <p class="muted" style="margin:0">Vérifiez que le numéro WhatsApp correspond bien à la personne avant d'envoyer un mot de passe.</p></article>`;

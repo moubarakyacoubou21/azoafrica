@@ -610,6 +610,11 @@ html.sp-on .splash{display:grid;position:fixed;inset:0;z-index:80;place-items:ce
 .bizbox p{margin:8px 0 0;color:#f8ddd4;max-width:54ch}
 .bizbox .btn{flex:none}
 
+/* ---------- connexion par numéro ---------- */
+.telrow{display:flex;gap:8px;margin-top:6px}
+.telrow .dial{flex:none;width:128px;min-width:0;padding-left:12px;padding-right:26px}
+.telrow input{flex:1 1 auto;min-width:0}
+label .hint{display:block;margin-top:6px;font-size:13px;color:var(--soft);font-weight:400}
 /* ---------- localisation ---------- */
 .locbtn{display:inline-flex;align-items:center;gap:6px;margin:14px auto 0;border:1px solid rgb(255 255 255/.4);background:rgb(255 255 255/.14);color:#fff;border-radius:999px;padding:7px 12px 7px 10px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .locbtn svg{width:18px;height:18px;flex:none}
@@ -815,7 +820,7 @@ html.sp-on .splash{display:grid;position:fixed;inset:0;z-index:80;place-items:ce
             <label class="full"><span data-t="f.name"></span><input id="j-name" autocomplete="name" data-tp="f.nameph"></label>
             <label class="full" id="j-email-l"><span data-t="f.email"></span><input id="j-email" type="email" autocomplete="email" data-tp="f.emailph"></label>
             <label class="full" id="j-pass-l"><span data-t="f.pass"></span><input id="j-pass" type="password" autocomplete="new-password" minlength="8"></label>
-            <label><span data-t="f.tel"></span><input id="j-tel" type="tel" autocomplete="tel" data-tp="f.telph"></label>
+            <label><span data-t="f.tel"></span><input id="j-tel" type="tel" autocomplete="tel" data-tp="f.telph"><small class="hint" id="j-telhint" data-t="j.telhint"></small></label>
             <label><span data-t="f.country"></span><select id="j-country"></select></label>
             <label><span data-t="f.city"></span><input id="j-cityname" autocomplete="address-level2" data-tp="f.cityph"></label>
           </div>
@@ -902,7 +907,8 @@ fr:{
 'e.email':'Indiquez un e-mail valide.','e.pass':'Choisissez un mot de passe de 8 caractères minimum.','e.bio':'Présentez-vous en quelques phrases (20 caractères minimum).','e.taken':'Un compte existe déjà avec cet e-mail.','e.send':"L'envoi a échoué. Vérifiez votre connexion et réessayez.",'e.file':"Un fichier n'a pas pu être lu. Utilisez une photo JPG ou PNG, ou un PDF de moins de 4 Mo.",'sending':'Envoi en cours…',
 'ok.p2':"Nous vérifions votre dossier sous 48 h. Ensuite, votre profil apparaîtra sur Azɔ̌ et nous vous préviendrons sur WhatsApp.",'newp':'Nouveau','q.ask':'Demander un devis','q.sent':f=>`Votre demande est envoyée. ${f} vous répondra sur WhatsApp.`,'q.err':"L'envoi a échoué, réessayez.",'r.email':'E-mail',
 'u.day':'jour','u.hour':'heure','u.project':'projet','u.month':'mois','u.piece':'pièce',
-'nav.aria':'Menu principal','nav.find':'Trouver un talent','nav.how':'Comment ça marche','nav.join':'Devenir freelance','nav.joinS':"S'inscrire",'cats.more':'Toutes les catégories','loc.h':'Où êtes-vous ?','loc.sub':"Nous vous montrons d'abord les freelances de votre pays, et ceux de votre ville en premier.",'loc.country':'Pays','loc.city':'Ville (facultatif)','loc.cityph':'Ex. : Cotonou','loc.all':'Tous les pays','loc.ok':'Valider','loc.pick':'Choisir mon pays','loc.aria':'Changer de pays',
+'nav.aria':'Menu principal','nav.find':'Trouver un talent','nav.how':'Comment ça marche','nav.join':'Devenir freelance','nav.joinS':"S'inscrire",'cats.more':'Toutes les catégories','a.phone':'Votre numéro de téléphone','a.phoneph':'Ex. : 01 56 27 34 14','a.dial':'Indicatif du pays','a.bymail':'Se connecter avec un e-mail','a.byphone':'Se connecter avec mon numéro','a.phonehint':'Ce numéro (WhatsApp de préférence) vous sert à vous connecter et à recevoir les réponses des freelances.','e.phone':'Indiquez un numéro de téléphone valide.','e.takentel':'Ce numéro a déjà un compte. Connectez-vous.','e.taken3':'Ce numéro a déjà un compte.','e.loginp':'Numéro ou mot de passe incorrect.','a.forgotp2':'Indiquez le numéro de votre compte. Notre équipe vous envoie un nouveau mot de passe sur WhatsApp.','j.telhint':'Ce numéro vous sert aussi à vous connecter.',
+'loc.h':'Où êtes-vous ?','loc.sub':"Nous vous montrons d'abord les freelances de votre pays, et ceux de votre ville en premier.",'loc.country':'Pays','loc.city':'Ville (facultatif)','loc.cityph':'Ex. : Cotonou','loc.all':'Tous les pays','loc.ok':'Valider','loc.pick':'Choisir mon pays','loc.aria':'Changer de pays',
 'rem.b':'À distance','far':(n,c,k)=>`${n} travaille sur place, à ${c} (${k}). Pour ce service, choisissez un freelance de votre pays.`,'far.btn':'Voir les freelances près de chez moi',
 'f.remote':"J'accepte des clients d'autres pays (travail à distance)",'m.country':'Pays de la mission',
 'cats.less':'Moins de catégories','t.all':n=>`Voir les ${n} talents`,
@@ -945,7 +951,8 @@ en:{
 'e.email':'Enter a valid email.','e.pass':'Choose a password of at least 8 characters.','e.bio':'Introduce yourself in a few sentences (at least 20 characters).','e.taken':'An account already exists with this email.','e.send':'Sending failed. Check your connection and try again.','e.file':'A file could not be read. Use a JPG or PNG photo, or a PDF under 4 MB.','sending':'Sending…',
 'ok.p2':"We check your application within 48 hours. Then your profile goes live on Azɔ̌ and we'll let you know on WhatsApp.",'newp':'New','q.ask':'Ask for a quote','q.sent':f=>`Your request has been sent. ${f} will reply on WhatsApp.`,'q.err':'Sending failed, please try again.','r.email':'Email',
 'u.day':'day','u.hour':'hour','u.project':'project','u.month':'month','u.piece':'piece',
-'nav.aria':'Main menu','nav.find':'Find talent','nav.how':'How it works','nav.join':'Become a freelancer','nav.joinS':'Join','cats.more':'All categories','loc.h':'Where are you?','loc.sub':'We show freelancers from your country first, starting with your city.','loc.country':'Country','loc.city':'City (optional)','loc.cityph':'E.g. Cotonou','loc.all':'All countries','loc.ok':'Done','loc.pick':'Choose my country','loc.aria':'Change country',
+'nav.aria':'Main menu','nav.find':'Find talent','nav.how':'How it works','nav.join':'Become a freelancer','nav.joinS':'Join','cats.more':'All categories','a.phone':'Your phone number','a.phoneph':'E.g. 01 56 27 34 14','a.dial':'Country code','a.bymail':'Log in with an email','a.byphone':'Log in with my number','a.phonehint':'This number (WhatsApp if possible) is how you log in and get answers from freelancers.','e.phone':'Enter a valid phone number.','e.takentel':'This number already has an account. Please log in.','e.taken3':'This number already has an account.','e.loginp':'Wrong number or password.','a.forgotp2':'Enter the number of your account. Our team will send you a new password on WhatsApp.','j.telhint':'You will also use this number to log in.',
+'loc.h':'Where are you?','loc.sub':'We show freelancers from your country first, starting with your city.','loc.country':'Country','loc.city':'City (optional)','loc.cityph':'E.g. Cotonou','loc.all':'All countries','loc.ok':'Done','loc.pick':'Choose my country','loc.aria':'Change country',
 'rem.b':'Remote','far':(n,c,k)=>`${n} works on site, in ${c} (${k}). For this service, choose a freelancer in your country.`,'far.btn':'See freelancers near me',
 'f.remote':'I accept clients from other countries (remote work)','m.country':'Mission country',
 'cats.less':'Fewer categories','t.all':n=>`See all ${n} talents`,
@@ -1196,6 +1203,21 @@ const money=(n,c)=>`${fmt(n)} ${CUR[c].s}`;
 const CO={'Bénin':{cur:'XOF',pay:['MTN MoMo','Moov Money','Celtiis Cash']},'Burkina Faso':{cur:'XOF',pay:['Orange Money','Moov Money']},'Cameroun':{cur:'XAF',pay:['MTN MoMo','Orange Money']},"Côte d'Ivoire":{cur:'XOF',pay:['Orange Money','MTN MoMo','Moov Money','Wave']},'Ghana':{cur:'GHS',pay:['MTN MoMo','Telecel Cash']},'Kenya':{cur:'KES',pay:['M-Pesa','Airtel Money']},'Nigeria':{cur:'NGN',pay:['bank','OPay']},'Sénégal':{cur:'XOF',pay:['Wave','Orange Money']},'Togo':{cur:'XOF',pay:['Moov Money','Mixx by Yas']},'Gabon':{cur:'XAF',pay:['Airtel Money','Moov Money']},'Guinée':{cur:'GNF',pay:['Orange Money','MTN MoMo']},'Mali':{cur:'XOF',pay:['Orange Money','Moov Money']},'Niger':{cur:'XOF',pay:['Airtel Money','Moov Money']},'RD Congo':{cur:'CDF',pay:['M-Pesa','Orange Money','Airtel Money']},'Rwanda':{cur:'RWF',pay:['MTN MoMo','Airtel Money']}};
 const byName=(a,b)=>cn(a).localeCompare(cn(b),lang);
 const ALL=Object.keys(CO);
+/* connexion par numéro : même calcul que le serveur (indicatif + numéro sans zéros de tête) */
+const DIAL={'Bénin':'229','Burkina Faso':'226','Cameroun':'237',"Côte d'Ivoire":'225','Ghana':'233','Kenya':'254','Nigeria':'234','Sénégal':'221','Togo':'228','Gabon':'241','Guinée':'224','Mali':'223','Niger':'227','RD Congo':'243','Rwanda':'250'};
+const ISO={'Bénin':'BJ','Burkina Faso':'BF','Cameroun':'CM',"Côte d'Ivoire":'CI','Ghana':'GH','Kenya':'KE','Nigeria':'NG','Sénégal':'SN','Togo':'TG','Gabon':'GA','Guinée':'GN','Mali':'ML','Niger':'NE','RD Congo':'CD','Rwanda':'RW'};
+const flagOf=c=>(ISO[c]||'').replace(/./g,x=>String.fromCodePoint(127397+x.charCodeAt(0)));
+const TELDOM='tel.azoafrica.app';
+const phoneKey=(dial,raw)=>{const intl=/^\s*(\+|00)/.test(raw||'');let d=String(raw||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);
+  if(!/^\d{3}$/.test(dial||'')){if(!intl)return null;const known=Object.values(DIAL).find(c=>d.startsWith(c));if(known)return phoneKey(known,'+'+d);d=d.replace(/^0+/,'');return d.length>=9&&d.length<=15?d:null;}
+  if(d.startsWith(dial)&&(intl||d.length>dial.length+7))d=d.slice(dial.length);if(dial==='229'&&d.length===8)d='01'+d;d=d.replace(/^0+/,'');if(d.length<7||d.length>12)return null;return dial+d;};
+const telMail=k=>k+'@'+TELDOM;
+const isTelMail=e=>String(e||'').endsWith('@'+TELDOM);
+const telFmt=(dial,raw)=>{let d=String(raw||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith(dial)&&d.length>dial.length+7)d=d.slice(dial.length);if(dial==='229'&&d.length===8)d='01'+d;if(dial!=='229'&&dial!=='225')d=d.replace(/^0+/,'');return '+'+dial+' '+d;};
+const dialOf=c=>DIAL[c]||'229';
+const countryOfDial=d=>Object.keys(DIAL).find(c=>DIAL[c]===d)||'';
+const dialSel=(id,sel)=>`<select id="${id}" class="dial" aria-label="${t('a.dial')}">${[...ALL].filter(c=>DIAL[c]).sort(byName).map(c=>`<option value="${DIAL[c]}"${DIAL[c]===sel?' selected':''}>${flagOf(c)} +${DIAL[c]}</option>`).join('')}</select>`;
+const telField=(lab,hint)=>`<label class="full">${lab}<span class="telrow">${dialSel('a-dial',dialOf(LOC.country||'Bénin'))}<input id="a-phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="${t('a.phoneph')}"></span>${hint?`<small class="hint">${hint}</small>`:''}</label>`;
 /* localisation : services sur place = même pays ; à distance = partout */
 const REMOTE=['web','design','marketing','textes','compta'];
 const TZC={'Africa/Porto-Novo':'Bénin','Africa/Ouagadougou':'Burkina Faso','Africa/Douala':'Cameroun','Africa/Accra':'Ghana','Africa/Nairobi':'Kenya','Africa/Lagos':'Nigeria','Africa/Dakar':'Sénégal','Africa/Lome':'Togo','Africa/Libreville':'Gabon','Africa/Conakry':'Guinée','Africa/Bamako':'Mali','Africa/Niamey':'Niger','Africa/Kinshasa':'RD Congo','Africa/Lubumbashi':'RD Congo','Africa/Kigali':'Rwanda','Africa/Abidjan':"Côte d'Ivoire"};
@@ -1541,35 +1563,39 @@ const authView=(mode,why)=>{
   const tel=full=>`<label${full?' class="full"':''}>${t('f.tel')}<input id="a-tel" type="tel" autocomplete="tel" placeholder="${t('f.telph')}"></label>`;
   const trap='<input id="a-web" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">';
   let body='';
-  if(mode==='login')body=`${w}<form id="aform" novalidate><div class="fields">${email}<label class="full">${t('a.pass')}<input id="a-pass" type="password" autocomplete="current-password"></label></div><p class="err" role="alert"></p><button class="btn y wide" type="submit">${t('a.login')}</button></form><div class="alt"><button type="button" class="lnk" data-auth="forgot">${t('a.forgot')}</button><button type="button" class="lnk" data-auth="signup">${t('a.nosignup')}</button></div>`;
-  else if(mode==='signup')body=`${w}<form id="aform" novalidate>${trap}<div class="fields"><label class="full">${t('f.name')}<input id="a-name" autocomplete="name" placeholder="${t('f.nameph')}"></label>${email}${tel(false)}<label>${t('f.country')}<select id="a-country">${[...ALL].sort(byName).map(c=>opt(c,cn(c))).join('')+opt('other',t('other'))}</select></label><label class="full">${t('f.pass')}<input id="a-pass" type="password" autocomplete="new-password" minlength="8"></label></div><p class="err" role="alert"></p><button class="btn y wide" type="submit">${t('a.create')}</button><p class="legal">${t('a.terms')}</p></form><div class="alt"><button type="button" class="lnk" data-auth="login">${t('a.haveacc')}</button><a class="lnk" href="#devenir" data-close>${t('a.isfree')}</a></div>`;
-  else body=`<p class="muted">${t('a.forgotp')}</p><form id="aform" novalidate>${trap}<div class="fields">${email}${tel(true)}</div><p class="err" role="alert"></p><button class="btn y wide" type="submit">${t('a.send')}</button></form><div class="alt"><button type="button" class="lnk" data-auth="login">${t('a.backlogin')}</button></div>`;
-  setView(`${head(t('a.h.'+mode))}<div class="db">${body}</div>`);
+  const pass=`<label class="full">${t('a.pass')}<input id="a-pass" type="password" autocomplete="current-password"></label>`;
+  if(mode==='login')body=`${w}<form id="aform" novalidate><div class="fields">${telField(t('a.phone'))}${pass}</div><p class="err" role="alert"></p><button class="btn y wide" type="submit">${t('a.login')}</button></form><div class="alt"><button type="button" class="lnk" data-auth="forgot">${t('a.forgot')}</button><button type="button" class="lnk" data-auth="signup">${t('a.nosignup')}</button><button type="button" class="lnk" data-auth="login-mail">${t('a.bymail')}</button></div>`;
+  else if(mode==='login-mail')body=`${w}<form id="aform" novalidate><div class="fields">${email}${pass}</div><p class="err" role="alert"></p><button class="btn y wide" type="submit">${t('a.login')}</button></form><div class="alt"><button type="button" class="lnk" data-auth="login">${t('a.byphone')}</button></div>`;
+  else if(mode==='signup')body=`${w}<form id="aform" novalidate>${trap}<div class="fields"><label class="full">${t('f.name')}<input id="a-name" autocomplete="name" placeholder="${t('f.nameph')}"></label>${telField(t('a.phone'),t('a.phonehint'))}<label class="full">${t('f.pass')}<input id="a-pass" type="password" autocomplete="new-password" minlength="8"></label></div><p class="err" role="alert"></p><button class="btn y wide" type="submit">${t('a.create')}</button><p class="legal">${t('a.terms')}</p></form><div class="alt"><button type="button" class="lnk" data-auth="login">${t('a.haveacc')}</button><a class="lnk" href="#devenir" data-close>${t('a.isfree')}</a></div>`;
+  else body=`<p class="muted">${t('a.forgotp2')}</p><form id="aform" novalidate>${trap}<div class="fields">${telField(t('a.phone'))}</div><p class="err" role="alert"></p><button class="btn y wide" type="submit">${t('a.send')}</button></form><div class="alt"><button type="button" class="lnk" data-auth="login">${t('a.backlogin')}</button></div>`;
+  setView(`${head(t('a.h.'+(mode==='login-mail'?'login':mode)))}<div class="db">${body}</div>`);
   $('#aform').addEventListener('submit',e=>{e.preventDefault();authGo(mode,e.target);});
   if(CUR_OPEN&&CUR_OPEN.kind!=='auth')CUR_OPEN={kind:'auth'};else if(!CUR_OPEN)CUR_OPEN={kind:'auth'};
   showDlg();
 };
 const authGo=async(mode,form)=>{
   const err=form.querySelector('.err');const btn=form.querySelector('button[type=submit]');
-  const em=($('#a-email')?.value||'').trim().toLowerCase();
   const fail=m=>{busy(btn,false);err.textContent=m;shakeIt(form);};
   err.textContent='';
+  const byTel=!!$('#a-phone');
+  let em,dial='',phone='',key=null;
+  if(byTel){dial=$('#a-dial').value;phone=$('#a-phone').value.trim();key=phoneKey(dial,phone);if(!key)return fail(t('e.phone'));em=telMail(key);}
+  else em=($('#a-email')?.value||'').trim().toLowerCase();
   if(mode==='signup'&&$('#a-name').value.trim().length<2)return fail(t('e.name'));
-  if(!isEmail(em))return fail(t('e.email'));
-  if(mode==='login'){
+  if(!byTel&&!isEmail(em))return fail(t('e.email'));
+  if(mode==='login'||mode==='login-mail'){
     const pw=$('#a-pass').value;if(!pw)return fail(t('e.pass0'));
     busy(btn,true);
     const {error}=await sbc.auth.signInWithPassword({email:em,password:pw});
-    if(error)return fail(/invalid|credentials/i.test(error.message||'')?t('e.login'):t('e.send'));
+    if(error)return fail(/invalid|credentials/i.test(error.message||'')?t(byTel?'e.loginp':'e.login'):t('e.send'));
     await loadMe();busy(btn,false);afterAuth();return;
   }
-  const tel=$('#a-tel').value.trim();
-  if(digits(tel).length<8)return fail(t('e.tel'));
+  const tel=telFmt(dial,phone);
   if(mode==='signup'){
     const pw=$('#a-pass').value;if(pw.length<8)return fail(t('e.pass'));
     busy(btn,true);
-    const out=await api('signup',{email:em,password:pw,full_name:$('#a-name').value.trim(),whatsapp:tel,country:$('#a-country').value,lang,website:$('#a-web').value});
-    if(out.error)return fail(out.error==='email_taken'?t('e.taken2'):t('e.send'));
+    const out=await api('signup',{dial,phone,password:pw,full_name:$('#a-name').value.trim(),whatsapp:tel,country:countryOfDial(dial)||null,lang,website:$('#a-web').value});
+    if(out.error)return fail(out.error==='tel_taken'?t('e.takentel'):out.error==='tel'?t('e.phone'):t('e.send'));
     const {error}=await sbc.auth.signInWithPassword({email:em,password:pw});
     if(error)return fail(t('e.send'));
     await loadMe();busy(btn,false);afterAuth();return;
@@ -1598,7 +1624,7 @@ const accountView=tabSel=>{
   if(!ME){authView('login');return;}
   const tabs=ME.fl?['in','fiche','sent','me']:['sent','me'];
   accTab=tabs.includes(tabSel)?tabSel:tabs[0];
-  setView(`<div class="dh"><div class="av" style="background:${Y};color:${K}" aria-hidden="true">${esc(ini(ME.name||ME.email).toUpperCase())}</div><div><h3>${esc(ME.name||t('acc.my'))}</h3><div class="sub"><span>${esc(ME.email)}</span><span>${t(ME.fl?'acc.free':'acc.client')}</span></div></div></div>
+  setView(`<div class="dh"><div class="av" style="background:${Y};color:${K}" aria-hidden="true">${esc(ini(ME.name||ME.email).toUpperCase())}</div><div><h3>${esc(ME.name||t('acc.my'))}</h3><div class="sub"><span>${esc(isTelMail(ME.email)?(ME.tel||''):ME.email)}</span><span>${t(ME.fl?'acc.free':'acc.client')}</span></div></div></div>
 <div class="db">${ME.fl?statusHTML()+boostHTML():''}${ME.admin?`<a class="btn ghost" href="admin.html">${t('admin.open')}</a>`:''}<div class="seg acctabs" role="group" aria-label="${t('acc.my')}">${tabs.map(k=>`<button type="button" data-tab="${k}" aria-pressed="${k===accTab}">${t('tab.'+k)}</button>`).join('')}</div><div id="accbody"></div></div>`);
   CUR_OPEN={kind:'account'};
   showDlg();
@@ -1765,8 +1791,8 @@ const renderAcc=()=>{
   const isFl=!!(ME&&ME.fl);
   hideEl('.top .cta',isFl);
   hideEl('#j-already',!isFl);hideEl('#join',isFl);hideEl('#joinbox .prog',isFl);hideEl('#stepname',isFl);
-  hideEl('#j-email-l',!!ME);hideEl('#j-pass-l',!!ME);
-  const as=$('#j-asme');if(as){as.hidden=!ME||isFl;as.textContent=ME?t('j.asme',ME.email):'';}
+  hideEl('#j-email-l',true);hideEl('#j-pass-l',!!ME);hideEl('#j-telhint',!!ME);
+  const as=$('#j-asme');if(as){as.hidden=!ME||isFl;as.textContent=ME?t('j.asme',isTelMail(ME.email)?(ME.tel||''):ME.email):'';}
   if(ME&&!isFl&&$('#j-name')){if(!v('j-name'))$('#j-name').value=ME.name;if(!v('j-tel'))$('#j-tel').value=ME.tel;}
 };
 const loadMe=async()=>{
@@ -1817,7 +1843,7 @@ const showStep=(n,back)=>{
   stepTexts();
 };
 const check=n=>{
-  if(n===0){if(!v('j-name'))return t('e.name');if(!ME){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('j-email')))return t('e.email');if($('#j-pass').value.length<8)return t('e.pass');}if(digits(v('j-tel')).length<8)return t('e.tel');if(!v('j-cityname'))return t('e.city');}
+  if(n===0){if(!v('j-name'))return t('e.name');if(!ME){if($('#j-pass').value.length<8)return t('e.pass');if(!phoneKey(DIAL[v('j-country')]||'',v('j-tel')))return t('e.phone');}if(digits(v('j-tel')).length<8)return t('e.tel');if(!v('j-cityname'))return t('e.city');}
   if(n===1){if(!v('j-title'))return t('e.title');if(!v('j-exp'))return t('e.exp');if(!Number(digits(v('j-price'))))return t('e.price');if(v('j-bio').length<20)return t('e.bio');}
   if(n===2){if(!F.id)return t('e.id');if(!v('j-proof'))return t('e.ptype');if(!F.proof)return t('e.proof');if(!$('#j-ok').checked)return t('e.ok');}
   return'';
@@ -1831,7 +1857,7 @@ $('#join').addEventListener('submit',async e=>{
   const btn=$('#j-next');btn.disabled=true;btn.textContent=t('sending');$('#j-err').textContent='';
   try{
     const files={id:await shrink(F.id,1800,.85),proof:await shrink(F.proof,1800,.85)};
-    const data={email:ME?'':v('j-email'),password:ME?'':$('#j-pass').value,full_name:v('j-name'),whatsapp:v('j-tel'),country:v('j-country'),city:v('j-cityname'),id_type:v('j-idtype'),category:v('j-cat'),title:v('j-title'),experience:v('j-exp'),price:digits(v('j-price')),currency:(CO[v('j-country')]||{}).cur||'XOF',unit:v('j-unit'),bio:v('j-bio'),proof_type:v('j-proof'),lang,website:$('#j-web').value};
+    const jd=DIAL[v('j-country')]||'';const data={email:'',dial:jd,password:ME?'':$('#j-pass').value,full_name:v('j-name'),whatsapp:jd?telFmt(jd,v('j-tel')):v('j-tel'),country:v('j-country'),city:v('j-cityname'),id_type:v('j-idtype'),category:v('j-cat'),title:v('j-title'),experience:v('j-exp'),price:digits(v('j-price')),currency:(CO[v('j-country')]||{}).cur||'XOF',unit:v('j-unit'),bio:v('j-bio'),proof_type:v('j-proof'),lang,website:$('#j-web').value};
     const tk=ME?await token():null;
     const res=await fetch(SB_URL+'/functions/v1/azo-api',{method:'POST',headers:{'Content-Type':'application/json',...(tk?{Authorization:'Bearer '+tk}:{})},body:JSON.stringify({action:'apply',data,files})});
     const out=await res.json().catch(()=>({}));
@@ -1846,7 +1872,7 @@ $('#join').addEventListener('submit',async e=>{
   }catch(err){
     btn.disabled=false;btn.textContent=t('submit');
     const code=String((err&&err.message)||err);
-    $('#j-err').textContent=code==='email_taken'?t('e.taken'):code==='already_freelancer'?t('e.already'):code==='file'||code==='files'?t('e.file'):t('e.send');
+    $('#j-err').textContent=code==='tel_taken'?t('e.taken3'):code==='tel'?t('e.phone'):code==='email_taken'?t('e.taken'):code==='already_freelancer'?t('e.already'):code==='file'||code==='files'?t('e.file'):t('e.send');
     shakeIt($('#joinbox'));
   }
 });
