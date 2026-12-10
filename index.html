@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(/AzoApp/.test(navigator.userAgent)||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||/[?&](welcome|splash)(=|&|$)/.test(location.search)){document.documentElement.classList.add('app');if(sessionStorage.getItem('azo-s')!=='1')document.documentElement.classList.add('sp-on');}}catch(e){}</script>
-<title>Azɔ̌ · Freelances d’Afrique</title>
+<title>Azɔ̌ · Freelances vérifiés au Bénin</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#b3361b">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -27,7 +27,7 @@
 <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash/1242x2208.png">
 <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash/750x1334.png">
 <link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash/640x1136.png">
-<meta name="description" content="Azɔ̌ : trouvez des freelances vérifiés partout en Afrique. Find verified African freelancers.">
+<meta name="description" content="Azɔ̌ : trouvez des freelances vérifiés au Bénin et payez par Mobile Money. Bientôt dans d’autres pays d’Afrique. Verified freelancers in Benin.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
@@ -614,6 +614,12 @@ html.sp-on .splash{display:grid;position:fixed;inset:0;z-index:80;place-items:ce
 .telrow{display:flex;gap:8px;margin-top:6px}
 .telrow .dial{flex:none;width:128px;min-width:0;padding-left:12px;padding-right:26px}
 .telrow input{flex:1 1 auto;min-width:0}
+.telrow .dial.one{display:flex;align-items:center;width:auto;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600;white-space:nowrap}
+.wlban{margin:10px auto 0;font-size:14px;max-width:34em}
+.wlban .lnk{padding:4px;font-size:14px}
+.hint.notbj{margin:-6px 0 8px}.hint.notbj .lnk{padding:4px 0;font-size:13px;font-weight:500;text-align:left;color:var(--muted,#6b5e57)}
+.wlban{color:#fff}.wlban .lnk{color:#fff}
+.okmsg.big{font-size:16px;margin:4px 0 16px}
 label .hint{display:block;margin-top:6px;font-size:13px;color:var(--soft);font-weight:400}
 /* ---------- localisation ---------- */
 .locbtn{display:inline-flex;align-items:center;gap:6px;margin:14px auto 0;border:1px solid rgb(255 255 255/.4);background:rgb(255 255 255/.14);color:#fff;border-radius:999px;padding:7px 12px 7px 10px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
@@ -718,6 +724,7 @@ label .hint{display:block;margin-top:6px;font-size:13px;color:var(--soft);font-w
     </form>
     <div class="pop" id="pop"></div>
     <button class="locbtn" id="locbtn" type="button" data-ta="loc.aria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.6 7-12.2A7 7 0 0 0 5 9.8C5 15.4 12 22 12 22Z" fill="currentColor"/><circle cx="12" cy="9.8" r="2.6" fill="#b3361b"/></svg><span id="loctxt"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <p class="wlban" id="wlban" hidden><span></span> <button type="button" class="lnk" data-wl></button></p>
     <div class="patch" id="patch" data-ta="cats"></div>
     <button class="morebtn" id="morecats" type="button" data-t="cats.more">Toutes les catégories</button>
   </div>
@@ -816,13 +823,14 @@ label .hint{display:block;margin-top:6px;font-size:13px;color:var(--soft);font-w
         <fieldset class="stp cur">
           <legend class="sr" data-t="j.s0"></legend>
           <p class="hint" id="j-asme" hidden></p>
+          <p class="hint notbj" id="j-notbj"><button type="button" class="lnk" data-wl data-t="j.notbj"></button></p>
           <div class="fields">
             <label class="full"><span data-t="f.name"></span><input id="j-name" autocomplete="name" data-tp="f.nameph"></label>
             <label class="full" id="j-email-l"><span data-t="f.email"></span><input id="j-email" type="email" autocomplete="email" data-tp="f.emailph"></label>
             <label class="full" id="j-pass-l"><span data-t="f.pass"></span><input id="j-pass" type="password" autocomplete="new-password" minlength="8"></label>
             <label><span data-t="f.tel"></span><input id="j-tel" type="tel" autocomplete="tel" data-tp="f.telph"><small class="hint" id="j-telhint" data-t="j.telhint"></small></label>
-            <label><span data-t="f.country"></span><select id="j-country"></select></label>
-            <label><span data-t="f.city"></span><input id="j-cityname" autocomplete="address-level2" data-tp="f.cityph"></label>
+            <label id="j-country-l"><span data-t="f.country"></span><select id="j-country"></select></label>
+            <label id="j-city-l"><span data-t="f.city"></span><input id="j-cityname" autocomplete="address-level2" list="bjcity" data-tp="f.cityph"></label>
           </div>
         </fieldset>
         <fieldset class="stp">
@@ -853,6 +861,7 @@ label .hint{display:block;margin-top:6px;font-size:13px;color:var(--soft);font-w
     </div>
   </div>
 </section>
+<datalist id="bjcity"></datalist>
 </main>
 
 <footer class="band">
@@ -863,7 +872,7 @@ label .hint{display:block;margin-top:6px;font-size:13px;color:var(--soft);font-w
     </div>
     <div>
       <h3 data-t="foot.clients">Clients</h3>
-      <ul><li><a href="#talents" data-t="nav.find"></a></li><li><a href="#comment" data-t="nav.how"></a></li><li><a href="#entreprises" data-t="biz.foot"></a></li><li><a href="#" id="pwa-link" data-t="pwa.link"></a></li><li><a href="app/azo.apk" download id="apk-link" data-t="pwa.apkf"></a></li></ul>
+      <ul><li><a href="#talents" data-t="nav.find"></a></li><li><a href="#comment" data-t="nav.how"></a></li><li id="wlfoot"><a href="#" data-wl data-t="wl.link"></a></li><li><a href="#entreprises" data-t="biz.foot"></a></li><li><a href="#" id="pwa-link" data-t="pwa.link"></a></li><li><a href="app/azo.apk" download id="apk-link" data-t="pwa.apkf"></a></li></ul>
     </div>
     <div>
       <h3 data-t="foot.free">Freelances</h3>
@@ -907,7 +916,7 @@ fr:{
 'e.email':'Indiquez un e-mail valide.','e.pass':'Choisissez un mot de passe de 8 caractères minimum.','e.bio':'Présentez-vous en quelques phrases (20 caractères minimum).','e.taken':'Un compte existe déjà avec cet e-mail.','e.send':"L'envoi a échoué. Vérifiez votre connexion et réessayez.",'e.file':"Un fichier n'a pas pu être lu. Utilisez une photo JPG ou PNG, ou un PDF de moins de 4 Mo.",'sending':'Envoi en cours…',
 'ok.p2':"Nous vérifions votre dossier sous 48 h. Ensuite, votre profil apparaîtra sur Azɔ̌ et nous vous préviendrons sur WhatsApp.",'newp':'Nouveau','q.ask':'Demander un devis','q.sent':f=>`Votre demande est envoyée. ${f} vous répondra sur WhatsApp.`,'q.err':"L'envoi a échoué, réessayez.",'r.email':'E-mail',
 'u.day':'jour','u.hour':'heure','u.project':'projet','u.month':'mois','u.piece':'pièce',
-'nav.aria':'Menu principal','nav.find':'Trouver un talent','nav.how':'Comment ça marche','nav.join':'Devenir freelance','nav.joinS':"S'inscrire",'cats.more':'Toutes les catégories','a.phone':'Votre numéro de téléphone','a.phoneph':'Ex. : 01 56 27 34 14','a.dial':'Indicatif du pays','a.bymail':'Se connecter avec un e-mail','a.byphone':'Se connecter avec mon numéro','a.phonehint':'Ce numéro (WhatsApp de préférence) vous sert à vous connecter et à recevoir les réponses des freelances.','e.phone':'Indiquez un numéro de téléphone valide.','e.takentel':'Ce numéro a déjà un compte. Connectez-vous.','e.taken3':'Ce numéro a déjà un compte.','e.loginp':'Numéro ou mot de passe incorrect.','a.forgotp2':'Indiquez le numéro de votre compte. Notre équipe vous envoie un nouveau mot de passe sur WhatsApp.','j.telhint':'Ce numéro vous sert aussi à vous connecter.',
+'nav.aria':'Menu principal','nav.find':'Trouver un talent','nav.how':'Comment ça marche','nav.join':'Devenir freelance','nav.joinS':"S'inscrire",'cats.more':'Toutes les catégories','a.phone':'Votre numéro de téléphone','a.phoneph':'Ex. : 01 56 27 34 14','a.dial':'Indicatif du pays','a.bymail':'Se connecter avec un e-mail','a.byphone':'Se connecter avec mon numéro','a.phonehint':'Ce numéro (WhatsApp de préférence) vous sert à vous connecter et à recevoir les réponses des freelances.','e.phone':'Indiquez un numéro de téléphone valide.','e.takentel':'Ce numéro a déjà un compte. Connectez-vous.','e.closed':"Azɔ̌ n'est pas encore ouvert dans ce pays. Laissez votre numéro pour être prévenu.",'e.taken3':'Ce numéro a déjà un compte.','e.loginp':'Numéro ou mot de passe incorrect.','a.forgotp2':'Indiquez le numéro de votre compte. Notre équipe vous envoie un nouveau mot de passe sur WhatsApp.','j.telhint':'Ce numéro vous sert aussi à vous connecter.',
 'loc.h':'Où êtes-vous ?','loc.sub':"Nous vous montrons d'abord les freelances de votre pays, et ceux de votre ville en premier.",'loc.country':'Pays','loc.city':'Ville (facultatif)','loc.cityph':'Ex. : Cotonou','loc.all':'Tous les pays','loc.ok':'Valider','loc.pick':'Choisir mon pays','loc.aria':'Changer de pays',
 'rem.b':'À distance','far':(n,c,k)=>`${n} travaille sur place, à ${c} (${k}). Pour ce service, choisissez un freelance de votre pays.`,'far.btn':'Voir les freelances près de chez moi',
 'f.remote':"J'accepte des clients d'autres pays (travail à distance)",'m.country':'Pays de la mission',
@@ -951,7 +960,7 @@ en:{
 'e.email':'Enter a valid email.','e.pass':'Choose a password of at least 8 characters.','e.bio':'Introduce yourself in a few sentences (at least 20 characters).','e.taken':'An account already exists with this email.','e.send':'Sending failed. Check your connection and try again.','e.file':'A file could not be read. Use a JPG or PNG photo, or a PDF under 4 MB.','sending':'Sending…',
 'ok.p2':"We check your application within 48 hours. Then your profile goes live on Azɔ̌ and we'll let you know on WhatsApp.",'newp':'New','q.ask':'Ask for a quote','q.sent':f=>`Your request has been sent. ${f} will reply on WhatsApp.`,'q.err':'Sending failed, please try again.','r.email':'Email',
 'u.day':'day','u.hour':'hour','u.project':'project','u.month':'month','u.piece':'piece',
-'nav.aria':'Main menu','nav.find':'Find talent','nav.how':'How it works','nav.join':'Become a freelancer','nav.joinS':'Join','cats.more':'All categories','a.phone':'Your phone number','a.phoneph':'E.g. 01 56 27 34 14','a.dial':'Country code','a.bymail':'Log in with an email','a.byphone':'Log in with my number','a.phonehint':'This number (WhatsApp if possible) is how you log in and get answers from freelancers.','e.phone':'Enter a valid phone number.','e.takentel':'This number already has an account. Please log in.','e.taken3':'This number already has an account.','e.loginp':'Wrong number or password.','a.forgotp2':'Enter the number of your account. Our team will send you a new password on WhatsApp.','j.telhint':'You will also use this number to log in.',
+'nav.aria':'Main menu','nav.find':'Find talent','nav.how':'How it works','nav.join':'Become a freelancer','nav.joinS':'Join','cats.more':'All categories','a.phone':'Your phone number','a.phoneph':'E.g. 01 56 27 34 14','a.dial':'Country code','a.bymail':'Log in with an email','a.byphone':'Log in with my number','a.phonehint':'This number (WhatsApp if possible) is how you log in and get answers from freelancers.','e.phone':'Enter a valid phone number.','e.takentel':'This number already has an account. Please log in.','e.closed':"Azɔ̌ isn't open in this country yet. Leave your number to be notified.",'e.taken3':'This number already has an account.','e.loginp':'Wrong number or password.','a.forgotp2':'Enter the number of your account. Our team will send you a new password on WhatsApp.','j.telhint':'You will also use this number to log in.',
 'loc.h':'Where are you?','loc.sub':'We show freelancers from your country first, starting with your city.','loc.country':'Country','loc.city':'City (optional)','loc.cityph':'E.g. Cotonou','loc.all':'All countries','loc.ok':'Done','loc.pick':'Choose my country','loc.aria':'Change country',
 'rem.b':'Remote','far':(n,c,k)=>`${n} works on site, in ${c} (${k}). For this service, choose a freelancer in your country.`,'far.btn':'See freelancers near me',
 'f.remote':'I accept clients from other countries (remote work)','m.country':'Mission country',
@@ -1169,7 +1178,50 @@ Object.assign(T.en,{
 'biz.tag':'Assisted hiring','a.why.biz':'Log in or create a free account to hand us your hire.',
 'j.asme':e=>`Logged in as ${e}: your freelancer profile will be linked to this account.`,'j.already':'You already have a freelancer profile. Track your application and requests in your account.','ok.follow':'Track my application'
 });
-const t=(k,...a)=>{const v=T[lang][k]??T.fr[k];return typeof v==='function'?v(...a):v;};
+/* pays ouverts : réglage 'countries' dans l'admin. Tant qu'il n'y a que le Bénin, les textes "@1" remplacent les textes Afrique. */
+let OPEN=['Bénin'];
+const ONE=()=>OPEN.length===1&&OPEN[0]==='Bénin';
+const isOpen=c=>OPEN.includes(c);
+const PREP={"Côte d'Ivoire":'en','Guinée':'en','RD Congo':'en'};
+Object.assign(T.fr,{
+'hero.h1@1':'Les talents du Bénin, vérifiés.','hero.lead@1':'Trouvez un freelance vérifié, partout au Bénin.',
+'w.h@1':'Les talents du Bénin, vérifiés.','w.p@1':'Trouvez un freelance ou proposez vos services, partout au Bénin.',
+'st1p@1':'Cherchez par métier ou par compétence. Chaque profil montre ses tarifs en FCFA, ses réalisations et ses vérifications.',
+'join.p@1':"Créez votre profil en trois étapes, où que vous soyez au Bénin. Chaque talent est vérifié avant d'apparaître sur Azɔ̌ : c'est ce qui rassure les clients.",
+'foot.tag@1':"« Azɔ̌ » veut dire « travail » en fon, une langue du Bénin. Née à Cotonou, la plateforme ouvre d'abord au Bénin ; d'autres pays d'Afrique suivront.",
+'tr.pubs@1':"Avec le badge « Vérifié », visible dans tout le Bénin",
+'loc.h@1':'Votre ville','loc.sub@1':"Azɔ̌ est ouvert au Bénin pour l'instant. Choisissez votre ville : nous vous montrons d'abord les freelances près de chez vous.",
+'loc.pick@1':'Bénin · Choisir ma ville','loc.aria@1':'Changer de ville','loc.city@1':'Ville',
+'f.remote@1':"Je travaille aussi à distance, pour des clients d'autres villes",'f.telph@1':'Ex. : 01 97 00 00 00',
+'wl.link':"Votre pays n'est pas encore ouvert ?",'wl.link@1':"Vous n'êtes pas au Bénin ?",
+'wl.h':'Azɔ̌ arrive bientôt chez vous','wl.p':"Azɔ̌ ouvre pays par pays. Laissez votre numéro WhatsApp : nous vous prévenons dès que votre pays ouvre.",
+'wl.p@1':"Pour l'instant, Azɔ̌ est ouvert au Bénin. Laissez votre numéro WhatsApp : nous vous prévenons dès que votre pays ouvre.",
+'wl.country':'Votre pays','wl.tel':'Votre numéro WhatsApp','wl.kind':'Vous êtes','wl.client':'Client (je cherche un freelance)','wl.free':'Freelance (je propose mes services)',
+'wl.btn':'Me prévenir','wl.ok':"C'est noté ! Nous vous écrirons sur WhatsApp dès l'ouverture de votre pays.",'wl.err':"L'envoi n'a pas marché. Vérifiez le numéro et réessayez.",
+'wl.ban':c=>`Azɔ̌ n'est pas encore ouvert ${PREP[c]||'au'} ${c}.`,'wl.banb':'Être prévenu',
+'j.notbj':"Vous n'êtes pas au Bénin ? Être prévenu",
+'perk4@1':'Des clients à Cotonou, Calavi, Porto-Novo, Parakou… et dans la diaspora béninoise'
+});
+Object.assign(T.en,{
+'hero.h1@1':'Verified talent in Benin.','hero.lead@1':'Find a verified freelancer anywhere in Benin.',
+'w.h@1':'Verified talent in Benin.','w.p@1':'Find a freelancer or offer your services, anywhere in Benin.',
+'st1p@1':'Search by skill or job. Every profile shows its rates in CFA francs, its work and its checks.',
+'join.p@1':'Create your profile in three steps, wherever you are in Benin. Every freelancer is verified before appearing on Azɔ̌: that is what reassures clients.',
+'foot.tag@1':'“Azɔ̌” means “work” in Fon, a language of Benin. Born in Cotonou, the platform opens in Benin first, with more African countries to follow.',
+'tr.pubs@1':'With the “Verified” badge, visible across Benin',
+'loc.h@1':'Your city','loc.sub@1':'Azɔ̌ is open in Benin for now. Choose your city: we show freelancers near you first.',
+'loc.pick@1':'Benin · Choose my city','loc.aria@1':'Change city','loc.city@1':'City',
+'f.remote@1':'I also work remotely, for clients in other cities','f.telph@1':'E.g. 01 97 00 00 00','f.cityph@1':'E.g. Cotonou',
+'wl.link':'Is your country not open yet?','wl.link@1':'Not in Benin?',
+'wl.h':'Azɔ̌ is coming to you soon','wl.p':"Azɔ̌ opens country by country. Leave your WhatsApp number and we'll let you know when your country opens.",
+'wl.p@1':"For now, Azɔ̌ is open in Benin. Leave your WhatsApp number and we'll let you know when your country opens.",
+'wl.country':'Your country','wl.tel':'Your WhatsApp number','wl.kind':'You are','wl.client':'A client (looking for a freelancer)','wl.free':'A freelancer (offering my services)',
+'wl.btn':'Notify me','wl.ok':"Got it! We'll message you on WhatsApp when your country opens.",'wl.err':"That didn't work. Check the number and try again.",
+'wl.ban':c=>`Azɔ̌ isn't open in ${cn(c)} yet.`,'wl.banb':'Get notified',
+'j.notbj':'Not in Benin? Get notified',
+'perk4@1':'Clients in Cotonou, Calavi, Porto-Novo, Parakou… and in the Beninese diaspora'
+});
+const t=(k,...a)=>{const d=T[lang];const v=(ONE()?d[k+'@1']:undefined)??d[k]??T.fr[k];return typeof v==='function'?v(...a):v;};
 const fmt=n=>n.toLocaleString(lang==='en'?'en-GB':'fr-FR');
 const dec=n=>lang==='en'?n.toFixed(1):n.toFixed(1).replace('.',',');
 const CNEN={'Bénin':'Benin','Cameroun':'Cameroon',"Côte d'Ivoire":"Côte d'Ivoire",'Guinée':'Guinea','RD Congo':'DR Congo','Sénégal':'Senegal'};
@@ -1203,6 +1255,7 @@ const money=(n,c)=>`${fmt(n)} ${CUR[c].s}`;
 const CO={'Bénin':{cur:'XOF',pay:['MTN MoMo','Moov Money','Celtiis Cash']},'Burkina Faso':{cur:'XOF',pay:['Orange Money','Moov Money']},'Cameroun':{cur:'XAF',pay:['MTN MoMo','Orange Money']},"Côte d'Ivoire":{cur:'XOF',pay:['Orange Money','MTN MoMo','Moov Money','Wave']},'Ghana':{cur:'GHS',pay:['MTN MoMo','Telecel Cash']},'Kenya':{cur:'KES',pay:['M-Pesa','Airtel Money']},'Nigeria':{cur:'NGN',pay:['bank','OPay']},'Sénégal':{cur:'XOF',pay:['Wave','Orange Money']},'Togo':{cur:'XOF',pay:['Moov Money','Mixx by Yas']},'Gabon':{cur:'XAF',pay:['Airtel Money','Moov Money']},'Guinée':{cur:'GNF',pay:['Orange Money','MTN MoMo']},'Mali':{cur:'XOF',pay:['Orange Money','Moov Money']},'Niger':{cur:'XOF',pay:['Airtel Money','Moov Money']},'RD Congo':{cur:'CDF',pay:['M-Pesa','Orange Money','Airtel Money']},'Rwanda':{cur:'RWF',pay:['MTN MoMo','Airtel Money']}};
 const byName=(a,b)=>cn(a).localeCompare(cn(b),lang);
 const ALL=Object.keys(CO);
+const BJCITY=['Cotonou','Abomey-Calavi','Porto-Novo','Parakou','Bohicon','Abomey','Ouidah','Sèmè-Podji','Lokossa','Djougou','Natitingou','Kandi','Malanville','Savè','Dassa-Zoumè','Savalou','Pobè','Kétou','Allada','Comè','Grand-Popo','Aplahoué','Nikki','Bembèrèkè','Tchaourou','Covè','Glazoué','Bassila','Banikoara','Tanguiéta'];
 /* connexion par numéro : même calcul que le serveur (indicatif + numéro sans zéros de tête) */
 const DIAL={'Bénin':'229','Burkina Faso':'226','Cameroun':'237',"Côte d'Ivoire":'225','Ghana':'233','Kenya':'254','Nigeria':'234','Sénégal':'221','Togo':'228','Gabon':'241','Guinée':'224','Mali':'223','Niger':'227','RD Congo':'243','Rwanda':'250'};
 const ISO={'Bénin':'BJ','Burkina Faso':'BF','Cameroun':'CM',"Côte d'Ivoire":'CI','Ghana':'GH','Kenya':'KE','Nigeria':'NG','Sénégal':'SN','Togo':'TG','Gabon':'GA','Guinée':'GN','Mali':'ML','Niger':'NE','RD Congo':'CD','Rwanda':'RW'};
@@ -1216,16 +1269,19 @@ const isTelMail=e=>String(e||'').endsWith('@'+TELDOM);
 const telFmt=(dial,raw)=>{let d=String(raw||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith(dial)&&d.length>dial.length+7)d=d.slice(dial.length);if(dial==='229'&&d.length===8)d='01'+d;if(dial!=='229'&&dial!=='225')d=d.replace(/^0+/,'');return '+'+dial+' '+d;};
 const dialOf=c=>DIAL[c]||'229';
 const countryOfDial=d=>Object.keys(DIAL).find(c=>DIAL[c]===d)||'';
-const dialSel=(id,sel)=>`<select id="${id}" class="dial" aria-label="${t('a.dial')}">${[...ALL].filter(c=>DIAL[c]).sort(byName).map(c=>`<option value="${DIAL[c]}"${DIAL[c]===sel?' selected':''}>${flagOf(c)} +${DIAL[c]}</option>`).join('')}</select>`;
+const dialSel=(id,sel)=>{const cs=[...ALL].filter(c=>DIAL[c]&&isOpen(c)).sort(byName);if(cs.length===1)return `<span class="dial one" aria-label="${t('a.dial')}">${flagOf(cs[0])} +${DIAL[cs[0]]}</span><input type="hidden" id="${id}" value="${DIAL[cs[0]]}">`;return `<select id="${id}" class="dial" aria-label="${t('a.dial')}">${cs.map(c=>`<option value="${DIAL[c]}"${DIAL[c]===sel?' selected':''}>${flagOf(c)} +${DIAL[c]}</option>`).join('')}</select>`;};
 const telField=(lab,hint)=>`<label class="full">${lab}<span class="telrow">${dialSel('a-dial',dialOf(LOC.country||'Bénin'))}<input id="a-phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="${t('a.phoneph')}"></span>${hint?`<small class="hint">${hint}</small>`:''}</label>`;
 /* localisation : services sur place = même pays ; à distance = partout */
 const REMOTE=['web','design','marketing','textes','compta'];
 const TZC={'Africa/Porto-Novo':'Bénin','Africa/Ouagadougou':'Burkina Faso','Africa/Douala':'Cameroun','Africa/Accra':'Ghana','Africa/Nairobi':'Kenya','Africa/Lagos':'Nigeria','Africa/Dakar':'Sénégal','Africa/Lome':'Togo','Africa/Libreville':'Gabon','Africa/Conakry':'Guinée','Africa/Bamako':'Mali','Africa/Niamey':'Niger','Africa/Kinshasa':'RD Congo','Africa/Lubumbashi':'RD Congo','Africa/Kigali':'Rwanda','Africa/Abidjan':"Côte d'Ivoire"};
 let LOC=(()=>{try{const x=JSON.parse(localStorage.getItem('azo-loc')||'null');if(x&&typeof x==='object')return {country:CO[x.country]?x.country:'',city:String(x.city||'').slice(0,60),set:true};}catch(_){}
   let g='';try{g=TZC[Intl.DateTimeFormat().resolvedOptions().timeZone]||'';}catch(_){}return {country:g,city:'',set:false};})();
+const GUESS=(()=>{try{return TZC[Intl.DateTimeFormat().resolvedOptions().timeZone]||'';}catch(_){return '';}})();
+const fixLoc=()=>{if(!isOpen(LOC.country))LOC.country=OPEN.length===1?OPEN[0]:(isOpen(GUESS)?GUESS:'');};
+fixLoc();
 const saveLoc=()=>{try{localStorage.setItem('azo-loc',JSON.stringify({country:LOC.country,city:LOC.city}));}catch(_){}};
 const isRem=p=>p.rem;
-const locTxt=()=>LOC.country?(LOC.city?`${LOC.city}, ${cn(LOC.country)}`:cn(LOC.country)):t('loc.pick');
+const locTxt=()=>LOC.country?(LOC.city?`${LOC.city}, ${cn(LOC.country)}`:(ONE()?t('loc.pick'):cn(LOC.country))):t('loc.pick');
 const AV=[[R,'#fff'],[G,'#fff'],[I,'#fff'],[Y,K],[K,Y]];
 
 /* ---------- base de données (Supabase) ---------- */
@@ -1245,7 +1301,7 @@ const freeTxt=p=>p.freeFrom?t('freefrom',new Date(p.freeFrom+'T12:00:00').toLoca
 
 /* ---------- bienvenue ---------- */
 const HELLO=[['Akwaaba','bienvenue en twi, Ghana','welcome in Twi, Ghana'],['Karibu','bienvenue en swahili, Afrique de l’Est','welcome in Swahili, East Africa'],['Ẹ káàbọ̀','bienvenue en yoruba, Nigeria et Bénin','welcome in Yoruba, Nigeria and Benin'],['Dalal ak jàmm','bienvenue en wolof, Sénégal','welcome in Wolof, Senegal'],['Woezɔ','bienvenue en éwé, Togo et Ghana','welcome in Ewe, Togo and Ghana'],['Barka da zuwa','bienvenue en haoussa, Nigeria et Niger','welcome in Hausa, Nigeria and Niger'],['Boyei malamu','bienvenue en lingala, Congo','welcome in Lingala, Congo'],['Siyakwamukela','bienvenue en zoulou, Afrique du Sud','welcome in Zulu, South Africa']];
-let hi=0;
+let hi=ONE()?2:0;
 const showHello=anim=>{const h=HELLO[hi];const hw=$('#hello');hw.textContent=h[0];$('#hello-lang').textContent=lang==='en'?h[2]:h[1];if(anim){hw.classList.remove('in');void hw.offsetWidth;hw.classList.add('in');}};
 if(!still())setInterval(()=>{if(document.hidden)return;hi=(hi+1)%HELLO.length;showHello(true);},2800);
 
@@ -1263,7 +1319,7 @@ const hay=p=>norm([p.n,p.city,p.country,cn(p.country),CAT[p.c].label,CATEN[p.c],
 const list=()=>{
   const words=norm(st.q.trim()).split(/\s+/).filter(Boolean);
   const LC=LOC.country,LT=norm(LOC.city||'');
-  const r=LISTP.filter(p=>(!st.cat||p.c===st.cat)&&(!st.country||p.country===st.country)&&(!LC||p.country===LC||p.rem)&&(!words.length||(h=>words.every(w=>h.includes(w)))(hay(p))));
+  const r=LISTP.filter(p=>isOpen(p.country)&&(!st.cat||p.c===st.cat)&&(!st.country||p.country===st.country)&&(!LC||p.country===LC||p.rem)&&(!words.length||(h=>words.every(w=>h.includes(w)))(hay(p))));
   const eur=p=>p.price/CUR[p.cur].e;
   const near=p=>!LC?0:p.country!==LC?0:(LT&&norm(p.city||'')===LT?2:1);
   const by={note:(a,b)=>b.rate-a.rate||b.rev-a.rev,avis:(a,b)=>b.rev-a.rev,prix:(a,b)=>eur(a)-eur(b)};
@@ -1298,8 +1354,8 @@ $('#q').addEventListener('input',e=>{st.q=e.target.value;render();});
 $('#country').addEventListener('change',e=>{st.country=e.target.value;render();});
 $('#country2').addEventListener('change',e=>{st.country=e.target.value;$('#country').value=st.country;render();});
 const locView=()=>{
-  setView(`${head(t('loc.h'),t('loc.sub'))}<div class="db"><form id="lform" novalidate><div class="fields"><label class="full">${t('loc.country')}<select id="l-country">${opt('',t('loc.all'),!LOC.country)}${[...ALL].sort(byName).map(c=>opt(c,cn(c),c===LOC.country)).join('')}</select></label><label class="full">${t('loc.city')}<input id="l-city" maxlength="60" autocomplete="address-level2" value="${esc(LOC.city||'')}" placeholder="${esc(t('loc.cityph'))}"></label></div><button class="btn y" type="submit">${t('loc.ok')}</button></form></div>`);
-  $('#lform').addEventListener('submit',e=>{e.preventDefault();LOC={country:$('#l-country').value,city:$('#l-city').value.trim(),set:true};saveLoc();shut();shown='';render();renderMissions();});
+  setView(`${head(t('loc.h'),t('loc.sub'))}<div class="db"><form id="lform" novalidate><div class="fields">${OPEN.length>1?`<label class="full">${t('loc.country')}<select id="l-country">${opt('',t('loc.all'),!LOC.country)}${OPEN.slice().sort(byName).map(c=>opt(c,cn(c),c===LOC.country)).join('')}</select></label>`:''}<label class="full">${t('loc.city')}<input id="l-city" maxlength="60" autocomplete="address-level2"${ONE()?' list="bjcity"':''} value="${esc(LOC.city||'')}" placeholder="${esc(t('loc.cityph'))}"></label></div><button class="btn y" type="submit">${t('loc.ok')}</button></form><div class="alt"><button type="button" class="lnk" data-wl>${t('wl.link')}</button></div></div>`);
+  $('#lform').addEventListener('submit',e=>{e.preventDefault();LOC={country:$('#l-country')?$('#l-country').value:OPEN[0],city:$('#l-city').value.trim(),set:true};saveLoc();shut();shown='';render();renderMissions();});
   showDlg();
 };
 $('#locbtn').addEventListener('click',locView);
@@ -1343,7 +1399,25 @@ const OPN={mtn:'MTN MoMo',moov:'Moov Money',celtiis:'Celtiis Cash'};
 const SUPPORT='+2290156273414';
 const payTest=(()=>{try{if(/[?&]paytest(=|&|$)/.test(location.search))localStorage.setItem('azo-paytest','1');return localStorage.getItem('azo-paytest')==='1';}catch(_){return false;}})();
 const payOn=()=>PAY==='live'||PAY==='manual'||(PAY==='sandbox'&&(payTest||!!(ME&&ME.admin)));
-const loadPay=async()=>{if(!sbc)return;try{const {data}=await sbc.from('app_settings').select('key,value').in('key',['payments','boost_price','momo_name','momo_mtn','momo_moov','momo_celtiis']);for(const r of data||[]){if(r.key==='payments')PAY=r.value||'off';if(r.key==='momo_name'&&r.value)MM.name=r.value;if(/^momo_(mtn|moov|celtiis)$/.test(r.key))MM.ops[r.key.slice(5)]=(r.value||'').trim();if(r.key==='boost_price'&&Number(r.value)>=100)BOOST=Number(r.value);}}catch(_){}};
+const wlView=()=>{
+  const cs=ALL.filter(c=>!isOpen(c)).sort(byName);if(!cs.length)return;
+  const g=cs.includes(GUESS)?GUESS:cs[0];
+  const ph=c=>`+${DIAL[c]||''} …`;
+  setView(`${head(t('wl.h'),t('wl.p'))}<div class="db"><form id="wform" novalidate><div class="fields"><label class="full">${t('wl.country')}<select id="w-country">${cs.map(c=>opt(c,`${flagOf(c)} ${cn(c)}`,c===g)).join('')}</select></label><label class="full">${t('wl.tel')}<input id="w-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="${esc(ph(g))}"></label><label class="full">${t('wl.kind')}<select id="w-kind">${opt('client',t('wl.client'))}${opt('freelance',t('wl.free'))}</select></label></div><p class="err" role="alert"></p><button class="btn y" type="submit">${t('wl.btn')}</button></form></div>`);
+  $('#w-country').addEventListener('change',e=>{$('#w-tel').placeholder=ph(e.target.value);});
+  $('#w-tel').addEventListener('input',()=>{$('#wform .err').textContent='';});
+  $('#wform').addEventListener('submit',async e=>{
+    e.preventDefault();const f=e.target,c=$('#w-country').value,d=DIAL[c]||'',err=f.querySelector('.err'),b=f.querySelector('button[type=submit]');err.textContent='';
+    if(!phoneKey(d,$('#w-tel').value)){err.textContent=t('e.phone');return;}
+    b.disabled=true;let ok=false;
+    try{if(sbc){const {error}=await sbc.rpc('join_waitlist',{p_country:c,p_tel:telFmt(d,$('#w-tel').value),p_kind:$('#w-kind').value,p_lang:lang});ok=!error;}}catch(_){}
+    b.disabled=false;if(!ok){err.textContent=t('wl.err');return;}
+    f.outerHTML=`<p class="okmsg big">${esc(t('wl.ok'))}</p><button class="btn y" type="button" id="wl-done">OK</button>`;$('#wl-done').addEventListener('click',shut);
+  });
+  showDlg();
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wl]');if(!b)return;e.preventDefault();e.stopPropagation();wlView();},true);
+const loadPay=async()=>{if(!sbc)return;try{const {data}=await sbc.from('app_settings').select('key,value').in('key',['payments','boost_price','momo_name','momo_mtn','momo_moov','momo_celtiis','countries']);for(const r of data||[]){if(r.key==='countries'){const l=String(r.value||'').split(',').map(x=>x.trim()).filter(x=>CO[x]);if(l.length&&l.join()!==OPEN.join()){OPEN=l;fixLoc();apply();}}if(r.key==='payments')PAY=r.value||'off';if(r.key==='momo_name'&&r.value)MM.name=r.value;if(/^momo_(mtn|moov|celtiis)$/.test(r.key))MM.ops[r.key.slice(5)]=(r.value||'').trim();if(r.key==='boost_price'&&Number(r.value)>=100)BOOST=Number(r.value);}}catch(_){}};
 const MOMO=['MTN MoMo','Moov Money','Celtiis Cash','Orange Money','Wave','Free Money','T-Money','Autre'];
 const XO=n=>money(Number(n)||0,'XOF');
 const FEE_C=0.05,FEE_F=0.10; /* 5 % payés par le client + 10 % retenus sur le montant du freelance */
@@ -1494,7 +1568,7 @@ const renderMissions=()=>{
   if(!MISS.length){box.innerHTML=`<div class="mempty"><p>${t('m.empty')}</p></div>`;return;}
   const lim=matchMedia('(max-width:600px)').matches?2:4;
   const VC=(ME&&ME.fl&&ME.fl.country)||LOC.country;
-  const SEE=MISS.filter(m=>!VC||!m.country||m.country===VC||m.own||REMOTE.includes(m.category_id));
+  const SEE=MISS.filter(m=>(m.own||!m.country||isOpen(m.country))).filter(m=>!VC||!m.country||m.country===VC||m.own||REMOTE.includes(m.category_id));
   if(!SEE.length){box.innerHTML=`<div class="mempty"><p>${t('m.empty')}</p></div>`;return;}
   const list=MISS_ALL?SEE:SEE.slice(0,lim);
   box.innerHTML=list.map(mcard).join('')+(SEE.length>lim&&!MISS_ALL?`<button class="btn ghost mmore" type="button" data-mall>${esc(t('m.all',SEE.length))}</button>`:'');
@@ -1546,7 +1620,7 @@ const needView=biz=>{
   biz=biz===true;
   if(!ME){after=()=>needView(biz);authView('login',biz?'a.why.biz':'a.why.need');return;}
   const cur=(CO[ME.country]||{}).cur||'XOF';
-  setView(`${head(t(biz?'biz.h2':'need.h'),t(biz?'biz.sub':'need.sub'))}<div class="db"><form id="nform" novalidate><div class="fields">${biz?`<label class="full">${t('biz.co')}<input id="n-co" maxlength="120" autocomplete="organization"></label>`:''}<label class="full">${t('f.cat')}<select id="n-cat">${opt('',t('choose'),!st.cat)}${CATS.map(c=>opt(c.id,catL(c.id),c.id===st.cat)).join('')}</select></label></div>${reqFields(CUR[cur].s,0)}${biz?`<p class="ob-n">${t('biz.fee')}</p>`:`<div class="fields"><label>${t('m.country')}<select id="n-country">${[...ALL].sort(byName).map(c=>opt(c,cn(c),c===(LOC.country||(ME&&ME.country)||'Bénin'))).join('')}</select></label><label>${t('m.place')}<input id="n-place" maxlength="80" value="${esc(LOC.city||'')}" placeholder="${esc(t('m.placeph'))}"></label></div><p class="ob-n">${t('m.pubnote')}</p>`}<p class="err" role="alert"></p><button class="btn y" type="submit">${t('q.send')}</button></form></div>`);
+  setView(`${head(t(biz?'biz.h2':'need.h'),t(biz?'biz.sub':'need.sub'))}<div class="db"><form id="nform" novalidate><div class="fields">${biz?`<label class="full">${t('biz.co')}<input id="n-co" maxlength="120" autocomplete="organization"></label>`:''}<label class="full">${t('f.cat')}<select id="n-cat">${opt('',t('choose'),!st.cat)}${CATS.map(c=>opt(c.id,catL(c.id),c.id===st.cat)).join('')}</select></label></div>${reqFields(CUR[cur].s,0)}${biz?`<p class="ob-n">${t('biz.fee')}</p>`:`<div class="fields">${OPEN.length>1?`<label>${t('m.country')}<select id="n-country">${OPEN.slice().sort(byName).map(c=>opt(c,cn(c),c===(LOC.country||(ME&&ME.country)||OPEN[0]))).join('')}</select></label>`:`<input type="hidden" id="n-country" value="${esc(OPEN[0])}">`}<label${OPEN.length>1?'':' class="full"'}>${t('m.place')}<input id="n-place" maxlength="80"${ONE()?' list="bjcity"':''} value="${esc(LOC.city||'')}" placeholder="${esc(t('m.placeph'))}"></label></div><p class="ob-n">${t('m.pubnote')}</p>`}<p class="err" role="alert"></p><button class="btn y" type="submit">${t('q.send')}</button></form></div>`);
   const fm=$('#nform');
   fm.addEventListener('submit',e=>{e.preventDefault();const er=fm.querySelector('.err');const co=biz?$('#n-co').value.trim():'';
     if(biz&&co.length<2){er.textContent=t('e.co');shakeIt(fm);return;}
@@ -1595,7 +1669,7 @@ const authGo=async(mode,form)=>{
     const pw=$('#a-pass').value;if(pw.length<8)return fail(t('e.pass'));
     busy(btn,true);
     const out=await api('signup',{dial,phone,password:pw,full_name:$('#a-name').value.trim(),whatsapp:tel,country:countryOfDial(dial)||null,lang,website:$('#a-web').value});
-    if(out.error)return fail(out.error==='tel_taken'?t('e.takentel'):out.error==='tel'?t('e.phone'):t('e.send'));
+    if(out.error)return fail(out.error==='tel_taken'?t('e.takentel'):out.error==='country_closed'?t('e.closed'):out.error==='tel'?t('e.phone'):t('e.send'));
     const {error}=await sbc.auth.signInWithPassword({email:em,password:pw});
     if(error)return fail(t('e.send'));
     await loadMe();busy(btn,false);afterAuth();return;
@@ -1872,7 +1946,7 @@ $('#join').addEventListener('submit',async e=>{
   }catch(err){
     btn.disabled=false;btn.textContent=t('submit');
     const code=String((err&&err.message)||err);
-    $('#j-err').textContent=code==='tel_taken'?t('e.taken3'):code==='tel'?t('e.phone'):code==='email_taken'?t('e.taken'):code==='already_freelancer'?t('e.already'):code==='file'||code==='files'?t('e.file'):t('e.send');
+    $('#j-err').textContent=code==='tel_taken'?t('e.taken3'):code==='country_closed'?t('e.closed'):code==='tel'?t('e.phone'):code==='email_taken'?t('e.taken'):code==='already_freelancer'?t('e.already'):code==='file'||code==='files'?t('e.file'):t('e.send');
     shakeIt($('#joinbox'));
   }
 });
@@ -1904,8 +1978,13 @@ const apply=()=>{
   document.querySelectorAll('.tile').forEach(x=>{x.querySelector('span').textContent=catL(x.dataset.c);});
   if(typeof renderMissions==='function')renderMissions();
   $('#pop').innerHTML=`<span>${t('pop')}</span>`+t('popq').map(q=>`<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('');
-  keepVal('country',opt('',t('s.all'))+[...new Set(LISTP.map(p=>p.country))].sort(byName).map(c=>opt(c,cn(c))).join(''));keepVal('country2',opt('',t('s.all'))+[...new Set(LISTP.map(p=>p.country))].sort(byName).map(c=>opt(c,cn(c))).join(''));
-  keepVal('j-country',[...ALL].sort(byName).map(c=>opt(c,cn(c))).join('')+opt('other',t('other')));
+  keepVal('country',opt('',t('s.all'))+[...new Set(LISTP.map(p=>p.country))].filter(isOpen).sort(byName).map(c=>opt(c,cn(c))).join(''));keepVal('country2',opt('',t('s.all'))+[...new Set(LISTP.map(p=>p.country))].filter(isOpen).sort(byName).map(c=>opt(c,cn(c))).join(''));
+  keepVal('j-country',OPEN.slice().sort(byName).map(c=>opt(c,cn(c))).join(''));
+  $('#j-country-l').hidden=OPEN.length<2;$('#j-city-l').classList.toggle('full',OPEN.length<2);$('#j-notbj').hidden=!ONE();
+  $('#country').hidden=$('#country2').hidden=OPEN.length<2;
+  {const b=$('#wlban'),c=GUESS;b.hidden=!(c&&!isOpen(c)&&ALL.includes(c));if(!b.hidden){b.querySelector('span').textContent=t('wl.ban',c);b.querySelector('button').textContent=t('wl.banb');}}
+  $('#wlfoot').hidden=OPEN.length>=ALL.length;
+  $('#bjcity').innerHTML=ONE()?BJCITY.map(c=>`<option value="${c}">`).join(''):'';
   keepVal('j-cat',CATS.map(c=>opt(c.id,catL(c.id))).join(''));
   keepVal('j-idtype',['cni','pass','drive','other'].map(k=>opt(k,t('id.'+k))).join(''));
   keepVal('j-exp',opt('',t('choose'))+t('exp').map((x,k)=>opt('e'+k,x)).join(''));
@@ -1920,7 +1999,7 @@ const apply=()=>{
   shown='';render();
 };
 document.querySelector('.langsw').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===lang)return;lang=b.dataset.lang;try{localStorage.setItem('azo-lang',lang);}catch(_){}apply();});
-const refreshList=()=>{keepVal('country',opt('',t('s.all'))+[...new Set(LISTP.map(p=>p.country))].sort(byName).map(c=>opt(c,cn(c))).join(''));keepVal('country2',opt('',t('s.all'))+[...new Set(LISTP.map(p=>p.country))].sort(byName).map(c=>opt(c,cn(c))).join(''));shown='';render();};
+const refreshList=()=>{keepVal('country',opt('',t('s.all'))+[...new Set(LISTP.map(p=>p.country))].filter(isOpen).sort(byName).map(c=>opt(c,cn(c))).join(''));keepVal('country2',opt('',t('s.all'))+[...new Set(LISTP.map(p=>p.country))].filter(isOpen).sort(byName).map(c=>opt(c,cn(c))).join(''));shown='';render();};
 const loadLive=async()=>{
   try{
     if(!sbc)throw new Error('offline');
